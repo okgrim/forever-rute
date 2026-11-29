@@ -29,4 +29,4 @@ if ($LASTEXITCODE -ne 0) { throw 'taggen finnes fra før' }
 git -C $root push origin main --tags
 if ($LASTEXITCODE -ne 0) { throw 'push feilet' }
 
-Write-Host "Versjon $Version er sendt. GitHub lager utgivelsen i løpet av et minutt."
+Write-Host "Versjon $Version er sendt. GitHub lager utgivelsen innen et minutt."
