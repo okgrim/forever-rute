@@ -1,3 +1,4 @@
 kilder/
 *.png
 __pycache__/
+*.zip
