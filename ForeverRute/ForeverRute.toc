@@ -1,0 +1,12 @@
+## Interface: 16001
+## Title: Forever-rute
+## Notes: Viser hvilke quester du bør ta, i hvilken rekkefølge, og hvor du skal gå. Regner ruten fra spillets egne data.
+## Version: 0.1.0
+## Author: Odin
+## Category: Quests
+## SavedVariables: ForeverRuteDB
+
+Data.lua
+Planner.lua
+UI.lua
+Core.lua

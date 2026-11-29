@@ -1,0 +1,290 @@
+-- UI.lua: overlay-panelet med pil, neste steg og listen videre.
+local ADDON, ns = ...
+local UI = {}
+ns.UI = UI
+
+local D = ns.Data
+local safe = D.safe
+
+local WIDTH = 290
+local MAX_LINES = 10
+local YD_TO_M = 0.9144
+
+local ICON = {
+	pickup = "|cffffd100!|r",
+	turnin = "|cffffd100?|r",
+	objective = "|cff66bbff*|r",
+}
+local VERB = {
+	pickup = "Hent",
+	turnin = "Lever",
+	objective = "Gjør",
+}
+
+local f, arrow, distText, mainText, objText, xpText, zoneText, footer
+local lines = {}
+local state = { route = {}, later = {} }
+
+local function fmtDist(yards)
+	local m = yards * YD_TO_M
+	if m >= 1000 then return string.format("%.1f km", m / 1000) end
+	return string.format("%d m", m)
+end
+
+local function levelTag(s)
+	local lvl = s.level or 0
+	if lvl <= 0 then return "" end
+	local c = "|cffffff00"
+	local diff = lvl - (UnitLevel("player") or lvl)
+	if s.trivial then c = "|cff808080"
+	elseif diff >= 3 then c = "|cffff4020"
+	elseif diff <= -3 then c = "|cff40c040" end
+	return " " .. c .. "[" .. lvl .. "]|r"
+end
+
+local function savePos()
+	local point, _, rel, x, y = f:GetPoint(1)
+	ns.DB.pos = { point, rel, x, y }
+end
+
+function UI.Create()
+	f = CreateFrame("Frame", "ForeverRuteFrame", UIParent, "BackdropTemplate")
+	f:SetSize(WIDTH, 120)
+	f:SetFrameStrata("MEDIUM")
+	f:SetClampedToScreen(true)
+	f:SetMovable(true)
+	f:EnableMouse(true)
+	f:RegisterForDrag("LeftButton")
+	f:SetScript("OnDragStart", function(self)
+		if not ns.DB.locked then self:StartMoving() end
+	end)
+	f:SetScript("OnDragStop", function(self)
+		self:StopMovingOrSizing()
+		savePos()
+	end)
+	if f.SetBackdrop then
+		f:SetBackdrop({
+			bgFile = "Interface\\Buttons\\WHITE8x8",
+			edgeFile = "Interface\\Buttons\\WHITE8x8",
+			edgeSize = 1,
+		})
+		f:SetBackdropColor(0, 0, 0, 0.62)
+		f:SetBackdropBorderColor(0, 0, 0, 0.9)
+	end
+
+	local pos = ns.DB.pos
+	f:ClearAllPoints()
+	if pos then
+		f:SetPoint(pos[1], UIParent, pos[2], pos[3], pos[4])
+	else
+		f:SetPoint("RIGHT", UIParent, "RIGHT", -260, 60)
+	end
+	f:SetScale(ns.DB.scale or 1)
+
+	zoneText = f:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+	zoneText:SetPoint("TOPLEFT", 8, -6)
+	zoneText:SetJustifyH("LEFT")
+
+	xpText = f:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
+	xpText:SetPoint("TOPRIGHT", -8, -6)
+	xpText:SetJustifyH("RIGHT")
+
+	arrow = f:CreateTexture(nil, "ARTWORK")
+	arrow:SetSize(44, 44)
+	arrow:SetPoint("TOPLEFT", 10, -24)
+	arrow:SetTexture("Interface\\AddOns\\ForeverRute\\arrow")
+
+	distText = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+	distText:SetPoint("TOP", arrow, "BOTTOM", 0, -2)
+
+	mainText = f:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+	mainText:SetPoint("TOPLEFT", 66, -24)
+	mainText:SetWidth(WIDTH - 74)
+	mainText:SetJustifyH("LEFT")
+	mainText:SetWordWrap(true)
+
+	objText = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+	objText:SetPoint("TOPLEFT", mainText, "BOTTOMLEFT", 0, -3)
+	objText:SetWidth(WIDTH - 74)
+	objText:SetJustifyH("LEFT")
+	objText:SetWordWrap(true)
+
+	for i = 1, MAX_LINES do
+		local l = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+		l:SetWidth(WIDTH - 62)
+		l:SetJustifyH("LEFT")
+		l:SetWordWrap(false)
+		local r = f:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
+		r:SetJustifyH("RIGHT")
+		lines[i] = { l = l, r = r }
+	end
+
+	footer = f:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
+	footer:SetWidth(WIDTH - 16)
+	footer:SetJustifyH("LEFT")
+	footer:SetWordWrap(true)
+
+	local acc = 0
+	f:SetScript("OnUpdate", function(_, elapsed)
+		acc = acc + elapsed
+		if acc < 0.05 then return end
+		acc = 0
+		UI.Tick()
+	end)
+
+	f:SetShown(ns.DB.shown ~= false)
+end
+
+function UI.Toggle()
+	ns.DB.shown = not f:IsShown()
+	f:SetShown(ns.DB.shown)
+end
+
+function UI.SetScale(s)
+	ns.DB.scale = s
+	f:SetScale(s)
+end
+
+function UI.ResetPos()
+	ns.DB.pos = nil
+	f:ClearAllPoints()
+	f:SetPoint("CENTER", UIParent, "CENTER", 0, 0)
+	savePos()
+end
+
+function UI.SetXP(text)
+	if xpText then xpText:SetText(text or "") end
+end
+
+local function objectiveLines(s)
+	if s.kind ~= "objective" then return "" end
+	local out = {}
+	for _, o in ipairs(safe(C_QuestLog.GetQuestObjectives, s.questID) or {}) do
+		if o.text and o.text ~= "" and not o.finished then
+			out[#out + 1] = "- " .. o.text
+		end
+	end
+	return table.concat(out, "\n")
+end
+
+-- Tegner panelet på nytt etter en ny plan.
+function UI.SetRoute(route, later, info)
+	state.route, state.later, state.info = route, later, info or {}
+	if not f then return end
+
+	zoneText:SetText(state.info.zoneLabel or "Forever-rute")
+
+	local first = route[1]
+	if first then
+		mainText:SetText(ICON[first.kind] .. " " .. VERB[first.kind] .. ": " .. first.title .. levelTag(first))
+		objText:SetText(objectiveLines(first))
+	else
+		mainText:SetText(state.info.message or "Ingen flere quester her.")
+		objText:SetText("")
+		arrow:Hide()
+		distText:SetText("")
+	end
+
+	local topH = math.max(62, (mainText:GetStringHeight() or 14) + (objText:GetStringHeight() or 0) + 6)
+	local y = -24 - topH - 4
+	local maxLines = math.min(ns.DB.lines or 6, MAX_LINES)
+	for i = 1, MAX_LINES do
+		local s = route[i + 1]
+		local row = lines[i]
+		if s and i <= maxLines then
+			row.l:ClearAllPoints()
+			row.l:SetPoint("TOPLEFT", f, "TOPLEFT", 8, y)
+			row.l:SetText((i + 1) .. ". " .. ICON[s.kind] .. " " .. VERB[s.kind] .. ": " .. s.title .. levelTag(s))
+			row.r:ClearAllPoints()
+			row.r:SetPoint("TOPRIGHT", f, "TOPRIGHT", -8, y)
+			row.l:Show()
+			row.r:Show()
+			y = y - 14
+		else
+			row.l:Hide()
+			row.r:Hide()
+			row.r:SetText("")
+		end
+	end
+
+	local foot = {}
+	local rest = #route - 1 - maxLines
+	if rest > 0 then foot[#foot + 1] = "+ " .. rest .. " steg til" end
+	if state.info.total and #route > 1 then
+		foot[#foot + 1] = "Hele ruten: " .. fmtDist(state.info.total)
+	end
+	local reasons, order = {}, {}
+	for _, s in ipairs(later) do
+		local r = s.reason or "annet"
+		if r:find("^nivå") then r = "for høyt nivå" end
+		if not reasons[r] then reasons[r] = 0 order[#order + 1] = r end
+		reasons[r] = reasons[r] + 1
+	end
+	for _, r in ipairs(order) do
+		foot[#foot + 1] = "Lagt til side: " .. reasons[r] .. " (" .. r .. ")"
+	end
+	if state.info.logFull then foot[#foot + 1] = "|cffff4020Questloggen er full.|r" end
+	if state.info.advice then foot[#foot + 1] = state.info.advice end
+
+	footer:ClearAllPoints()
+	footer:SetPoint("TOPLEFT", f, "TOPLEFT", 8, y - 4)
+	footer:SetText(table.concat(foot, "\n"))
+	local fh = (#foot > 0) and ((footer:GetStringHeight() or 0) + 8) or 0
+	f:SetHeight(-y + fh + 6)
+
+	UI.Tick()
+end
+
+-- Oppdaterer pil og avstander. Kjøres ofte, så den gjør lite.
+function UI.Tick()
+	if not f or not f:IsShown() then return end
+	local route = state.route
+	local first = route[1]
+	if not first then return end
+	local p = D.Player()
+	if not p or p.cont ~= first.cont then
+		arrow:Hide()
+		distText:SetText("")
+		return
+	end
+
+	local dx, dy = first.wx - p.wx, first.wy - p.wy
+	local d = math.sqrt(dx * dx + dy * dy)
+	distText:SetText(fmtDist(d))
+
+	local facing = safe(GetPlayerFacing)
+	local ax = D.Axes(p.mapID)
+	if d < 8 then
+		arrow:Hide()
+		distText:SetText("|cff40ff40Framme|r")
+	elseif type(facing) == "number" and ax then
+		local north = dx * ax.nx + dy * ax.ny
+		local east = dx * ax.ex + dy * ax.ey
+		-- Vinkel mot urviseren fra nord, samme konvensjon som GetPlayerFacing.
+		local rel = math.atan2(-east, north) - facing
+		arrow:SetRotation(rel)
+		local off = math.abs(((rel + math.pi) % (2 * math.pi)) - math.pi)
+		if off < 0.45 then
+			arrow:SetVertexColor(0.3, 1, 0.3)
+		elseif off < 1.4 then
+			arrow:SetVertexColor(1, 0.85, 0.2)
+		else
+			arrow:SetVertexColor(1, 0.3, 0.2)
+		end
+		arrow:Show()
+	else
+		arrow:Hide()
+	end
+
+	local px, py = first.wx, first.wy
+	local sum = d
+	for i = 1, MAX_LINES do
+		local s = route[i + 1]
+		local row = lines[i]
+		if s and row.l:IsShown() then
+			sum = sum + D.dist(px, py, s.wx, s.wy)
+			px, py = s.wx, s.wy
+			row.r:SetText(fmtDist(sum))
+		end
+	end
+end
