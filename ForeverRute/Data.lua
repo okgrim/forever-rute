@@ -138,61 +138,147 @@ end
 
 local LIB_RANGE = 2500 -- yards. Biblioteket foreslår bare quester i nærheten.
 
--- Quester fra biblioteket som figuren kan ta nå.
-local function libraryOffers(player, opts, inLog, seen, stops)
-	local lib = ns.Lib
-	if not lib then return end
+-- Yrkene til figuren: {[ferdighets-id] = nivå}.
+local SKILL_LINES = { 129, 164, 165, 171, 182, 185, 186, 197, 202, 333, 356, 393 }
+local profs, profNames, profCapped
+function D.RefreshProfessions()
+	profs, profNames, profCapped = {}, {}, {}
+	local function add(line, name, lvl, max)
+		if type(line) ~= "number" or type(lvl) ~= "number" or lvl <= 0 then return end
+		profs[line] = lvl
+		profNames[line] = name or ("Yrke " .. line)
+		if type(max) == "number" and max > 0 and lvl >= max then profCapped[line] = max end
+	end
+	if type(GetProfessions) == "function" and type(GetProfessionInfo) == "function" then
+		local idx = { pcall(GetProfessions) }
+		for i = 2, 7 do
+			if idx[1] and idx[i] then
+				local ok, name, _, lvl, max, _, _, line = pcall(GetProfessionInfo, idx[i])
+				if ok then add(line, name, lvl, max) end
+			end
+		end
+	end
+	if C_TradeSkillUI and C_TradeSkillUI.GetProfessionInfoBySkillLineID then
+		for _, line in ipairs(SKILL_LINES) do
+			if not profs[line] then
+				local info = safe(C_TradeSkillUI.GetProfessionInfoBySkillLineID, line)
+				if type(info) == "table" then
+					add(line, info.professionName, info.skillLevel, info.maxSkillLevel)
+				end
+			end
+		end
+	end
+end
+function D.Professions()
+	if not profs then D.RefreshProfessions() end
+	return profs, profNames, profCapped
+end
+
+-- Kan figuren ta questen nå? Sjekker nivå, rase, klasse, yrke og forutsetninger.
+local function eligible(id, q, ctx)
+	if q.m > ctx.level or q.l > ctx.level + ctx.maxOver then return false end
+	if not ctx.trivial and q.l <= ctx.level - ctx.grey then return false end
+	if q.r and ctx.raceID and not hasBit(q.r, ctx.raceID) then return false end
+	if q.c and ctx.classID and not hasBit(q.c, ctx.classID) then return false end
+	if q.sk and (ctx.profs[q.sk[1]] or 0) < q.sk[2] then return false end
+	if ctx.inLog[id] or isDone(id) or safe(C_QuestLog.IsOnQuest, id) then return false end
+	if q.p then
+		local any = false
+		for _, pre in ipairs(q.p) do
+			if isDone(pre) then any = true break end
+		end
+		if not any then return false end
+	end
+	if q.pg then
+		for _, pre in ipairs(q.pg) do
+			if not isDone(pre) then return false end
+		end
+	end
+	if q.ex then
+		for _, ex in ipairs(q.ex) do
+			if isDone(ex) or ctx.inLog[ex] then return false end
+		end
+	end
+	return true
+end
+
+local function context(opts, inLog)
 	local level = UnitLevel("player") or 1
 	local _, _, raceID = UnitRace("player")
 	local _, _, classID = UnitClass("player")
 	local grey = safe(C_QuestLog.GetTrivialRange)
 	if type(grey) ~= "number" or grey <= 0 then grey = 6 end
+	return {
+		level = level, raceID = raceID, classID = classID, grey = grey,
+		maxOver = opts.maxOver or 3, trivial = opts.trivial, inLog = inLog or {},
+		profs = (D.Professions()),
+	}
+end
+
+local function libStop(id, q, ctx)
+	local s = {
+		kind = "pickup",
+		questID = id,
+		title = safe(C_QuestLog.GetTitleForQuestID, id) or q.n or ("Quest " .. id),
+		level = q.l,
+		group = false,
+		trivial = q.l <= ctx.level - ctx.grey,
+		xp = q.x or 0,
+		lib = q,
+		fromLib = true,
+	}
+	placeWorld(s, q.g[1], q.g[2], q.g[3])
+	return s
+end
+
+-- Quester fra biblioteket som figuren kan ta nå, i nærheten.
+local function libraryOffers(player, opts, inLog, seen, stops)
+	local lib = ns.Lib
+	if not lib then return end
+	local ctx = context(opts, inLog)
 	for id, q in pairs(lib) do
 		local g = q.g
-		if g and g[1] == player.cont and not seen[id] and not inLog[id]
-			and q.m <= level and q.l <= level + opts.maxOver
-			and (opts.trivial or q.l > level - grey) then
-			local d = dist(player.wx, player.wy, g[2], g[3])
-			if d <= LIB_RANGE
-				and (not q.r or not raceID or hasBit(q.r, raceID))
-				and (not q.c or not classID or hasBit(q.c, classID))
-				and not isDone(id) then
-				local ok = true
-				if q.p then
-					ok = false
-					for _, pre in ipairs(q.p) do
-						if isDone(pre) then ok = true break end
-					end
-				end
-				if ok and q.pg then
-					for _, pre in ipairs(q.pg) do
-						if not isDone(pre) then ok = false break end
-					end
-				end
-				if ok and q.ex then
-					for _, ex in ipairs(q.ex) do
-						if isDone(ex) or inLog[ex] then ok = false break end
-					end
-				end
-				if ok then
-					seen[id] = true
-					local s = {
-						kind = "pickup",
-						questID = id,
-						title = safe(C_QuestLog.GetTitleForQuestID, id) or q.n or ("Quest " .. id),
-						level = q.l,
-						group = false,
-						trivial = q.l <= level - grey,
-						xp = q.x or 0,
-						lib = q,
-						fromLib = true,
-					}
-					placeWorld(s, g[1], g[2], g[3])
-					stops[#stops + 1] = s
-				end
-			end
+		if g and g[1] == player.cont and not seen[id]
+			and dist(player.wx, player.wy, g[2], g[3]) <= LIB_RANGE
+			and eligible(id, q, ctx) then
+			seen[id] = true
+			stops[#stops + 1] = libStop(id, q, ctx)
 		end
 	end
+end
+
+-- Quester som gjelder nettopp denne figuren: klasse, yrke og rase. Uten avstandsgrense.
+-- Flagg i biblioteket: 4 klasse, 64 yrke, 128 rase.
+function D.Personal(player, opts, inLog)
+	local lib = ns.Lib
+	local out = {}
+	if not lib then return out end
+	local ctx = context(opts, inLog)
+	for id, q in pairs(lib) do
+		local f = q.f or 0
+		local isClass = math.floor(f / 4) % 2 == 1
+		local isProf = math.floor(f / 64) % 2 == 1
+		local isRace = math.floor(f / 128) % 2 == 1
+		if (isClass or isProf or isRace) and q.g and eligible(id, q, ctx) then
+			local s = libStop(id, q, ctx)
+			s.why = isClass and "klasse" or isProf and "yrke" or "rase"
+			s.d = (s.cont == player.cont) and dist(player.wx, player.wy, s.wx, s.wy) or nil
+			out[#out + 1] = s
+		end
+	end
+	table.sort(out, function(a, b)
+		if a.d and b.d then return a.d < b.d end
+		if a.d or b.d then return a.d ~= nil end
+		return a.questID < b.questID
+	end)
+	return out
+end
+
+-- Sonenavn for en verdensposisjon, til lister i chatten.
+function D.ZoneNameAt(cont, wx, wy)
+	local mapID = safe(C_Map.GetMapPosFromWorldPos, cont, CreateVector2D(wx, wy))
+	local info = mapID and safe(C_Map.GetMapInfo, mapID)
+	return info and info.name or nil
 end
 
 -- Samler alle mulige stopp: levering, mål og ledige quester.

@@ -31,8 +31,26 @@ local function tierTag(s)
 	return TIER[t] .. " "
 end
 
-local function stepText(s)
+-- Hvem du henter questen hos eller leverer den til, fra biblioteket.
+local function who(s)
+	local q = s.lib
+	if not q then return end
+	if s.kind == "pickup" then
+		if q.gn then return "hos " .. q.gn end
+		if q.si then return "fra gjenstanden " .. q.si end
+	elseif s.kind == "turnin" then
+		local name = q.en or q.gn
+		if name then return "til " .. name end
+	end
+end
+UI.Who = who
+
+local function stepText(s, withWho)
 	local txt = ICON[s.kind] .. " " .. tierTag(s) .. VERB[s.kind] .. ": " .. s.title
+	if withWho then
+		local w = who(s)
+		if w then txt = txt .. " |cffc0c0c0" .. w .. "|r" end
+	end
 	if s.fromLib then txt = txt .. " |cff808080(bibl.)|r" end
 	return txt
 end
@@ -195,6 +213,11 @@ function UI.SetRoute(route, later, info)
 	if first then
 		mainText:SetText(stepText(first) .. levelTag(first))
 		local detail = objectiveLines(first)
+		local w = who(first)
+		if w then
+			w = "|cffffd100" .. w:sub(1, 1):upper() .. w:sub(2) .. "|r"
+			detail = (detail ~= "") and (w .. "\n" .. detail) or w
+		end
 		local lib = first.lib
 		if lib then
 			local worth = "|cffa0a0a0ca. " .. (lib.v or 0) .. " XP/min | " .. (first.xp or lib.x or 0) .. " XP|r"
@@ -217,7 +240,7 @@ function UI.SetRoute(route, later, info)
 		if s and i <= maxLines then
 			row.l:ClearAllPoints()
 			row.l:SetPoint("TOPLEFT", f, "TOPLEFT", 8, y)
-			row.l:SetText((i + 1) .. ". " .. stepText(s) .. levelTag(s))
+			row.l:SetText((i + 1) .. ". " .. stepText(s, true))
 			row.r:ClearAllPoints()
 			row.r:SetPoint("TOPRIGHT", f, "TOPRIGHT", -8, y)
 			row.l:Show()
@@ -257,6 +280,10 @@ function UI.SetRoute(route, later, info)
 	end
 	if #drop > 0 then
 		foot[#foot + 1] = "|cff808080Kan droppes fra loggen:|r " .. table.concat(drop, ", ")
+	end
+	-- Quester for nettopp denne figuren: klasse, yrke og rase.
+	for _, line in ipairs(state.info.personal or {}) do
+		foot[#foot + 1] = line
 	end
 	if state.info.usedLib then
 		foot[#foot + 1] = "|cff808080(bibl.) = fra biblioteket, ikke bekreftet av spillet. /fr hopp hvis questen ikke finnes.|r"

@@ -21,6 +21,7 @@ local lastZone, lastKey, lastPinKey
 local adviceCache = {}
 
 local accepted = {}
+local autoSkip = {} -- quester NPC-en ikke tilbod. Gjelder til neste innlogging.
 local xp = { start = nil, gained = 0, last = nil, lastMax = nil }
 
 local function say(msg)
@@ -67,6 +68,82 @@ local function advice(player, zoneMap, level, hi, routeEmpty)
 	return head .. " Prøv: " .. table.concat(names, ", ")
 end
 
+-- Linjer til panelet: quester for klassen, yrkene og rasen din, og yrker som star pa maks.
+local function personalLines(player, opts, route)
+	local lines = {}
+	local inRoute, inLog = {}, {}
+	for _, s in ipairs(route) do
+		if s.kind == "pickup" then inRoute[s.questID] = true else inLog[s.questID] = true end
+	end
+	local n = 0
+	for _, s in ipairs(D.Personal(player, opts, inLog)) do
+		if not inRoute[s.questID] and not opts.skip[s.questID] and not autoSkip[s.questID] and n < 3 then
+			n = n + 1
+			local where = s.d and string.format("%.1f km", s.d * 0.9144 / 1000) or "annet kontinent"
+			local w = UI.Who(s)
+			lines[#lines + 1] = "|cff66bbffFor deg (" .. s.why .. "):|r " .. s.title
+				.. (w and (" " .. w) or "") .. ", " .. where
+		end
+	end
+	local _, names, capped = D.Professions()
+	for line, max in pairs(capped or {}) do
+		lines[#lines + 1] = "|cffffd100" .. (names[line] or "Yrke") .. " er på maks (" .. max
+			.. "). Tren neste trinn hos yrkestreneren.|r"
+	end
+	return lines
+end
+
+-- Skriver hele listen for figuren i chatten: /fr meg
+local function printPersonal()
+	local player = D.Player()
+	if not player then say("ingen posisjon her") return end
+	local class = UnitClass("player")
+	local race = UnitRace("player")
+	local profs, names = D.Professions()
+	local plist = {}
+	for line, lvl in pairs(profs or {}) do plist[#plist + 1] = (names[line] or line) .. " " .. lvl end
+	say((race or "?") .. ", " .. (class or "?") .. ", nivå " .. (UnitLevel("player") or "?")
+		.. ". Yrker: " .. (#plist > 0 and table.concat(plist, ", ") or "ingen funnet"))
+	local list = D.Personal(player, ns.DB, {})
+	if #list == 0 then say("ingen klasse-, yrkes- eller rasequester for deg akkurat nå") return end
+	local tierName = { "S", "A", "B", "C", "I" }
+	for i = 1, math.min(15, #list) do
+		local s = list[i]
+		local zone = D.ZoneNameAt(s.cont, s.wx, s.wy) or "?"
+		local w = UI.Who(s)
+		print(string.format("  [%s] %s (%s, nivå %d) %s, %s%s", tierName[s.lib.t] or "?", s.title, s.why,
+			s.level, w or "", zone, s.d and string.format(", %.1f km", s.d * 0.9144 / 1000) or ""))
+	end
+	if #list > 15 then print("  ... og " .. (#list - 15) .. " til") end
+end
+
+-- Kontroll mot NPC-en: tilbyr han ikke questen biblioteket foreslo, hoppes den over.
+local function checkGiver(titlesOnly)
+	local name = UnitName("npc")
+	if type(name) ~= "string" or not ns.route then return end
+	local byId, byTitle = {}, {}
+	if titlesOnly then
+		for i = 1, (GetNumAvailableQuests() or 0) do
+			local t = GetAvailableTitle(i)
+			if t then byTitle[t] = true end
+		end
+	else
+		local avail = C_GossipInfo and C_GossipInfo.GetAvailableQuests and C_GossipInfo.GetAvailableQuests()
+		if type(avail) ~= "table" then return end
+		for _, q in ipairs(avail) do
+			if q.questID then byId[q.questID] = true end
+			if q.title then byTitle[q.title] = true end
+		end
+	end
+	for _, s in ipairs(ns.route) do
+		if s.fromLib and s.kind == "pickup" and s.lib and s.lib.gn == name
+			and not byId[s.questID] and not byTitle[s.title] then
+			autoSkip[s.questID] = true
+			say(name .. " tilbyr ikke '" .. s.title .. "'. Hoppet over til du logger inn på nytt.")
+		end
+	end
+end
+
 local function replan()
 	dirty = false
 	lastPlan = GetTime()
@@ -88,9 +165,11 @@ local function replan()
 		group = opts.group,
 		all = opts.all,
 		skip = opts.skip,
+		autoSkip = autoSkip,
 		logFull = meta.logFull,
 	}, lastKey)
 	ns.first = route[1]
+	ns.route = route
 
 	lastKey = route[1] and P.Key(route[1]) or nil
 	local level = UnitLevel("player") or 1
@@ -100,6 +179,7 @@ local function replan()
 		total = total,
 		logFull = meta.logFull,
 		usedLib = meta.usedLib,
+		personal = personalLines(player, opts, route),
 		advice = advice(player, zoneMap, level, hi, #route == 0),
 	})
 	setPin(route[1])
@@ -130,7 +210,8 @@ local ev = CreateFrame("Frame")
 local EVENTS = {
 	"PLAYER_ENTERING_WORLD", "QUEST_LOG_UPDATE", "QUEST_ACCEPTED", "QUEST_TURNED_IN",
 	"QUEST_REMOVED", "ZONE_CHANGED_NEW_AREA", "ZONE_CHANGED", "PLAYER_LEVEL_UP",
-	"QUESTLINE_UPDATE", "PLAYER_XP_UPDATE",
+	"QUESTLINE_UPDATE", "PLAYER_XP_UPDATE", "GOSSIP_SHOW", "QUEST_GREETING",
+	"SKILL_LINES_CHANGED", "TRADE_SKILL_LIST_UPDATE",
 }
 
 ev:RegisterEvent("ADDON_LOADED")
@@ -151,8 +232,15 @@ ev:SetScript("OnEvent", function(self, event, arg1, arg2)
 	end
 	if not ns.DB then return end
 
+	if event == "GOSSIP_SHOW" or event == "QUEST_GREETING" then
+		pcall(checkGiver, event == "QUEST_GREETING")
+	elseif event == "SKILL_LINES_CHANGED" or event == "TRADE_SKILL_LIST_UPDATE" then
+		D.RefreshProfessions()
+	end
+
 	if event == "PLAYER_ENTERING_WORLD" then
 		D.RefreshCompleted()
+		D.RefreshProfessions()
 	elseif event == "QUEST_ACCEPTED" then
 		if arg1 then accepted[arg1] = GetTime() end
 	elseif event == "QUEST_TURNED_IN" then
@@ -234,15 +322,19 @@ SlashCmdList["FOREVERRUTE"] = function(msg)
 	elseif cmd == "hopp" then
 		if arg == "nullstill" then
 			db.skip = {}
+			for k in pairs(autoSkip) do autoSkip[k] = nil end
 			say("ingen steg er hoppet over lenger")
 		elseif ns.first then
 			db.skip[ns.first.questID] = true
 			say("hoppet over: " .. ns.first.title .. " (/fr hopp nullstill angrer alle)")
 		end
+	elseif cmd == "meg" then
+		D.RefreshProfessions()
+		printPersonal()
 	elseif cmd == "reset" then
 		UI.ResetPos()
 	else
-		say("/fr (vis/skjul) | lås | skala N | antall N | lav | gruppe | alt | bibliotek | hopp | nivå N | pin | reset")
+		say("/fr (vis/skjul) | lås | skala N | antall N | lav | gruppe | alt | bibliotek | hopp | meg | nivå N | pin | reset")
 	end
 	dirty = true
 end

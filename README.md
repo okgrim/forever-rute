@@ -34,7 +34,7 @@ Tegnene i panelet: `!` hent quest, `?` lever quest, `*` løs et mål.
 
 ## Questbiblioteket
 
-Addonet har et bibliotek med 4 732 quester. Hver quest har en klasse som viser hvor mye den er verdt:
+Addonet har et bibliotek med 4 953 quester. Hver quest har en klasse som viser hvor mye den er verdt:
 
 | Klasse | Betydning |
 |---|---|
@@ -54,8 +54,11 @@ Hele listen ligger i [bibliotek/quester.csv](bibliotek/quester.csv). Vektene st�
 | `/fr bibliotek` | Forslag fra biblioteket: automatisk, alltid eller aldri |
 | `/fr hopp` | Hopp over neste steg, for eksempel en quest som ikke finnes |
 | `/fr hopp nullstill` | Angre alle hopp |
+| `/fr meg` | List quester for klassen, yrkene og rasen din |
 
-Steg merket `(bibl.)` kommer fra biblioteket og er ikke bekreftet av spillet.
+Steg merket `(bibl.)` kommer fra biblioteket og er ikke bekreftet av spillet. Panelet viser navnet på den du henter questen hos. Hvis du snakker med ham og han ikke tilbyr questen, hopper addonet over den selv.
+
+Biblioteket kjenner klasse-, yrkes- og rasequester. Panelet viser de tre nærmeste under «For deg», og varsler når et yrke står på maks.
 
 ## Kilder og lisens
 

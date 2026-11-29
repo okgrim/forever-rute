@@ -112,6 +112,8 @@ function P.Build(player, stops, opts, keepKey)
 			reason = "loggen er full"
 		elseif opts.skip and opts.skip[s.questID] then
 			reason = "hoppet over"
+		elseif s.kind == "pickup" and opts.autoSkip and opts.autoSkip[s.questID] then
+			reason = "tilbys ikke"
 		elseif s.kind ~= "turnin" and s.lib and s.lib.t == 5 and not opts.group then
 			reason = "instans"
 		elseif s.kind == "pickup" and s.lib and s.lib.t == 4 and not opts.all then

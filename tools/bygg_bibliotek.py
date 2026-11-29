@@ -51,14 +51,20 @@ SORT_SKIP = {
     -22: "sesong", -284: "spesial", -366: "sesong", -369: "sesong", -370: "sesong",
     -364: "darkmoon", -365: "krigsinnsats", -367: "rykte", -368: "invasjon",
     -25: "pvp", -344: "legendarisk", -1: "episk",
-    -24: "yrke", -101: "yrke", -121: "yrke", -181: "yrke", -182: "yrke",
-    -201: "yrke", -264: "yrke", -304: "yrke", -324: "yrke",
 }
+# Yrkesquester: zoneOrSort -> ferdighets-id. Tilbys bare figurer som har yrket.
+SORT_SKILL = {-24: 182, -101: 356, -121: 164, -181: 171, -182: 165,
+              -201: 202, -264: 197, -304: 185, -324: 129}
+# Klassemaske per trenertittel. Brukes nar en ny Forever-quest mangler klassekrav i kilden.
+TRAINER_CLASS = {"Warrior Trainer": 1, "Paladin Trainer": 2, "Hunter Trainer": 4, "Rogue Trainer": 8,
+                 "Priest Trainer": 16, "Shaman Trainer": 64, "Mage Trainer": 128,
+                 "Warlock Trainer": 256, "Druid Trainer": 1024}
+FACTION_MASKS = {0, 77, 178, 255}   # rasemasker (de 8 laveste bitene) som gjelder en hel fraksjon
 
-F_DUNGEON, F_ELITE, F_CLASS, F_XP_GUESS, F_TIMED_REAL, F_UNSURE = 1, 2, 4, 8, 16, 32
+F_DUNGEON, F_ELITE, F_CLASS, F_XP_GUESS, F_TIMED_REAL, F_UNSURE, F_PROF, F_RACE = 1, 2, 4, 8, 16, 32, 64, 128
 
 D = luadata.load(SRC, ["quest", "qg", "qe", "qx", "qrw", "qwk", "qinfo", "spw", "spm",
-                       "npc", "ind", "drop", "odrop", "umaa", "qsp"])
+                       "npc", "ind", "drop", "odrop", "umaa", "qsp", "obj", "start", "item"])
 quest, qx_all = D["quest"], D["qx"]
 
 # uiMap -> (kontinent, xmin, ymin, xmax, ymax). x er nord, y er vest (serverkoordinater).
@@ -137,11 +143,43 @@ def dist(a, b):
 
 
 def first_pos(keys):
+    """Forste giver/mottaker med kjent posisjon: (posisjon, nokkel)."""
     for k in keys or []:
         p = positions(k)
         if p:
-            return p[0]
+            return p[0], k
+    return None, (keys[0] if keys else None)
+
+
+def entity_name(key):
+    if not isinstance(key, str) or len(key) < 2:
+        return None
+    try:
+        num = int(key[1:])
+    except ValueError:
+        return None
+    row = D["npc"].get(num) if key[0] == "c" else D["obj"].get(num)
+    if isinstance(row, list):
+        row = row[0] if row else None
+    return row if isinstance(row, str) and row else None
+
+
+def npc_sub(key):
+    if isinstance(key, str) and key[:1] == "c":
+        row = D["npc"].get(int(key[1:]))
+        if isinstance(row, list) and len(row) > 1 and isinstance(row[1], str):
+            return row[1]
     return None
+
+
+# quest -> navnet pa gjenstanden som starter den
+start_item = {}
+for item, qv in D["start"].items():
+    irow = D["item"].get(item)
+    iname = irow[0] if isinstance(irow, list) and irow and isinstance(irow[0], str) else None
+    for qid in flat_ints(qv):
+        if iname:
+            start_item.setdefault(qid, iname)
 
 
 def field(row, n):
@@ -180,9 +218,12 @@ for qid, base in quest.items():
     if special % 2 == 1:
         skipped["kan gjentas"] += 1
         continue
-    if field(row, 14):
-        skipped["krever yrke"] += 1
-        continue
+    skill = None
+    req = field(row, 14)
+    if isinstance(req, list) and req and isinstance(req[0], int):
+        skill = (req[0], req[1] if len(req) > 1 and isinstance(req[1], int) else 1)
+    elif isinstance(sort, int) and sort in SORT_SKILL:
+        skill = (SORT_SKILL[sort], 1)
 
     creatures = ["c%d" % i for i in flat_ints(field(row, 8))]
     objects = ["o%d" % i for i in flat_ints(field(row, 9))]
@@ -236,8 +277,19 @@ for qid, base in quest.items():
     if elite:
         flags |= F_ELITE
         work *= ELITE_FACTOR
-    if field(row, 2):
+    classes = field(row, 2) or 0
+    gpos, gkey = first_pos(givers)
+    epos, ekey = first_pos(enders)
+    # Nye Forever-quester mangler ofte klassekrav. En quest fra en klassetrener gjelder klassen.
+    if not classes and qid >= NEW_CONTENT_ID:
+        classes = TRAINER_CLASS.get(npc_sub(gkey) or "", 0)
+    if classes:
         flags |= F_CLASS
+    if skill:
+        flags |= F_PROF
+    races = field(row, 1) or 0
+    if races % 256 not in FACTION_MASKS:
+        flags |= F_RACE
 
     timed = D["qwk"].get(qid)
     if isinstance(timed, list) and timed and isinstance(timed[0], (int, float)) and timed[0] > 0:
@@ -258,14 +310,28 @@ for qid, base in quest.items():
 
     Q[qid] = dict(
         id=qid, title=title, level=level, min=minlvl, xp=xp, flags=flags, work=work,
-        races=field(row, 1) or 0, classes=field(row, 2) or 0,
+        races=races, classes=classes, skill=skill,
+        gname=entity_name(gkey), ename=entity_name(ekey), sitem=start_item.get(qid),
         pre=flat_ints(field(row, 3)), pregroup=flat_ints(field(row, 4)),
         excl=flat_ints(field(row, 5)), nxt=field(row, 7) if isinstance(field(row, 7), int) else 0,
-        giver=first_pos(givers), ender=first_pos(enders), objs=cluster(obj_pts), tkeys=tkeys,
+        giver=gpos, ender=epos, objs=cluster(obj_pts), tkeys=tkeys,
         has_obj=bool(creatures or objects or items or explore or recorded or extra),
     )
     for k in tkeys:
         targets_by_key[k].add(qid)
+
+# Klassequester med samme navn som en kjent klassequest arver klassekravet
+# (de nye Forever-variantene av f.eks. "Taming the Beast" mangler det i kilden).
+title_class = {}
+for q in Q.values():
+    if q["classes"]:
+        title_class.setdefault(q["title"], q["classes"])
+inherited = 0
+for q in Q.values():
+    if not q["classes"] and q["id"] >= NEW_CONTENT_ID and q["title"] in title_class:
+        q["classes"] = title_class[q["title"]]
+        q["flags"] |= F_CLASS
+        inherited += 1
 
 # --- Andre runde: reise, synergi, kjeder, verdi ----------------------------------------------
 children = defaultdict(set)
@@ -344,9 +410,12 @@ def lua_pos(p):
     return "{%d,%d,%d}" % (p[0], round(p[1]), round(p[2]))
 
 
+def lua_str(v):
+    return '"%s"' % v.replace("\\", "\\\\").replace('"', '\\"')
+
+
 def lua_row(q):
-    name = q["title"].replace("\\", "\\\\").replace('"', '\\"')
-    parts = ['n="%s"' % name, "l=%d" % q["level"], "m=%d" % q["min"], "x=%d" % q["xp"], "t=%d" % q["tier"],
+    parts = ["n=" + lua_str(q["title"]), "l=%d" % q["level"], "m=%d" % q["min"], "x=%d" % q["xp"], "t=%d" % q["tier"],
              "v=%d" % round(q["xpm"])]
     if q["races"]:
         parts.append("r=%d" % q["races"])
@@ -367,6 +436,14 @@ def lua_row(q):
         for o in q["objs"]:
             flat += [o[0], round(o[1]), round(o[2])]
         parts.append("o=" + lua_list(flat))
+    if q["gname"]:
+        parts.append("gn=" + lua_str(q["gname"]))
+    if q["ename"] and q["ename"] != q["gname"]:
+        parts.append("en=" + lua_str(q["ename"]))
+    if q["sitem"] and not q["giver"]:
+        parts.append("si=" + lua_str(q["sitem"]))
+    if q["skill"]:
+        parts.append("sk={%d,%d}" % q["skill"])
     if q["flags"]:
         parts.append("f=%d" % q["flags"])
     return "t[%d]={%s}" % (q["id"], ",".join(parts))
@@ -378,7 +455,10 @@ lines = [
     "-- Data fra ForeverDB (github.com/foreverfraddons/forever-db), GPL-3.0. Kildene star i README.md.",
     "-- Felt: n navn, l niva, m minsteniva, x XP, t klasse (1 S, 2 A, 3 B, 4 C, 5 instans), v XP per minutt,",
     "-- r rasemaske, c klassemaske, p ett av disse ma vaere gjort, pg alle disse ma vaere gjort,",
-    "-- ex utelukkes av, g giver {kont,x,y}, e mottaker, o malomrader {kont,x,y,...}, f flagg.",
+    "-- ex utelukkes av, g giver {kont,x,y}, e mottaker, o malomrader {kont,x,y,...}, f flagg,",
+    "-- gn giverens navn, en mottakerens navn (nar det er en annen), si gjenstand som starter questen,",
+    "-- sk yrkeskrav {ferdighets-id, verdi}. Flagg: 1 instans, 2 elite, 4 klasse, 8 XP anslatt,",
+    "-- 16 tid malt, 32 usikker tid, 64 yrke, 128 rase.",
     "local ADDON, ns = ...",
     "ns.Lib = {}",
 ]
@@ -412,4 +492,9 @@ print("med giverposisjon:", sum(1 for q in Q.values() if q["giver"]),
       "| XP anslatt:", sum(1 for q in Q.values() if q["flags"] & F_XP_GUESS),
       "| tid malt i spillet:", sum(1 for q in Q.values() if q["flags"] & F_TIMED_REAL),
       "| usikker tid:", sum(1 for q in Q.values() if q["flags"] & F_UNSURE))
+print("klassekrav arvet fra navn:", inherited,
+      "| klassequester:", sum(1 for q in Q.values() if q["flags"] & F_CLASS),
+      "| yrkesquester:", sum(1 for q in Q.values() if q["flags"] & F_PROF),
+      "| rasequester:", sum(1 for q in Q.values() if q["flags"] & F_RACE),
+      "| med givernavn:", sum(1 for q in Q.values() if q["gname"]))
 print("Library.lua:", OUT_LUA.stat().st_size // 1024, "kB")
