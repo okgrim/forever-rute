@@ -12,12 +12,15 @@ local DEFAULTS = {
 	trivial = false, -- ta med grå quester
 	group = false,   -- ta med gruppe- og elitequester
 	pin = true,      -- sett spillets egen kartnål på neste steg
+	all = false,     -- ta med quester biblioteket mener kan droppes (klasse C)
+	libMode = "auto", -- bibliotekets forslag: auto (når spillet ikke viser noen), on, off
 }
 
 local dirty, lastPlan, lastRequest = true, 0, 0
 local lastZone, lastKey, lastPinKey
 local adviceCache = {}
 
+local accepted = {}
 local xp = { start = nil, gained = 0, last = nil, lastMax = nil }
 
 local function say(msg)
@@ -83,8 +86,11 @@ local function replan()
 	local route, later, total = P.Build(player, stops, {
 		maxOver = opts.maxOver,
 		group = opts.group,
+		all = opts.all,
+		skip = opts.skip,
 		logFull = meta.logFull,
 	}, lastKey)
+	ns.first = route[1]
 
 	lastKey = route[1] and P.Key(route[1]) or nil
 	local level = UnitLevel("player") or 1
@@ -93,6 +99,7 @@ local function replan()
 		zoneLabel = label,
 		total = total,
 		logFull = meta.logFull,
+		usedLib = meta.usedLib,
 		advice = advice(player, zoneMap, level, hi, #route == 0),
 	})
 	setPin(route[1])
@@ -127,7 +134,7 @@ local EVENTS = {
 }
 
 ev:RegisterEvent("ADDON_LOADED")
-ev:SetScript("OnEvent", function(self, event, arg1)
+ev:SetScript("OnEvent", function(self, event, arg1, arg2)
 	if event == "ADDON_LOADED" then
 		if arg1 ~= ADDON then return end
 		ForeverRuteDB = ForeverRuteDB or {}
@@ -135,12 +142,26 @@ ev:SetScript("OnEvent", function(self, event, arg1)
 			if ForeverRuteDB[k] == nil then ForeverRuteDB[k] = v end
 		end
 		ns.DB = ForeverRuteDB
+		ns.DB.skip = ns.DB.skip or {}       -- steg du har hoppet over med /fr hopp
+		ns.DB.learned = ns.DB.learned or {} -- målt XP og tid per quest du har levert
 		UI.Create()
 		for _, e in ipairs(EVENTS) do pcall(self.RegisterEvent, self, e) end
 		self:UnregisterEvent("ADDON_LOADED")
 		return
 	end
 	if not ns.DB then return end
+
+	if event == "PLAYER_ENTERING_WORLD" then
+		D.RefreshCompleted()
+	elseif event == "QUEST_ACCEPTED" then
+		if arg1 then accepted[arg1] = GetTime() end
+	elseif event == "QUEST_TURNED_IN" then
+		D.MarkCompleted(arg1)
+		if arg1 then
+			local t0 = accepted[arg1]
+			ns.DB.learned[arg1] = { xp = arg2 or 0, secs = t0 and math.floor(GetTime() - t0) or nil }
+		end
+	end
 
 	if event == "QUESTLINE_UPDATE" then
 		if arg1 and lastZone then requestOffers(lastZone) end
@@ -202,10 +223,26 @@ SlashCmdList["FOREVERRUTE"] = function(msg)
 		db.pin = not db.pin
 		lastPinKey = nil
 		say("kartnål på neste steg: " .. onOff(db.pin))
+	elseif cmd == "alt" then
+		db.all = not db.all
+		say("quester som kan droppes (klasse C): " .. onOff(db.all))
+	elseif cmd == "bibliotek" or cmd == "bibl" then
+		local nextMode = { auto = "on", on = "off", off = "auto" }
+		db.libMode = nextMode[db.libMode] or "auto"
+		local label = { auto = "bare når spillet ikke viser quester", on = "alltid", off = "aldri" }
+		say("forslag fra biblioteket: " .. label[db.libMode])
+	elseif cmd == "hopp" then
+		if arg == "nullstill" then
+			db.skip = {}
+			say("ingen steg er hoppet over lenger")
+		elseif ns.first then
+			db.skip[ns.first.questID] = true
+			say("hoppet over: " .. ns.first.title .. " (/fr hopp nullstill angrer alle)")
+		end
 	elseif cmd == "reset" then
 		UI.ResetPos()
 	else
-		say("/fr (vis/skjul) | lås | skala N | antall N | lav | gruppe | nivå N | pin | reset")
+		say("/fr (vis/skjul) | lås | skala N | antall N | lav | gruppe | alt | bibliotek | hopp | nivå N | pin | reset")
 	end
 	dirty = true
 end

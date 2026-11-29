@@ -2,7 +2,7 @@
 
 Addon for World of Warcraft: Forever. Det viser hvilke quester du bør ta, i hvilken rekkefølge, og hvor du skal gå.
 
-Addonet har ingen ferdig rute. Det leser questloggen din og de ledige questene i sonen, og regner ut korteste vei mellom dem. Det virker derfor for både Horde og Alliance.
+Addonet har ingen ferdig rute. Det leser questloggen din og de ledige questene i sonen, velger bort quester som gir lite XP for tiden de tar, og regner ut korteste vei mellom resten. Det virker for både Horde og Alliance.
 
 ## Installer
 
@@ -31,6 +31,43 @@ Addonet har ingen ferdig rute. Det leser questloggen din og de ledige questene i
 | `/fr reset` | Flytt panelet til midten |
 
 Tegnene i panelet: `!` hent quest, `?` lever quest, `*` løs et mål.
+
+## Questbiblioteket
+
+Addonet har et bibliotek med 4 732 quester. Hver quest har en klasse som viser hvor mye den er verdt:
+
+| Klasse | Betydning |
+|---|---|
+| **S** | Ta alltid. Blant de 20 % beste på nivået sitt. |
+| **A** | Ta. |
+| **B** | Ta hvis den ligger i veien. |
+| **C** | Kan droppes. Ruten tar den ikke med (`/fr alt` tar den med). |
+| **I** | Instansquest. Ruten tar den ikke med (`/fr gruppe` tar den med). |
+
+Verdien er anslått XP per minutt. Regnestykket bruker XP-belønning, reisevei mellom giver, mål og mottaker, antall mål, drop-rater, om målene deles med en annen quest, og XP fra oppfølgerquester. Tidene er anslag. 99 quester har tid målt av spillere, og 986 quester mangler måldata og er regnet med standardtid.
+
+Hele listen ligger i [bibliotek/quester.csv](bibliotek/quester.csv). Vektene står øverst i `tools/bygg_bibliotek.py`.
+
+| Kommando | Virkning |
+|---|---|
+| `/fr alt` | Ta med quester i klasse C |
+| `/fr bibliotek` | Forslag fra biblioteket: automatisk, alltid eller aldri |
+| `/fr hopp` | Hopp over neste steg, for eksempel en quest som ikke finnes |
+| `/fr hopp nullstill` | Angre alle hopp |
+
+Steg merket `(bibl.)` kommer fra biblioteket og er ikke bekreftet av spillet.
+
+## Kilder og lisens
+
+Biblioteket er bygd fra [ForeverDB](https://github.com/foreverfraddons/forever-db) (utgave 50726065), som fletter QuestieDB, AllTheThings, VMaNGOS, cMaNGOS, pfQuest og opptak fra spillere. Dataene er lisensiert under GPL-3.0. Addonet er derfor også lisensiert under GPL-3.0, se [LICENSE](LICENSE).
+
+## Bygg på nytt
+
+```powershell
+python -I tools/bygg_bibliotek.py
+```
+
+Skriptet leser ForeverDB-filene i `kilder/raw/foreverdb` og skriver `ForeverRute/Library.lua`. `tools/lag_pil.py` tegner 3D-pilen, og `tools/sjekk_lua.py` kontrollerer strukturen i Lua-filene.
 
 ## Ny utgivelse
 

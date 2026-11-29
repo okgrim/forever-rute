@@ -89,6 +89,112 @@ local function place(s, mapID, x, y)
 	end
 end
 
+-- Plasserer et stopp fra bibliotekets verdenskoordinater {kont, x, y}.
+local function placeWorld(s, cont, wx, wy)
+	s.cont, s.wx, s.wy = cont, wx, wy
+	s.fromLibPos = true
+	-- Kartkoordinater trengs bare for kartnålen.
+	local mapID, pos = safe(C_Map.GetMapPosFromWorldPos, cont, CreateVector2D(wx, wy))
+	if mapID and pos then
+		local x, y = pos:GetXY()
+		if x and y and x > 0 and x < 1 and y > 0 and y < 1 then
+			s.mapID, s.x, s.y = mapID, x, y
+		end
+	end
+end
+
+-- Nærmeste målområde i biblioteket på spillerens kontinent.
+local function nearestArea(o, player)
+	local best, bd
+	for i = 1, #o - 2, 3 do
+		if o[i] == player.cont then
+			local d = dist(player.wx, player.wy, o[i + 1], o[i + 2])
+			if not bd or d < bd then best, bd = i, d end
+		end
+	end
+	if best then return o[best], o[best + 1], o[best + 2] end
+end
+
+local function hasBit(mask, n)
+	return math.floor(mask / 2 ^ (n - 1)) % 2 == 1
+end
+
+-- Fullførte quester. Hentes samlet, fordi biblioteket sjekker mange forutsetninger.
+local completed
+function D.RefreshCompleted()
+	local list = safe(C_QuestLog.GetAllCompletedQuestIDs)
+	if type(list) == "table" then
+		completed = {}
+		for _, id in ipairs(list) do completed[id] = true end
+	end
+end
+function D.MarkCompleted(id)
+	if completed and id then completed[id] = true end
+end
+local function isDone(id)
+	if completed then return completed[id] or false end
+	return safe(C_QuestLog.IsQuestFlaggedCompleted, id) and true or false
+end
+
+local LIB_RANGE = 2500 -- yards. Biblioteket foreslår bare quester i nærheten.
+
+-- Quester fra biblioteket som figuren kan ta nå.
+local function libraryOffers(player, opts, inLog, seen, stops)
+	local lib = ns.Lib
+	if not lib then return end
+	local level = UnitLevel("player") or 1
+	local _, _, raceID = UnitRace("player")
+	local _, _, classID = UnitClass("player")
+	local grey = safe(C_QuestLog.GetTrivialRange)
+	if type(grey) ~= "number" or grey <= 0 then grey = 6 end
+	for id, q in pairs(lib) do
+		local g = q.g
+		if g and g[1] == player.cont and not seen[id] and not inLog[id]
+			and q.m <= level and q.l <= level + opts.maxOver
+			and (opts.trivial or q.l > level - grey) then
+			local d = dist(player.wx, player.wy, g[2], g[3])
+			if d <= LIB_RANGE
+				and (not q.r or not raceID or hasBit(q.r, raceID))
+				and (not q.c or not classID or hasBit(q.c, classID))
+				and not isDone(id) then
+				local ok = true
+				if q.p then
+					ok = false
+					for _, pre in ipairs(q.p) do
+						if isDone(pre) then ok = true break end
+					end
+				end
+				if ok and q.pg then
+					for _, pre in ipairs(q.pg) do
+						if not isDone(pre) then ok = false break end
+					end
+				end
+				if ok and q.ex then
+					for _, ex in ipairs(q.ex) do
+						if isDone(ex) or inLog[ex] then ok = false break end
+					end
+				end
+				if ok then
+					seen[id] = true
+					local s = {
+						kind = "pickup",
+						questID = id,
+						title = safe(C_QuestLog.GetTitleForQuestID, id) or q.n or ("Quest " .. id),
+						level = q.l,
+						group = false,
+						trivial = q.l <= level - grey,
+						xp = q.x or 0,
+						lib = q,
+						fromLib = true,
+					}
+					placeWorld(s, g[1], g[2], g[3])
+					stops[#stops + 1] = s
+				end
+			end
+		end
+	end
+end
+
 -- Samler alle mulige stopp: levering, mål og ledige quester.
 function D.Collect(player, opts)
 	local zoneMap = D.ZoneMap(player.mapID)
@@ -118,6 +224,9 @@ function D.Collect(player, opts)
 					trivial = safe(C_QuestLog.IsQuestTrivial, id) and true or false,
 					xp = safe(GetQuestLogRewardXP, id) or 0,
 				}
+				local lib = ns.Lib and ns.Lib[id]
+				s.lib = lib
+				if s.xp == 0 and lib then s.xp = lib.x or 0 end
 				local p = pois[id]
 				if p then
 					place(s, zoneMap, p.x, p.y)
@@ -125,12 +234,22 @@ function D.Collect(player, opts)
 					local m, x, y = safe(C_QuestLog.GetNextWaypoint, id)
 					if m and x and y then place(s, m, x, y) end
 				end
+				-- Spillet ga ingen posisjon: bruk biblioteket.
+				if not s.wx and lib then
+					if done and lib.e then
+						placeWorld(s, lib.e[1], lib.e[2], lib.e[3])
+					elseif not done and lib.o then
+						local c, wx, wy = nearestArea(lib.o, player)
+						if c then placeWorld(s, c, wx, wy) end
+					end
+				end
 				stops[#stops + 1] = s
 			end
 		end
 	end
 
 	local seen = {}
+	local apiOffers = 0
 	local function offer(li)
 		if type(li) ~= "table" then return end
 		local id = li.questID
@@ -154,8 +273,14 @@ function D.Collect(player, opts)
 			daily = li.isDaily and true or false,
 			xp = 0,
 		}
+		s.lib = ns.Lib and ns.Lib[id]
+		if s.lib then
+			s.xp = s.lib.x or 0
+			if s.level == 0 then s.level = s.lib.l or 0 end
+		end
 		place(s, zoneMap, li.x, li.y)
 		stops[#stops + 1] = s
+		apiOffers = apiOffers + 1
 	end
 
 	if C_QuestLine then
@@ -167,9 +292,19 @@ function D.Collect(player, opts)
 		end
 	end
 
+	-- Biblioteket foreslår quester når spillet selv ikke viser noen ("auto"), eller alltid ("on").
+	local usedLib = false
+	if opts.libMode == "on" or (opts.libMode ~= "off" and apiOffers == 0) then
+		local before = #stops
+		libraryOffers(player, opts, inLog, seen, stops)
+		usedLib = #stops > before
+	end
+
 	local maxLog = safe(C_QuestLog.GetMaxNumQuestsCanAccept)
 	return stops, {
 		zoneMap = zoneMap,
+		apiOffers = apiOffers,
+		usedLib = usedLib,
 		logCount = logCount,
 		logFull = (maxLog and maxLog > 0 and logCount >= maxLog) or false,
 	}

@@ -21,6 +21,22 @@ local VERB = {
 	objective = "Gjør",
 }
 
+-- Klassen fra biblioteket: S ta alltid, A ta, B ta hvis den ligger i veien, C kan droppes, I instans.
+local TIER = {
+	"|cffff8000S|r", "|cff40c040A|r", "|cffffffffB|r", "|cff808080C|r", "|cffa335eeI|r",
+}
+local function tierTag(s)
+	local t = s.lib and s.lib.t
+	if not t or not TIER[t] then return "" end
+	return TIER[t] .. " "
+end
+
+local function stepText(s)
+	local txt = ICON[s.kind] .. " " .. tierTag(s) .. VERB[s.kind] .. ": " .. s.title
+	if s.fromLib then txt = txt .. " |cff808080(bibl.)|r" end
+	return txt
+end
+
 local f, arrow, distText, mainText, objText, xpText, zoneText, footer
 local lines = {}
 local state = { route = {}, later = {} }
@@ -90,12 +106,13 @@ function UI.Create()
 	xpText:SetJustifyH("RIGHT")
 
 	arrow = f:CreateTexture(nil, "ARTWORK")
-	arrow:SetSize(44, 44)
-	arrow:SetPoint("TOPLEFT", 10, -24)
-	arrow:SetTexture("Interface\\AddOns\\ForeverRute\\arrow")
+	arrow:SetSize(60, 60)
+	arrow:SetPoint("TOPLEFT", 4, -18)
+	arrow:SetTexture("Interface\\AddOns\\ForeverRute\\arrow3d")
+	arrow:SetTexCoord(0, 1 / 8, 0, 1 / 8)
 
 	distText = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-	distText:SetPoint("TOP", arrow, "BOTTOM", 0, -2)
+	distText:SetPoint("TOP", arrow, "BOTTOM", 0, 6)
 
 	mainText = f:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
 	mainText:SetPoint("TOPLEFT", 66, -24)
@@ -176,8 +193,14 @@ function UI.SetRoute(route, later, info)
 
 	local first = route[1]
 	if first then
-		mainText:SetText(ICON[first.kind] .. " " .. VERB[first.kind] .. ": " .. first.title .. levelTag(first))
-		objText:SetText(objectiveLines(first))
+		mainText:SetText(stepText(first) .. levelTag(first))
+		local detail = objectiveLines(first)
+		local lib = first.lib
+		if lib then
+			local worth = "|cffa0a0a0ca. " .. (lib.v or 0) .. " XP/min | " .. (first.xp or lib.x or 0) .. " XP|r"
+			detail = (detail ~= "") and (detail .. "\n" .. worth) or worth
+		end
+		objText:SetText(detail)
 	else
 		mainText:SetText(state.info.message or "Ingen flere quester her.")
 		objText:SetText("")
@@ -185,7 +208,7 @@ function UI.SetRoute(route, later, info)
 		distText:SetText("")
 	end
 
-	local topH = math.max(62, (mainText:GetStringHeight() or 14) + (objText:GetStringHeight() or 0) + 6)
+	local topH = math.max(70, (mainText:GetStringHeight() or 14) + (objText:GetStringHeight() or 0) + 6)
 	local y = -24 - topH - 4
 	local maxLines = math.min(ns.DB.lines or 6, MAX_LINES)
 	for i = 1, MAX_LINES do
@@ -194,7 +217,7 @@ function UI.SetRoute(route, later, info)
 		if s and i <= maxLines then
 			row.l:ClearAllPoints()
 			row.l:SetPoint("TOPLEFT", f, "TOPLEFT", 8, y)
-			row.l:SetText((i + 1) .. ". " .. ICON[s.kind] .. " " .. VERB[s.kind] .. ": " .. s.title .. levelTag(s))
+			row.l:SetText((i + 1) .. ". " .. stepText(s) .. levelTag(s))
 			row.r:ClearAllPoints()
 			row.r:SetPoint("TOPRIGHT", f, "TOPRIGHT", -8, y)
 			row.l:Show()
@@ -222,6 +245,21 @@ function UI.SetRoute(route, later, info)
 	end
 	for _, r in ipairs(order) do
 		foot[#foot + 1] = "Lagt til side: " .. reasons[r] .. " (" .. r .. ")"
+	end
+	-- Quester i loggen som biblioteket mener kan droppes.
+	local drop = {}
+	for _, list in ipairs({ route, later }) do
+		for _, s in ipairs(list) do
+			if s.kind == "objective" and s.lib and s.lib.t == 4 and #drop < 4 then
+				drop[#drop + 1] = s.title
+			end
+		end
+	end
+	if #drop > 0 then
+		foot[#foot + 1] = "|cff808080Kan droppes fra loggen:|r " .. table.concat(drop, ", ")
+	end
+	if state.info.usedLib then
+		foot[#foot + 1] = "|cff808080(bibl.) = fra biblioteket, ikke bekreftet av spillet. /fr hopp hvis questen ikke finnes.|r"
 	end
 	if state.info.logFull then foot[#foot + 1] = "|cffff4020Questloggen er full.|r" end
 	if state.info.advice then foot[#foot + 1] = state.info.advice end
@@ -262,7 +300,10 @@ function UI.Tick()
 		local east = dx * ax.ex + dy * ax.ey
 		-- Vinkel mot urviseren fra nord, samme konvensjon som GetPlayerFacing.
 		local rel = math.atan2(-east, north) - facing
-		arrow:SetRotation(rel)
+		-- 3D-pil: arket har 64 vinkler i 8 x 8 ruter. Rute 0 peker rett fram.
+		local idx = math.floor(rel / (2 * math.pi) * 64 + 0.5) % 64
+		local col, row = idx % 8, math.floor(idx / 8)
+		arrow:SetTexCoord(col / 8, (col + 1) / 8, row / 8, (row + 1) / 8)
 		local off = math.abs(((rel + math.pi) % (2 * math.pi)) - math.pi)
 		if off < 0.45 then
 			arrow:SetVertexColor(0.3, 1, 0.3)
