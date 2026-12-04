@@ -144,6 +144,25 @@ local function checkGiver(titlesOnly)
 	end
 end
 
+-- Krysser ut en quest: den foreslås ikke igjen for denne figuren.
+function ns.CrossOut(stop)
+	if not stop or not ns.DB then return end
+	ns.DB.skip[stop.questID] = { n = stop.title, t = time() }
+	say("krysset ut: " .. stop.title .. " (/fr kryss angre henter den tilbake)")
+	dirty = true
+	lastPlan = 0
+end
+
+local function crossedList()
+	local list = {}
+	for id, v in pairs(ns.DB.skip) do
+		local e = type(v) == "table" and v or {}
+		list[#list + 1] = { id = id, n = e.n or ("Quest " .. id), t = e.t or 0 }
+	end
+	table.sort(list, function(a, b) return a.t > b.t end)
+	return list
+end
+
 local function replan()
 	dirty = false
 	lastPlan = GetTime()
@@ -223,7 +242,11 @@ ev:SetScript("OnEvent", function(self, event, arg1, arg2)
 			if ForeverRuteDB[k] == nil then ForeverRuteDB[k] = v end
 		end
 		ns.DB = ForeverRuteDB
-		ns.DB.skip = ns.DB.skip or {}       -- steg du har hoppet over med /fr hopp
+		-- Quester du har krysset ut. Én liste per figur.
+		local who = (UnitName("player") or "?") .. "-" .. (GetRealmName and GetRealmName() or "?")
+		ns.DB.skipBy = ns.DB.skipBy or {}
+		ns.DB.skipBy[who] = ns.DB.skipBy[who] or {}
+		ns.DB.skip = ns.DB.skipBy[who]
 		ns.DB.learned = ns.DB.learned or {} -- målt XP og tid per quest du har levert
 		UI.Create()
 		for _, e in ipairs(EVENTS) do pcall(self.RegisterEvent, self, e) end
@@ -319,14 +342,33 @@ SlashCmdList["FOREVERRUTE"] = function(msg)
 		db.libMode = nextMode[db.libMode] or "auto"
 		local label = { auto = "bare når spillet ikke viser quester", on = "alltid", off = "aldri" }
 		say("forslag fra biblioteket: " .. label[db.libMode])
-	elseif cmd == "hopp" then
+	elseif cmd == "hopp" or cmd == "kryss" then
 		if arg == "nullstill" then
-			db.skip = {}
+			for k in pairs(db.skip) do db.skip[k] = nil end
 			for k in pairs(autoSkip) do autoSkip[k] = nil end
-			say("ingen steg er hoppet over lenger")
+			say("ingen quester er krysset ut lenger")
+		elseif arg == "angre" then
+			local list = crossedList()
+			if list[1] then
+				db.skip[list[1].id] = nil
+				say("hentet tilbake: " .. list[1].n)
+			else
+				say("ingen quester er krysset ut")
+			end
+		elseif arg == "liste" or (cmd == "kryss" and arg == "") then
+			local list = crossedList()
+			if #list == 0 then
+				say("ingen quester er krysset ut")
+			else
+				say(#list .. " krysset ut (nyeste først):")
+				for i = 1, math.min(20, #list) do print("  " .. list[i].n .. " (" .. list[i].id .. ")") end
+				if #list > 20 then print("  ... og " .. (#list - 20) .. " til") end
+			end
+		elseif tonumber(arg) and db.skip[tonumber(arg)] then
+			db.skip[tonumber(arg)] = nil
+			say("hentet tilbake quest " .. arg)
 		elseif ns.first then
-			db.skip[ns.first.questID] = true
-			say("hoppet over: " .. ns.first.title .. " (/fr hopp nullstill angrer alle)")
+			ns.CrossOut(ns.first)
 		end
 	elseif cmd == "meg" then
 		D.RefreshProfessions()
@@ -334,7 +376,7 @@ SlashCmdList["FOREVERRUTE"] = function(msg)
 	elseif cmd == "reset" then
 		UI.ResetPos()
 	else
-		say("/fr (vis/skjul) | lås | skala N | antall N | lav | gruppe | alt | bibliotek | hopp | meg | nivå N | pin | reset")
+		say("/fr (vis/skjul) | lås | skala N | antall N | lav | gruppe | alt | bibliotek | hopp | kryss | meg | nivå N | pin | reset")
 	end
 	dirty = true
 end

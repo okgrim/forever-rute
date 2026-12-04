@@ -55,6 +55,7 @@ local function stepText(s, withWho)
 	return txt
 end
 
+local mainCross
 local f, arrow, distText, mainText, objText, xpText, zoneText, footer
 local lines = {}
 local state = { route = {}, later = {} }
@@ -79,6 +80,33 @@ end
 local function savePos()
 	local point, _, rel, x, y = f:GetPoint(1)
 	ns.DB.pos = { point, rel, x, y }
+end
+
+-- Liten kryss-knapp. Et klikk krysser ut forslaget, så addonet slutter å foreslå questen.
+local function makeCross(parent)
+	local b = CreateFrame("Button", nil, parent)
+	b:SetSize(12, 12)
+	local t = b:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+	t:SetPoint("CENTER", 0, 0)
+	t:SetText("|cffc04040x|r")
+	b:SetScript("OnEnter", function(self)
+		t:SetText("|cffff2020x|r")
+		GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+		GameTooltip:SetText("Kryss ut")
+		GameTooltip:AddLine("Slutt å foreslå denne questen.", 1, 1, 1, true)
+		GameTooltip:AddLine("/fr kryss viser listen, /fr kryss angre henter den siste tilbake.", 0.7, 0.7, 0.7, true)
+		GameTooltip:Show()
+	end)
+	b:SetScript("OnLeave", function()
+		t:SetText("|cffc04040x|r")
+		GameTooltip:Hide()
+	end)
+	b:SetScript("OnClick", function(self)
+		GameTooltip:Hide()
+		if self.stop and ns.CrossOut then ns.CrossOut(self.stop) end
+	end)
+	b:Hide()
+	return b
 end
 
 function UI.Create()
@@ -134,9 +162,12 @@ function UI.Create()
 
 	mainText = f:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
 	mainText:SetPoint("TOPLEFT", 66, -24)
-	mainText:SetWidth(WIDTH - 74)
+	mainText:SetWidth(WIDTH - 90)
 	mainText:SetJustifyH("LEFT")
 	mainText:SetWordWrap(true)
+
+	mainCross = makeCross(f)
+	mainCross:SetPoint("TOPRIGHT", f, "TOPRIGHT", -6, -24)
 
 	objText = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
 	objText:SetPoint("TOPLEFT", mainText, "BOTTOMLEFT", 0, -3)
@@ -146,12 +177,12 @@ function UI.Create()
 
 	for i = 1, MAX_LINES do
 		local l = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-		l:SetWidth(WIDTH - 62)
+		l:SetWidth(WIDTH - 76)
 		l:SetJustifyH("LEFT")
 		l:SetWordWrap(false)
 		local r = f:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
 		r:SetJustifyH("RIGHT")
-		lines[i] = { l = l, r = r }
+		lines[i] = { l = l, r = r, x = makeCross(f) }
 	end
 
 	footer = f:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
@@ -224,7 +255,10 @@ function UI.SetRoute(route, later, info)
 			detail = (detail ~= "") and (detail .. "\n" .. worth) or worth
 		end
 		objText:SetText(detail)
+		mainCross.stop = first
+		mainCross:SetShown(first.kind == "pickup")
 	else
+		mainCross:Hide()
 		mainText:SetText(state.info.message or "Ingen flere quester her.")
 		objText:SetText("")
 		arrow:Hide()
@@ -238,8 +272,12 @@ function UI.SetRoute(route, later, info)
 		local s = route[i + 1]
 		local row = lines[i]
 		if s and i <= maxLines then
+			row.x.stop = s
+			row.x:ClearAllPoints()
+			row.x:SetPoint("TOPLEFT", f, "TOPLEFT", 6, y)
+			row.x:SetShown(s.kind == "pickup")
 			row.l:ClearAllPoints()
-			row.l:SetPoint("TOPLEFT", f, "TOPLEFT", 8, y)
+			row.l:SetPoint("TOPLEFT", f, "TOPLEFT", 22, y)
 			row.l:SetText((i + 1) .. ". " .. stepText(s, true))
 			row.r:ClearAllPoints()
 			row.r:SetPoint("TOPRIGHT", f, "TOPRIGHT", -8, y)
@@ -249,6 +287,7 @@ function UI.SetRoute(route, later, info)
 		else
 			row.l:Hide()
 			row.r:Hide()
+			row.x:Hide()
 			row.r:SetText("")
 		end
 	end

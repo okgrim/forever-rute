@@ -52,9 +52,14 @@ Hele listen ligger i [bibliotek/quester.csv](bibliotek/quester.csv). Vektene st�
 |---|---|
 | `/fr alt` | Ta med quester i klasse C |
 | `/fr bibliotek` | Forslag fra biblioteket: automatisk, alltid eller aldri |
-| `/fr hopp` | Hopp over neste steg, for eksempel en quest som ikke finnes |
-| `/fr hopp nullstill` | Angre alle hopp |
+| `/fr hopp` | Kryss ut neste steg, for eksempel en quest som ikke finnes |
+| `/fr kryss` | List questene du har krysset ut |
+| `/fr kryss angre` | Hent tilbake den siste du krysset ut |
+| `/fr kryss 123` | Hent tilbake questen med denne id-en |
+| `/fr kryss nullstill` | Hent tilbake alle |
 | `/fr meg` | List quester for klassen, yrkene og rasen din |
+
+Hvert forslag om å hente en quest har et rødt kryss. Klikk krysset, så slutter addonet å foreslå questen. Listen gjelder figuren du spiller.
 
 Steg merket `(bibl.)` kommer fra biblioteket og er ikke bekreftet av spillet. Panelet viser navnet på den du henter questen hos. Hvis du snakker med ham og han ikke tilbyr questen, hopper addonet over den selv.
 
