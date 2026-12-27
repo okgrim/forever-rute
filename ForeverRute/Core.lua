@@ -396,7 +396,8 @@ SlashCmdList["FOREVERRUTE"] = function(msg)
 			ns.CrossOut(ns.first)
 		end
 	elseif cmd == "talent" or cmd == "talenter" then
-		ns.Talents.Print(say)
+		ns.Talents.Command(arg, say)
+		replan()
 	elseif cmd == "buff" or cmd == "buffer" then
 		ns.Buffs.Command(arg, say)
 		lastBuffs = 0

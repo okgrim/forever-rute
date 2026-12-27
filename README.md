@@ -71,7 +71,9 @@ Hele listen ligger i [bibliotek/quester.csv](bibliotek/quester.csv). Vektene st�
 | `/fr kryss 123` | Hent tilbake questen med denne id-en |
 | `/fr kryss nullstill` | Hent tilbake alle |
 | `/fr meg` | List quester for klassen, yrkene og rasen din |
-| `/fr talent` | Vis talentbygget og hva som gjenstår |
+| `/fr talent` | Vis talentbygget, hva som gjenstår og hvilke bygg som finnes |
+| `/fr talent <navn>` | Velg et annet bygg, for eksempel `/fr talent holy` |
+| `/fr talent vis <navn>` | Vis et bygg uten å velge det |
 
 Listen over fjernede quester gjelder figuren du spiller.
 
@@ -81,7 +83,7 @@ Biblioteket kjenner klasse-, yrkes- og rasequester. Panelet viser de tre nærmes
 
 ## Talentbygg
 
-Addonet har et levlingsbygg for Paladin: Retribution 12/8/31. Panelet viser neste talent, og varsler i rødt når du har et ledig talentpoeng. `/fr talent` viser hele rekkefølgen. Andre klasser har ikke bygg ennå; legg dem til i `ForeverRute/Talents.lua`.
+Addonet har bygg for Paladin (Retribution 12/8/31) og Priest (Shadow 13/0/38 for levling alene, Holy 14/37/0 for healing i instanser, Discipline 38/13/0 for skjold og healing i liten gruppe). Det første bygget er standard, og `/fr talent <navn>` bytter. Panelet viser neste talent, og varsler i rødt når du har et ledig talentpoeng. `/fr talent` viser hele rekkefølgen. Andre klasser har ikke bygg ennå; legg dem til i `ForeverRute/Talents.lua`.
 
 ## Buff-varsler
 
