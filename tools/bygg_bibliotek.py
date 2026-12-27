@@ -151,6 +151,18 @@ def first_pos(keys):
     return None, (keys[0] if keys else None)
 
 
+def all_spots(keys, limit=8):
+    """Alle steder en quest kan hentes eller leveres: hver giver, og hver klynge av
+    forekomster. Tom liste nar det bare finnes ett sted."""
+    out = []
+    for k in keys or []:
+        name = entity_name(k)
+        for c in cluster(positions(k), limit=4):
+            if all(dist(c, o[0]) > 100 for o in out):
+                out.append((c, name))
+    return out[:limit] if len(out) > 1 else []
+
+
 def entity_name(key):
     if not isinstance(key, str) or len(key) < 2:
         return None
@@ -314,7 +326,7 @@ for qid, base in quest.items():
         gname=entity_name(gkey), ename=entity_name(ekey), sitem=start_item.get(qid),
         pre=flat_ints(field(row, 3)), pregroup=flat_ints(field(row, 4)),
         excl=flat_ints(field(row, 5)), nxt=field(row, 7) if isinstance(field(row, 7), int) else 0,
-        giver=gpos, ender=epos, objs=cluster(obj_pts), tkeys=tkeys,
+        giver=gpos, ender=epos, galts=all_spots(givers), ealts=all_spots(enders), objs=cluster(obj_pts), tkeys=tkeys,
         has_obj=bool(creatures or objects or items or explore or recorded or extra),
     )
     for k in tkeys:
@@ -431,6 +443,11 @@ def lua_row(q):
         parts.append("g=" + lua_pos(q["giver"]))
     if q["ender"]:
         parts.append("e=" + lua_pos(q["ender"]))
+    for key, alts in (("ga", q["galts"]), ("ea", q["ealts"])):
+        if alts and q["giver" if key == "ga" else "ender"]:
+            parts.append(key + "={" + ",".join(
+                "{%d,%d,%d%s}" % (p[0], round(p[1]), round(p[2]), ("," + lua_str(n)) if n else "")
+                for p, n in alts) + "}")
     if q["objs"]:
         flat = []
         for o in q["objs"]:
@@ -456,6 +473,7 @@ lines = [
     "-- Felt: n navn, l niva, m minsteniva, x XP, t klasse (1 S, 2 A, 3 B, 4 C, 5 instans), v XP per minutt,",
     "-- r rasemaske, c klassemaske, p ett av disse ma vaere gjort, pg alle disse ma vaere gjort,",
     "-- ex utelukkes av, g giver {kont,x,y}, e mottaker, o malomrader {kont,x,y,...}, f flagg,",
+    "-- ga alle steder questen kan hentes {{kont,x,y,navn},...}, ea alle steder den kan leveres,",
     "-- gn giverens navn, en mottakerens navn (nar det er en annen), si gjenstand som starter questen,",
     "-- sk yrkeskrav {ferdighets-id, verdi}. Flagg: 1 instans, 2 elite, 4 klasse, 8 XP anslatt,",
     "-- 16 tid malt, 32 usikker tid, 64 yrke, 128 rase.",

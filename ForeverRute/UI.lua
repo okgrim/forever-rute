@@ -49,10 +49,11 @@ local function who(s)
 	local q = s.lib
 	if not q then return end
 	if s.kind == "pickup" then
-		if q.gn then return "hos " .. q.gn end
+		local gn = s.gname or q.gn
+		if gn then return "hos " .. gn end
 		if q.si then return "fra gjenstanden " .. q.si end
 	elseif s.kind == "turnin" then
-		local name = q.en or q.gn
+		local name = s.ename or q.en or q.gn
 		if name then return "til " .. name end
 	end
 end
@@ -159,6 +160,9 @@ local function showTip(owner, s)
 		GameTooltip:AddLine("Antatt. Biblioteket tror questen finnes her, men spillet har ikke bekreftet at du kan ta den.", 1, 1, 1, true)
 	elseif s.kind == "pickup" then
 		GameTooltip:AddLine("Bekreftet. Spillet viser at du kan ta questen nå.", 1, 1, 1, true)
+	end
+	if (s.spots or 1) > 1 then
+		GameTooltip:AddLine("Kildene oppgir " .. s.spots .. " mulige steder. Addonet viser det nærmeste.", 1, 1, 1, true)
 	end
 	GameTooltip:AddLine("Klikk krysset for å fjerne questen fra listen.", 1, 0.82, 0, true)
 	GameTooltip:Show()
@@ -314,14 +318,20 @@ local function updateMark(first, nav, px, py, clamped, maybe)
 	local key = tostring(first.questID) .. first.kind .. (maybe and "1" or "0")
 	if mark.key ~= key or mark.nav ~= nav then
 		mark.key, mark.nav = key, nav
-		paint(mark.tex, maybe)
-		setCell(mark.tex, 32)
+		mark.tex:SetTexture(MEDIA .. (maybe and "marker_q" or "marker"))
+		if maybe then
+			mark.tex:SetVertexColor(0.85, 0.90, 1.00)
+		else
+			mark.tex:SetVertexColor(1.00, 0.80, 0.20)
+		end
 		local w = who(first)
 		mark.t1:SetText((maybe and "Antatt quest" or VERB[first.kind]) .. (w and (" " .. w) or ""))
 		mark.t2:SetText(first.title or "")
 		mark:ClearAllPoints()
 		mark:SetPoint("BOTTOM", nav, "CENTER", 0, 30)
 	end
+	-- Pilen spretter opp og ned over målet.
+	mark.tex:SetPoint("BOTTOM", 0, 4 + 10 * math.abs(math.sin(GetTime() * 3.2)))
 	mark:Show()
 end
 
@@ -342,7 +352,7 @@ local function groundUpdate(self, elapsed)
 	if not okN then nav = nil end
 	if nav then
 		-- Retning etter kameraet: fra føttene til målet på skjermen, rettet opp for perspektivet.
-		rel = math.atan2(-px, (py - (ns.DB.groundY or -60)) / 0.5)
+		rel = math.atan2(-px, (py - (ns.DB.groundY or -115)) / 0.5)
 	end
 	updateMark(first, nav, px, py, clamped, maybe)
 	if not rel or ns.DB.ground == false then
@@ -367,7 +377,7 @@ function UI.GroundLayout()
 	local size = 320 * (ns.DB.groundScale or 1)
 	ground:SetSize(size, size)
 	ground:ClearAllPoints()
-	ground:SetPoint("CENTER", UIParent, "CENTER", 0, ns.DB.groundY or -60)
+	ground:SetPoint("CENTER", UIParent, "CENTER", 0, ns.DB.groundY or -115)
 	ground.dist:ClearAllPoints()
 	ground.dist:SetPoint("TOP", ground, "CENTER", 0, -size * 0.30)
 	ground:Show()
@@ -396,11 +406,10 @@ function createGround()
 	mark:SetSize(220, 96)
 	mark:EnableMouse(false)
 	mark.tex = mark:CreateTexture(nil, "ARTWORK")
-	mark.tex:SetSize(72, 72)
-	mark.tex:SetPoint("BOTTOM", 0, -8)
-	mark.tex:SetBlendMode("ADD")
+	mark.tex:SetSize(48, 48)
+	mark.tex:SetPoint("BOTTOM", 0, 4)
 	mark.t2 = mark:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-	mark.t2:SetPoint("BOTTOM", mark.tex, "TOP", 0, -14)
+	mark.t2:SetPoint("BOTTOM", mark, "BOTTOM", 0, 66)
 	mark.t2:SetTextColor(1, 1, 1)
 	mark.t1 = mark:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
 	mark.t1:SetPoint("BOTTOM", mark.t2, "TOP", 0, 2)

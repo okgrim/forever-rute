@@ -215,7 +215,21 @@ local function context(opts, inLog)
 	}
 end
 
-local function libStop(id, q, ctx)
+-- Velger det nærmeste av flere mulige steder. Gir kont, x, y, navn og antall steder.
+local function nearest(main, alts, player)
+	local c, x, y, name = main[1], main[2], main[3], nil
+	if not alts or not player then return c, x, y, nil, 1 end
+	local best = (c == player.cont) and dist(player.wx, player.wy, x, y) or math.huge
+	for _, a in ipairs(alts) do
+		if a[1] == player.cont then
+			local d = dist(player.wx, player.wy, a[2], a[3])
+			if d < best then best, c, x, y, name = d, a[1], a[2], a[3], a[4] end
+		end
+	end
+	return c, x, y, name, #alts
+end
+
+local function libStop(id, q, ctx, player)
 	local s = {
 		kind = "pickup",
 		questID = id,
@@ -227,7 +241,9 @@ local function libStop(id, q, ctx)
 		lib = q,
 		fromLib = true,
 	}
-	placeWorld(s, q.g[1], q.g[2], q.g[3])
+	local c, x, y, name, n = nearest(q.g, q.ga, player)
+	placeWorld(s, c, x, y)
+	s.gname, s.spots = name, n
 	return s
 end
 
@@ -237,12 +253,13 @@ local function libraryOffers(player, opts, inLog, seen, stops)
 	if not lib then return end
 	local ctx = context(opts, inLog)
 	for id, q in pairs(lib) do
-		local g = q.g
-		if g and g[1] == player.cont and not seen[id]
-			and dist(player.wx, player.wy, g[2], g[3]) <= LIB_RANGE
-			and eligible(id, q, ctx) then
-			seen[id] = true
-			stops[#stops + 1] = libStop(id, q, ctx)
+		if q.g and not seen[id] then
+			local c, x, y = nearest(q.g, q.ga, player)
+			if c == player.cont and dist(player.wx, player.wy, x, y) <= LIB_RANGE
+				and eligible(id, q, ctx) then
+				seen[id] = true
+				stops[#stops + 1] = libStop(id, q, ctx, player)
+			end
 		end
 	end
 end
@@ -260,7 +277,7 @@ function D.Personal(player, opts, inLog)
 		local isProf = math.floor(f / 64) % 2 == 1
 		local isRace = math.floor(f / 128) % 2 == 1
 		if (isClass or isProf or isRace) and q.g and eligible(id, q, ctx) then
-			local s = libStop(id, q, ctx)
+			local s = libStop(id, q, ctx, player)
 			s.why = isClass and "klasse" or isProf and "yrke" or "rase"
 			s.d = (s.cont == player.cont) and dist(player.wx, player.wy, s.wx, s.wy) or nil
 			out[#out + 1] = s
@@ -323,7 +340,9 @@ function D.Collect(player, opts)
 				-- Spillet ga ingen posisjon: bruk biblioteket.
 				if not s.wx and lib then
 					if done and lib.e then
-						placeWorld(s, lib.e[1], lib.e[2], lib.e[3])
+						local c, x, y, name, n = nearest(lib.e, lib.ea, player)
+						placeWorld(s, c, x, y)
+						s.ename, s.spots = name, n
 					elseif not done and lib.o then
 						local c, wx, wy = nearestArea(lib.o, player)
 						if c then placeWorld(s, c, wx, wy) end

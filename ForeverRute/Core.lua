@@ -16,7 +16,7 @@ local DEFAULTS = {
 	world = true,    -- merke i spillverdenen og sving-varsel
 	ground = true,   -- pil på bakken foran figuren
 	groundScale = 1,
-	groundY = -60,   -- pilens høyde på skjermen, fra midten
+	groundY = -115,   -- pilens høyde på skjermen, fra midten
 	libMode = "auto", -- bibliotekets forslag: auto (når spillet ikke viser noen), on, off
 }
 
@@ -141,7 +141,7 @@ local function checkGiver(titlesOnly)
 		end
 	end
 	for _, s in ipairs(ns.route) do
-		if s.fromLib and s.kind == "pickup" and s.lib and s.lib.gn == name
+		if s.fromLib and s.kind == "pickup" and s.lib and (s.gname or s.lib.gn) == name
 			and not byId[s.questID] and not byTitle[s.title] then
 			autoSkip[s.questID] = true
 			say(name .. " tilbyr ikke '" .. s.title .. "'. Hoppet over til du logger inn på nytt.")
@@ -262,6 +262,8 @@ ev:SetScript("OnEvent", function(self, event, arg1, arg2)
 	if event == "ADDON_LOADED" then
 		if arg1 ~= ADDON then return end
 		ForeverRuteDB = ForeverRuteDB or {}
+		-- 0.11.0: bakkepilen sto for høyt. Flytt den som ikke er justert selv.
+		if ForeverRuteDB and ForeverRuteDB.groundY == -60 then ForeverRuteDB.groundY = nil end
 		for k, v in pairs(DEFAULTS) do
 			if ForeverRuteDB[k] == nil then ForeverRuteDB[k] = v end
 		end

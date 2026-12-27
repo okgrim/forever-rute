@@ -3,6 +3,7 @@
 -- Felt: n navn, l niva, m minsteniva, x XP, t klasse (1 S, 2 A, 3 B, 4 C, 5 instans), v XP per minutt,
 -- r rasemaske, c klassemaske, p ett av disse ma vaere gjort, pg alle disse ma vaere gjort,
 -- ex utelukkes av, g giver {kont,x,y}, e mottaker, o malomrader {kont,x,y,...}, f flagg,
+-- ga alle steder questen kan hentes {{kont,x,y,navn},...}, ea alle steder den kan leveres,
 -- gn giverens navn, en mottakerens navn (nar det er en annen), si gjenstand som starter questen,
 -- sk yrkeskrav {ferdighets-id, verdi}. Flagg: 1 instans, 2 elite, 4 klasse, 8 XP anslatt,
 -- 16 tid malt, 32 usikker tid, 64 yrke, 128 rase.
@@ -30,8 +31,8 @@ t[22]={n="Goretusk Liver Pie",l=12,m=9,x=900,t=2,v=271,r=4294967373,g={0,-10112,
 t[23]={n="Ursangous's Paw",l=24,m=20,x=2000,t=2,v=498,r=8589934770,p={6383},e={1,2311,-2555},en="Senani Thunderheart",si="Ursangous's Paw",f=32}
 t[24]={n="Shadumbra's Head",l=27,m=20,x=2200,t=2,v=529,r=8589934770,p={6383},e={1,2311,-2555},en="Senani Thunderheart",si="Shadumbra's Head",f=32}
 t[25]={n="Stonetalon Standstill",l=25,m=23,x=2000,t=4,v=262,r=8589934770,g={1,2366,-2548},e={1,2366,-2548},o={1,1966,-1246,1,1988,-1022,1,1975,-1135},gn="Mastok Wrilehiss"}
-t[26]={n="A Lesson to Learn",l=16,m=16,x=100,t=4,v=79,r=8,c=1024,g={1,10179,2564},e={1,8020,-2679},gn="Mathrengyl Bearwalker",en="Dendrite Starblaze",f=132}
-t[27]={n="A Lesson to Learn",l=16,m=16,x=100,t=4,v=49,r=32,c=1024,g={1,-1039,-282},e={1,8020,-2679},gn="Turak Runetotem",en="Dendrite Starblaze",f=132}
+t[26]={n="A Lesson to Learn",l=16,m=16,x=100,t=4,v=79,r=8,c=1024,g={1,10179,2564},e={1,8020,-2679},ga={{1,10179,2564,"Mathrengyl Bearwalker"},{1,-1039,-282,"Turak Runetotem"}},gn="Mathrengyl Bearwalker",en="Dendrite Starblaze",f=132}
+t[27]={n="A Lesson to Learn",l=16,m=16,x=100,t=4,v=49,r=32,c=1024,g={1,-1039,-282},e={1,8020,-2679},ga={{1,-1039,-282,"Turak Runetotem"},{1,10179,2564,"Mathrengyl Bearwalker"}},gn="Turak Runetotem",en="Dendrite Starblaze",f=132}
 t[28]={n="Trial of the Lake",l=16,m=16,x=900,t=1,v=707,r=32,c=1024,p={27},g={1,8020,-2679},e={1,7874,-2224},o={1,7854,-2212},gn="Dendrite Starblaze",en="Tajarri",f=132}
 t[29]={n="Trial of the Lake",l=16,m=16,x=900,t=1,v=707,r=8,c=1024,p={26},g={1,8020,-2679},e={1,7874,-2224},o={1,7854,-2212},gn="Dendrite Starblaze",en="Tajarri",f=132}
 t[30]={n="Trial of the Sea Lion",l=16,m=16,x=900,t=2,v=323,r=32,c=1024,p={28},g={1,7874,-2224},e={1,8020,-2679},o={1,7854,-2212},gn="Tajarri",en="Dendrite Starblaze",f=132}
@@ -107,7 +108,7 @@ t[104]={n="The Coastal Menace",l=20,m=15,x=1600,t=2,v=550,g={0,-11407,1966},e={0
 t[105]={n="Alas, Andorhal",l=60,m=50,x=83000,t=2,v=19875,r=8589934770,p={5098},g={0,1761,-723},e={0,1761,-723},o={0,1383,-1531},gn="High Executor Derrington"}
 t[106]={n="Young Lovers",l=6,m=5,x=150,t=2,v=234,r=4294967373,g={0,-10014,38},e={0,-9930,500},gn="Maybell Maclure",en="Tommy Joe Stonefield"}
 t[107]={n="Note to William",l=6,m=5,x=150,t=1,v=323,r=4294967373,p={111},g={0,-9881,323},e={0,-9460,32},gn="Gramma Stonefield",en="William Pestle"}
-t[109]={n="Report to Gryan Stoutmantle",l=10,m=9,x=650,t=1,v=623,r=4294967373,g={0,-10129,1055},e={0,-10509,1045},gn="Farmer Saldean",en="Gryan Stoutmantle"}
+t[109]={n="Report to Gryan Stoutmantle",l=10,m=9,x=650,t=1,v=623,r=4294967373,g={0,-10129,1055},e={0,-10509,1045},ga={{0,-10129,1055,"Farmer Saldean"},{0,-9852,918,"Farmer Furlbrow"},{0,-9466,74,"Marshal Dughan"},{0,-9610,-1032,"Guard Thomas"},{0,-9545,-1401,"Marshal Haggard"},{0,-9663,694,"Deputy Rainer"}},gn="Farmer Saldean",en="Gryan Stoutmantle"}
 t[110]={n="Insect Part Analysis",l=48,m=39,x=450,t=1,v=5937,p={10},g={1,-7139,-3683},e={1,-7115,-3730},gn="Senior Surveyor Fizzledowser",en="Alchemist Pestlezugg"}
 t[111]={n="Speak with Gramma",l=6,m=5,x=150,t=1,v=406,r=4294967373,p={106},g={0,-9930,500},e={0,-9881,323},gn="Tommy Joe Stonefield",en="Gramma Stonefield"}
 t[112]={n="Collecting Kelp",l=7,m=5,x=300,t=2,v=168,r=4294967373,p={107},g={0,-9460,32},e={0,-9460,32},o={0,-9504,-412,0,-9524,-286,0,-9442,-410},gn="William Pestle"}
@@ -136,7 +137,7 @@ t[135]={n="The Defias Brotherhood",l=18,m=14,x=700,t=2,v=409,r=4294967373,p={132
 t[136]={n="Captain Sander's Hidden Treasure",l=16,m=10,x=600,t=4,v=156,e={0,-10514,2110},en="Captain's Footlocker",si="Captain Sander's Treasure Map",f=32}
 t[138]={n="Captain Sander's Hidden Treasure",l=16,m=10,x=600,t=1,v=839,p={136},g={0,-10514,2110},e={0,-10515,1599},gn="Captain's Footlocker",en="Broken Barrel"}
 t[139]={n="Captain Sander's Hidden Treasure",l=16,m=10,x=600,t=1,v=708,p={138},g={0,-10515,1599},e={0,-9797,1595},gn="Broken Barrel",en="Old Jug"}
-t[140]={n="Captain Sander's Hidden Treasure",l=16,m=10,x=1200,t=1,v=973,p={139},g={0,-9797,1595},e={0,-9794,2108},gn="Old Jug",en="Locked Chest"}
+t[140]={n="Captain Sander's Hidden Treasure",l=16,m=10,x=1200,t=1,v=973,p={139},g={0,-9797,1595},e={0,-9794,2108},ga={{0,-9797,1595,"Old Jug"},{0,-9794,2108,"Locked Chest"}},gn="Old Jug",en="Locked Chest"}
 t[141]={n="The Defias Brotherhood",l=18,m=14,x=350,t=2,v=460,r=4294967373,p={135},g={0,-8815,362},e={0,-10509,1045},gn="Master Mathias Shaw",en="Gryan Stoutmantle"}
 t[142]={n="The Defias Brotherhood",l=18,m=14,x=1400,t=1,v=664,r=4294967373,p={141},g={0,-10509,1045},e={0,-10509,1045},o={0,-11025,1460,0,-11018,1438},gn="Gryan Stoutmantle"}
 t[143]={n="Messenger to Westfall",l=14,m=14,x=500,t=3,v=142,r=4294967373,p={121},g={0,-9219,-2222},e={0,-10509,1045},gn="Magistrate Solomon",en="Gryan Stoutmantle"}
@@ -225,11 +226,11 @@ t[227]={n="Morgan Ladimore",l=35,m=28,x=250,t=4,v=188,r=4294967373,p={225},g={0,
 t[228]={n="Mor'Ladim",l=35,m=28,x=2100,t=3,v=365,r=4294967373,p={227},g={0,-10560,-1152},e={0,-10560,-1152},o={0,-10389,383},gn="Commander Althea Ebonlocke"}
 t[229]={n="The Daughter Who Lived",l=35,m=28,x=250,t=4,v=125,r=4294967373,p={228},g={0,-10560,-1152},e={0,-10582,-1173},gn="Commander Althea Ebonlocke",en="Watcher Ladimore",f=32}
 t[230]={n="Sven's Camp",l=25,m=20,x=1000,t=2,v=514,r=4294967373,p={95},g={0,-11116,-513},e={0,-10330,623},gn="Mound of loose dirt",en="Sven Yorgen"}
-t[231]={n="A Daughter's Love",l=35,m=28,x=1400,t=3,v=512,r=4294967373,p={229},g={0,-10582,-1173},e={0,-10240,355},gn="Watcher Ladimore",en="A Weathered Grave"}
+t[231]={n="A Daughter's Love",l=35,m=28,x=1400,t=3,v=512,r=4294967373,p={229},g={0,-10582,-1173},e={0,-10240,355},ga={{0,-10582,-1173,"Watcher Ladimore"},{0,-10240,355,"A Weathered Grave"}},gn="Watcher Ladimore",en="A Weathered Grave"}
 t[232]={n="Errand for Apothecary Zinge",l=45,m=38,x=400,t=2,v=1578,r=8589934770,g={0,1443,392},e={0,1528,311},gn="Apothecary Zinge",en="Alessandro Luca"}
 t[233]={n="Coldridge Valley Mail Delivery",l=3,m=1,x=200,t=1,v=295,r=4294967373,p={179},g={0,-6215,328},e={0,-6222,689},gn="Sten Stoutarm",en="Talin Keeneye"}
 t[234]={n="Coldridge Valley Mail Delivery",l=4,m=1,x=250,t=1,v=326,r=4294967373,p={233},g={0,-6222,689},e={0,-6363,567},gn="Talin Keeneye",en="Grelin Whitebeard"}
-t[235]={n="The Ashenvale Hunt",l=20,m=20,x=150,t=1,v=845,r=8589934770,ex={742,6382},g={1,1569,-4207},e={1,2311,-2555},gn="Warcaller Gorlach",en="Senani Thunderheart"}
+t[235]={n="The Ashenvale Hunt",l=20,m=20,x=150,t=1,v=845,r=8589934770,ex={742,6382},g={1,1569,-4207},e={1,2311,-2555},ga={{1,1569,-4207,"Warcaller Gorlach"},{1,1655,-4356,"Warcaller Gorlach"}},gn="Warcaller Gorlach",en="Senani Thunderheart"}
 t[236]={n="Awaiting Word",l=21,m=17,x=1300,t=2,v=548,g={0,-10923,-385},e={0,-10071,-1379},gn="Watcher Dodds",en="Watcher Callahan"}
 t[237]={n="In Defense of the King's Lands",l=15,m=10,x=1100,t=2,v=409,r=4294967373,p={224},g={0,-5893,-2643},e={0,-5893,-2643},o={0,-6062,-2962,0,-6060,-2794,0,-4877,-3320},gn="Mountaineer Gravelgaw"}
 t[238]={n="Errand for Apothecary Zinge",l=45,m=38,x=400,t=1,v=2782,r=8589934770,p={232},g={0,1528,311},e={0,1443,392},gn="Alessandro Luca",en="Apothecary Zinge"}
@@ -240,8 +241,8 @@ t[244]={n="Encroaching Gnolls",l=16,m=11,x=300,t=1,v=1263,r=4294967373,g={0,-961
 t[245]={n="Eight-Legged Menaces",l=21,m=17,x=1300,t=4,v=229,r=4294967373,g={0,-10923,-385},e={0,-10923,-385},o={0,-10743,555,0,-10640,542,0,-10857,553},gn="Watcher Dodds"}
 t[246]={n="Assessing the Threat",l=17,m=11,x=950,t=4,v=149,r=4294967373,p={244},g={0,-9444,-2238},e={0,-9444,-2238},o={0,-9760,-2229,0,-9616,-2487,0,-9781,-2327},gn="Deputy Feldon"}
 t[247]={n="The Hunt Completed",l=30,m=20,x=3100,t=2,v=477,r=8589934770,pg={2,23,24},g={1,2311,-2555},e={1,2311,-2555},gn="Senani Thunderheart",f=32}
-t[248]={n="Looking Further",l=22,m=20,x=1300,t=1,v=2083,r=4294967373,p={94},g={0,-9253,-3405},e={0,-9297,-2944},gn="Old Lion Statue",en="An Empty Jar"}
-t[249]={n="Morganth",l=27,m=20,x=2800,t=3,v=290,r=4294967373,p={248},g={0,-9553,-728},e={0,-9553,-728},o={0,-9292,-3310},gn="Theocritus"}
+t[248]={n="Looking Further",l=22,m=20,x=1300,t=1,v=2083,r=4294967373,p={94},g={0,-9253,-3405},e={0,-9297,-2944},ga={{0,-9253,-3405,"Old Lion Statue"},{0,-9297,-2944,"An Empty Jar"}},gn="Old Lion Statue",en="An Empty Jar"}
+t[249]={n="Morganth",l=27,m=20,x=2800,t=3,v=290,r=4294967373,p={248},g={0,-9553,-728},e={0,-9553,-728},ga={{0,-9553,-728,"Theocritus"},{0,-9253,-3405,"Old Lion Statue"}},o={0,-9292,-3310},gn="Theocritus"}
 t[250]={n="A Dark Threat Looms",l=18,m=16,x=700,t=1,v=1724,r=4294967373,g={0,-4738,-3264},e={0,-4731,-3540},gn="Chief Engineer Hinderweir VII",en="Suspicious Barrel"}
 t[251]={n="Translate Abercrombie's Note",l=30,m=20,x=250,t=4,v=198,r=4294967373,p={160},g={0,-10552,-1109},e={0,-10574,-1127},gn="Lord Ello Ebonlocke",en="Sirra Von'Indi",f=32}
 t[252]={n="Translation to Ello",l=30,m=20,x=250,t=4,v=266,r=4294967373,p={401},g={0,-10574,-1127},e={0,-10552,-1109},gn="Sirra Von'Indi",en="Lord Ello Ebonlocke",f=32}
@@ -392,7 +393,7 @@ t[411]={n="The Prodigal Lich Returns",l=12,m=5,x=900,t=1,v=540,r=8589934770,p={4
 t[412]={n="Operation Recombobulation",l=10,m=7,x=850,t=3,v=121,r=4294967373,g={0,-5498,-456},e={0,-5498,-456},o={0,-5315,545,0,-5078,449,0,-5080,502},gn="Razzle Sprysprocket"}
 t[413]={n="Shimmer Stout",l=10,m=8,x=400,t=2,v=148,r=4294967373,p={315},g={0,-5378,315},e={0,-5480,-2447},gn="Rejold Barleybrew",en="Mountaineer Barleybrew"}
 t[414]={n="Stout to Kadrell",l=10,m=8,x=650,t=1,v=565,r=4294967373,p={413},g={0,-5480,-2447},e={0,-5402,-2895},gn="Mountaineer Barleybrew",en="Mountaineer Kadrell"}
-t[415]={n="Rejold's New Brew",l=10,m=8,x=100,t=2,v=196,r=4294967373,p={315},g={0,-5467,-632},e={0,-5378,315},gn="Pilot Bellowfiz",en="Rejold Barleybrew"}
+t[415]={n="Rejold's New Brew",l=10,m=8,x=100,t=2,v=196,r=4294967373,p={315},g={0,-5467,-632},e={0,-5378,315},ga={{0,-5467,-632,"Pilot Bellowfiz"},{0,-5574,-464,"Tharek Blackstone"}},gn="Pilot Bellowfiz",en="Rejold Barleybrew"}
 t[416]={n="Rat Catching",l=11,m=10,x=900,t=2,v=249,r=4294967373,g={0,-5402,-2895},e={0,-5402,-2895},o={0,-4877,-2980,0,-4962,-2971,0,-4742,-3065},gn="Mountaineer Kadrell"}
 t[417]={n="A Pilot's Revenge",l=11,m=8,x=650,t=2,v=236,r=4294967373,p={419},g={0,-5065,-2122},e={0,-5164,-2330},o={0,-5117,-2056},gn="A Dwarven Corpse",en="Pilot Hammerfoot"}
 t[418]={n="Thelsamar Blood Sausages",l=11,m=7,x=900,t=5,v=57,r=4294967373,g={0,-5394,-2954},e={0,-5394,-2954},o={0,-9164,-2713,1,2831,-3087,1,2804,-2455},gn="Vidra Hearthstove",f=1}
@@ -442,7 +443,7 @@ t[463]={n="The Greenwarden",l=21,m=20,x=850,t=2,v=619,r=4294967373,g={0,-3792,-8
 t[464]={n="War Banners",l=28,m=23,x=2300,t=2,v=604,r=4294967373,p={473},g={0,-3732,-797},e={0,-3732,-797},o={0,-3431,-2431,0,-3645,-2590,0,-3433,-2320},gn="Captain Stoutfist"}
 t[465]={n="Nek'rosh's Gambit",l=31,m=23,x=1900,t=2,v=1265,r=4294967373,pg={464,98221},g={0,-3732,-797},e={0,-3444,-2352},gn="Captain Stoutfist",en="Dragonmaw Catapult"}
 t[466]={n="Search for Incendicite",l=22,m=20,x=1800,t=4,v=203,r=4294967373,p={467},g={0,-5473,-642},e={0,-5473,-642},o={0,-3884,-2334,0,-3798,-2453,0,-3806,-2355},gn="Pilot Stonegear"}
-t[467]={n="Stonegear's Search",l=23,m=20,x=450,t=3,v=315,r=4294967373,g={0,-5402,-2895},e={0,-5473,-642},gn="Mountaineer Kadrell",en="Pilot Stonegear"}
+t[467]={n="Stonegear's Search",l=23,m=20,x=450,t=3,v=315,r=4294967373,g={0,-5402,-2895},e={0,-5473,-642},ga={{0,-5402,-2895,"Mountaineer Kadrell"},{0,-5065,-1289,"Pilot Longbeard"}},gn="Mountaineer Kadrell",en="Pilot Stonegear"}
 t[468]={n="Report to Mountaineer Rockgar",l=21,m=19,x=150,t=2,v=576,r=4294967373,g={0,-5402,-2895},e={0,-4678,-2695},gn="Mountaineer Kadrell",en="Mountaineer Rockgar"}
 t[469]={n="Daily Delivery",l=21,m=18,x=850,t=3,v=281,r=4294967373,g={0,-3233,-2454},e={0,-3684,-743},gn="Einar Stonegrip",en="James Halloran"}
 t[470]={n="Digging Through the Ooze",l=24,m=19,x=2400,t=4,v=158,r=4294967373,g={0,-3746,-877},e={0,-3746,-877},o={0,-2832,-2221,0,-3429,-3172,0,-3578,-3267},gn="Sida"}
@@ -452,7 +453,7 @@ t[473]={n="Report to Captain Stoutfist",l=28,m=23,x=250,t=4,v=266,r=4294967373,p
 t[474]={n="Defeat Nek'rosh",l=32,m=23,x=2600,t=2,v=852,r=4294967373,p={465},g={0,-3444,-2352},e={0,-3732,-797},o={0,-3654,-2601},gn="Dragonmaw Catapult",en="Captain Stoutfist"}
 t[475]={n="A Troubling Breeze",l=6,m=4,x=250,t=1,v=539,r=4294967373,g={1,9888,966},e={1,9845,441},gn="Athridas Bearmantle",en="Gaerolas Talvethren"}
 t[476]={n="Gnarlpine Corruption",l=6,m=4,x=550,t=1,v=848,r=4294967373,p={475},g={1,9845,441},e={1,9888,966},gn="Gaerolas Talvethren",en="Athridas Bearmantle"}
-t[477]={n="Border Crossings",l=14,m=10,x=1000,t=1,v=1037,r=8589934770,g={0,521,1603},e={0,-22,1354},gn="Shadow Priest Allister",en="Dalaran Crate"}
+t[477]={n="Border Crossings",l=14,m=10,x=1000,t=1,v=1037,r=8589934770,g={0,521,1603},e={0,-22,1354},ga={{0,521,1603,"Shadow Priest Allister"},{0,-22,1354,"Dalaran Crate"}},gn="Shadow Priest Allister",en="Dalaran Crate"}
 t[478]={n="Maps and Runes",l=14,m=10,x=750,t=1,v=814,r=8589934770,p={477},g={0,-22,1354},e={0,521,1603},gn="Dalaran Crate",en="Shadow Priest Allister"}
 t[479]={n="Ambermill Investigations",l=16,m=10,x=1200,t=2,v=444,r=8589934770,p={482},g={0,521,1603},e={0,521,1603},o={0,-83,902,0,-177,1000,0,-181,914},gn="Shadow Priest Allister"}
 t[480]={n="The Weaver",l=22,m=10,x=1800,t=3,v=345,r=8589934770,pg={479,95981},g={0,521,1603},e={0,521,1603},o={0,-133,787},gn="Shadow Priest Allister"}
@@ -464,7 +465,7 @@ t[485]={n="Find OOX-09/HL!",l=48,m=43,x=4400,t=2,v=1188,e={0,500,-3475},en="Homi
 t[486]={n="Ursal the Mauler",l=12,m=4,x=1200,t=3,v=190,r=4294967373,p={483},g={1,9888,966},e={1,9888,966},o={1,9123,1838},gn="Athridas Bearmantle"}
 t[487]={n="The Road to Darnassus",l=8,m=5,x=700,t=2,v=205,r=4294967373,g={1,9837,966},e={1,9837,966},o={1,10020,1475,1,10009,1383,1,10092,1458},gn="Moon Priestess Amara"}
 t[488]={n="Zenn's Bidding",l=5,m=4,x=450,t=2,v=139,r=4294967373,g={1,9926,737},e={1,9926,737},o={1,9794,1133,1,9900,1143,1,9700,1138},gn="Zenn Foulhoof"}
-t[489]={n="Seek Redemption!",l=7,m=4,x=650,t=2,v=209,r=4294967373,p={488},g={1,9811,963},e={1,9926,737},o={1,9780,1145,1,9172,1376,1,9154,1516},gn="Sentinel Kyra Starsong",en="Zenn Foulhoof"}
+t[489]={n="Seek Redemption!",l=7,m=4,x=650,t=2,v=209,r=4294967373,p={488},g={1,9811,963},e={1,9926,737},ga={{1,9811,963,"Sentinel Kyra Starsong"},{1,10091,1665,"Sentinel Shayla Nightbreeze"}},o={1,9780,1145,1,9172,1376,1,9154,1516},gn="Sentinel Kyra Starsong",en="Zenn Foulhoof"}
 t[490]={n="Bounty: Gnarlpine Furbolg",l=8,m=5,x=650,t=2,v=286,r=4294967373,g={1,10091,1665},e={1,10091,1665},o={1,10020,1475,1,10050,314,1,9154,1734},gn="Sentinel Shayla Nightbreeze"}
 t[491]={n="Wand to Bethor",l=18,m=12,x=1700,t=1,v=870,r=8589934770,p={461},g={0,972,705},e={0,1766,67},gn="Dusty Shelf",en="Bethor Iceshard"}
 t[492]={n="A New Plague",l=11,m=6,x=900,t=1,v=1200,r=8589934770,p={369},g={0,2259,347},e={0,2289,234},gn="Apothecary Johaan",en="Captured Mountaineer"}
@@ -484,8 +485,8 @@ t[506]={n="Blackmoore's Legacy",l=36,m=29,x=2100,t=1,v=2887,r=8589934770,p={503}
 t[507]={n="Lord Aliden Perenolde",l=42,m=29,x=4300,t=2,v=1163,r=8589934770,p={506},g={0,-41,-957},e={0,1233,-317},o={0,1228,-317},gn="Krusk",en="Elysa"}
 t[508]={n="Taretha's Gift",l=40,m=29,x=3900,t=1,v=1537,r=8589934770,p={507},g={0,1233,-317},e={0,-41,-957},gn="Elysa",en="Krusk"}
 t[509]={n="Elixir of Agony",l=28,m=24,x=2300,t=2,v=715,r=8589934770,g={0,-7,-899},e={0,-7,-899},o={0,-908,-999,0,-916,-948},gn="Apothecary Lydon"}
-t[510]={n="Foreboding Plans",l=34,m=26,x=1400,t=2,v=1172,r=4294967373,g={0,231,-849},e={0,-861,-474},gn="Syndicate Documents",en="Magistrate Henry Maleb"}
-t[511]={n="Encrypted Letter",l=34,m=30,x=1400,t=2,v=1161,r=4294967373,g={0,231,-849},e={0,-818,-552},gn="Syndicate Documents",en="Loremaster Dibbs"}
+t[510]={n="Foreboding Plans",l=34,m=26,x=1400,t=2,v=1172,r=4294967373,g={0,231,-849},e={0,-861,-474},ga={{0,231,-849,"Syndicate Documents"},{0,-33,-559,"Syndicate Documents"}},gn="Syndicate Documents",en="Magistrate Henry Maleb"}
+t[511]={n="Encrypted Letter",l=34,m=30,x=1400,t=2,v=1161,r=4294967373,g={0,231,-849},e={0,-818,-552},ga={{0,231,-849,"Syndicate Documents"},{0,-33,-559,"Syndicate Documents"}},gn="Syndicate Documents",en="Loremaster Dibbs"}
 t[512]={n="Noble Deaths",l=36,m=26,x=2800,t=3,v=405,r=4294967373,p={510},g={0,-861,-474},e={0,-861,-474},o={0,1227,-296,0,1139,-325,0,679,-929},gn="Magistrate Henry Maleb"}
 t[513]={n="Elixir of Agony",l=28,m=24,x=1200,t=1,v=876,r=8589934770,p={509},g={0,-7,-899},e={0,1434,405},gn="Apothecary Lydon",en="Master Apothecary Faranell"}
 t[514]={n="Letter to Stormpike",l=34,m=30,x=1400,t=3,v=408,r=4294967373,p={511},g={0,-818,-552},e={0,-4631,-1304},gn="Loremaster Dibbs",en="Prospector Stormpike"}
@@ -591,9 +592,9 @@ t[620]={n="The Monogrammed Sash",l=45,m=35,x=2400,t=4,v=369,e={0,-14300,517},en=
 t[621]={n="Zanzil's Secret",l=44,m=35,x=3800,t=2,v=1019,g={0,-14453,490},e={0,-14453,490},o={0,-13648,-301,0,-13374,-8},gn="Crank Fizzlebub"}
 t[622]={n="Return to Corporal Kaleb",l=37,m=32,x=2900,t=3,v=569,r=4294967373,p={627},g={0,-14453,501},e={0,-11309,-187},gn="Krazek",en="Corporal Kaleb"}
 t[623]={n="Akiris by the Bundle",l=43,m=38,x=2700,t=3,v=574,r=4294967373,p={617},g={0,-14418,513},e={1,-3896,-4589},gn="Privateer Bloads",en="Privateer Groy"}
-t[624]={n="Cortello's Riddle",l=43,m=35,x=3600,t=3,v=827,g={0,-15005,266},e={0,-10358,-2748},gn="Cortello's Riddle",en="A Soggy Scroll"}
+t[624]={n="Cortello's Riddle",l=43,m=35,x=3600,t=3,v=827,g={0,-15005,266},e={0,-10358,-2748},ga={{0,-14953,328,"Cortello's Riddle"},{0,-14924,82,"Cortello's Riddle"}},gn="Cortello's Riddle",en="A Soggy Scroll"}
 t[625]={n="Cortello's Riddle",l=43,m=35,x=3600,t=1,v=1787,p={624},g={0,-10358,-2748},e={1,-4348,-2608},gn="A Soggy Scroll",en="Musty Scroll"}
-t[626]={n="Cortello's Riddle",l=51,m=35,x=12000,t=2,v=2553,p={625},g={1,-4348,-2608},e={0,265,-4685},gn="Musty Scroll",en="Cortello's Treasure"}
+t[626]={n="Cortello's Riddle",l=51,m=35,x=12000,t=2,v=2553,p={625},g={1,-4348,-2608},e={0,265,-4685},ga={{1,-4348,-2608,"Musty Scroll"},{0,265,-4685,"Cortello's Treasure"}},gn="Musty Scroll",en="Cortello's Treasure"}
 t[627]={n="Favor for Krazek",l=37,m=32,x=2100,t=4,v=168,r=4294967373,p={210},g={0,-14453,501},e={0,-14453,501},o={0,-894,-3915,0,-887,-4012},gn="Krazek"}
 t[628]={n="Excelsior",l=38,m=31,x=2900,t=4,v=334,p={577},g={0,-14470,415},e={0,-14470,415},o={0,-12119,350,0,-12253,317,0,-11987,603},gn="Drizzlik"}
 t[629]={n="The Vile Reef",l=37,m=30,x=2900,t=1,v=3054,r=8589934770,g={0,-12347,161},e={0,-12347,161},o={0,-12144,639},gn="Kin'weelay"}
@@ -612,7 +613,7 @@ t[641]={n="Sigil of Thoradin",l=40,m=32,x=300,t=1,v=3129,r=8589934770,p={640},g=
 t[642]={n="The Princess Trapped",l=37,m=30,x=2900,t=2,v=1192,g={0,-943,-3117},e={0,-876,-3902},o={0,-904,-3912,0,-995,-3686,0,-1157,-3643},gn="Shards of Myzrael",en="Iridescent Shards"}
 t[643]={n="Sigil of Arathor",l=41,m=32,x=3300,t=3,v=780,r=8589934770,p={641},g={0,-948,-3523},e={0,-948,-3523},o={0,-1383,-2072},gn="Zengu"}
 t[644]={n="Sigil of Trollbane",l=42,m=32,x=3500,t=3,v=632,r=8589934770,p={643},g={0,-948,-3523},e={0,-948,-3523},o={0,-1528,-1889},gn="Zengu"}
-t[645]={n="Trol'kalar",l=42,m=32,x=875,t=3,v=875,r=8589934770,p={644},g={0,-948,-3523},e={0,-1564,-1906},gn="Zengu",en="Trollbane's Tomb"}
+t[645]={n="Trol'kalar",l=42,m=32,x=875,t=3,v=875,r=8589934770,p={644},g={0,-948,-3523},e={0,-1564,-1906},ga={{0,-948,-3523,"Zengu"},{0,-1564,-1906,"Trollbane's Tomb"}},gn="Zengu",en="Trollbane's Tomb"}
 t[646]={n="Trol'kalar",l=42,m=32,x=4312,t=2,v=1451,r=8589934770,p={645},g={0,-1564,-1906},e={0,-948,-3523},gn="Trollbane's Tomb",en="Zengu"}
 t[647]={n="MacKreel's Moonshine",l=30,m=28,x=3100,t=2,v=800,r=4294967373,g={0,-2357,-2423},e={0,-853,-602},gn="Foggy MacKreel",en="Brewmeister Bilger"}
 t[648]={n="Rescue OOX-17/TN!",l=48,m=43,x=5500,t=2,v=1005,p={351},g={1,-8852,-4375},e={0,-14417,411},o={1,-6942,-4849},gn="Homing Robot OOX-17/TN",en="Oglethorpe Obnoticus"}
@@ -654,7 +655,7 @@ t[683]={n="Sara Balloo's Plea",l=30,m=25,x=1200,t=1,v=2843,r=4294967373,p={637},
 t[684]={n="WANTED: Marez Cowl",l=39,m=30,x=3800,t=2,v=1054,r=4294967373,g={0,-1280,-2524},e={0,-1275,-2517},o={0,-1645,-1933},gn="Wanted Board",en="Captain Nials"}
 t[685]={n="WANTED: Otto and Falconcrest",l=40,m=30,x=3900,t=3,v=614,r=4294967373,g={0,-1280,-2524},e={0,-1275,-2517},o={0,-1708,-1808},gn="Wanted Board",en="Captain Nials"}
 t[686]={n="A King's Tribute",l=30,m=25,x=1200,t=1,v=3467,r=4294967373,p={683},g={0,-4866,-1023},e={0,-5034,-1022},gn="King Magni Bronzebeard",en="Grand Mason Marblesten"}
-t[687]={n="Theldurin the Lost",l=40,m=30,x=1600,t=2,v=753,p={653,688},g={0,-4599,-1115},e={0,-7164,-3357},gn="Gerrig Bonegrip",en="Theldurin the Lost"}
+t[687]={n="Theldurin the Lost",l=40,m=30,x=1600,t=2,v=753,p={653,688},g={0,-4599,-1115},e={0,-7164,-3357},ga={{0,-4599,-1115,"Gerrig Bonegrip"},{0,-989,-3550,"Zaruk"}},gn="Gerrig Bonegrip",en="Theldurin the Lost"}
 t[688]={n="Myzrael's Allies",l=40,m=30,x=2400,t=1,v=1531,r=8589934770,p={652},g={0,-1528,-2165},e={0,-989,-3550},gn="Keystone",en="Zaruk"}
 t[689]={n="A King's Tribute",l=31,m=25,x=2500,t=4,v=219,r=4294967373,p={686},g={0,-5034,-1022},e={0,-5034,-1022},o={0,-274,-310,0,-192,-324,0,-170,-379},gn="Grand Mason Marblesten"}
 t[690]={n="Malin's Request",l=32,m=30,x=2000,t=4,v=324,r=4294967373,g={0,-9009,845},e={0,-1262,-2546},gn="Archmage Malin",en="Skuerto"}
@@ -703,7 +704,7 @@ t[733]={n="Scrounging",l=40,m=35,x=3200,t=2,v=1054,r=4294967373,p={718},g={0,-66
 t[734]={n="This Is Going to Be Hard",l=42,m=35,x=6190,t=2,v=1454,pg={712,714},g={0,-6634,-2725},e={0,-6623,-2721},gn="Lotwil Veriatus",en="Lucien Tosselwrench",f=40}
 t[735]={n="The Star, the Hand and the Heart",l=44,m=30,x=5500,t=3,v=526,r=4294967373,p={727},g={0,-4599,-1115},e={0,-4599,-1115},o={1,-2406,-4174,1,-2378,-4100,0,486,-208},gn="Gerrig Bonegrip"}
 t[736]={n="The Star, the Hand and the Heart",l=44,m=30,x=5500,t=2,v=889,r=8589934770,p={728},g={0,1529,358},e={0,1529,358},o={1,-2406,-4174,1,-2378,-4100,0,486,-208},gn="Keeper Bel'dugur"}
-t[737]={n="Forbidden Knowledge",l=40,m=30,x=2400,t=3,v=447,p={735,736},g={0,-4599,-1115},e={0,-7164,-3357},gn="Gerrig Bonegrip",en="Theldurin the Lost"}
+t[737]={n="Forbidden Knowledge",l=40,m=30,x=2400,t=3,v=447,p={735,736},g={0,-4599,-1115},e={0,-7164,-3357},ga={{0,-4599,-1115,"Gerrig Bonegrip"},{0,1529,358,"Keeper Bel'dugur"}},gn="Gerrig Bonegrip",en="Theldurin the Lost"}
 t[738]={n="Find Agmond",l=38,m=30,x=1500,t=2,v=1415,r=4294967373,p={707},g={0,-5695,-3812},e={0,-6924,-3345},gn="Prospector Ironband",en="Battered Dwarven Skeleton"}
 t[739]={n="Murdaloc",l=42,m=30,x=3500,t=3,v=793,r=4294967373,p={738},g={0,-6924,-3345},e={0,-5695,-3812},o={0,-7024,-3322,0,-7083,-3315,0,-7017,-3382},gn="Battered Dwarven Skeleton",en="Prospector Ironband"}
 t[741]={n="The Absent Minded Prospector",l=20,m=15,x=1200,t=2,v=377,r=4294967373,p={731},g={1,6506,489},e={1,9642,2608},gn="Archaeologist Hollee",en="Chief Archaeologist Greywhisker"}
@@ -714,9 +715,9 @@ t[745]={n="Sharing the Land",l=8,m=1,x=550,t=4,v=60,r=8589934770,g={1,-2334,-393
 t[746]={n="Dwarven Digging",l=8,m=6,x=700,t=3,v=90,r=8589934770,g={1,-2334,-393},e={1,-2334,-393},o={1,-1981,442},gn="Baine Bloodhoof"}
 t[747]={n="The Hunt Begins",l=2,m=1,x=150,t=2,v=87,r=8589934770,g={1,-2913,-258},e={1,-2913,-258},o={1,-3160,-304,1,-3054,-319,1,-3068,-530},gn="Grull Hawkwind"}
 t[748]={n="Poison Water",l=5,m=4,x=450,t=2,v=155,r=32,g={1,-2341,-445},e={1,-2341,-445},o={1,-2331,-1252,1,-192,-2708,1,-2828,195},gn="Mull Thunderhorn",f=128}
-t[749]={n="The Ravaged Caravan",l=8,m=5,x=550,t=1,v=948,r=8589934770,g={1,-2313,-617},e={1,-1923,-713},gn="Morin Cloudstalker",en="Sealed Supply Crate"}
+t[749]={n="The Ravaged Caravan",l=8,m=5,x=550,t=1,v=948,r=8589934770,g={1,-2313,-617},e={1,-1923,-713},ga={{1,-2313,-617,"Morin Cloudstalker"},{1,-2370,-891,"Morin Cloudstalker"}},gn="Morin Cloudstalker",en="Sealed Supply Crate"}
 t[750]={n="The Hunt Continues",l=3,m=1,x=250,t=2,v=122,r=8589934770,p={747},g={1,-2913,-258},e={1,-2913,-258},o={1,-3415,-284,1,-3321,-176,1,-3326,-289},gn="Grull Hawkwind"}
-t[751]={n="The Ravaged Caravan",l=8,m=5,x=550,t=1,v=1090,r=8589934770,p={749},g={1,-1923,-713},e={1,-2313,-617},gn="Sealed Supply Crate",en="Morin Cloudstalker"}
+t[751]={n="The Ravaged Caravan",l=8,m=5,x=550,t=1,v=1090,r=8589934770,p={749},g={1,-1923,-713},e={1,-2313,-617},ea={{1,-2313,-617,"Morin Cloudstalker"},{1,-2370,-891,"Morin Cloudstalker"}},gn="Sealed Supply Crate",en="Morin Cloudstalker"}
 t[752]={n="A Humble Task",l=2,m=1,x=100,t=1,v=314,r=8589934770,g={1,-2878,-222},e={1,-3053,-522},gn="Chief Hawkwind",en="Greatmother Hawkwind"}
 t[753]={n="A Humble Task",l=3,m=1,x=250,t=2,v=197,r=8589934770,p={752},g={1,-3053,-522},e={1,-2878,-222},o={1,-3063,-531},gn="Greatmother Hawkwind",en="Chief Hawkwind"}
 t[754]={n="Winterhoof Cleansing",l=6,m=4,x=550,t=1,v=458,r=32,p={748},g={1,-2341,-445},e={1,-2341,-445},o={1,-2539,-709},gn="Mull Thunderhorn",f=128}
@@ -729,8 +730,8 @@ t[760]={n="Wildmane Cleansing",l=10,m=4,x=1100,t=2,v=241,r=32,p={759},g={1,-2341
 t[761]={n="Swoop Hunting",l=6,m=4,x=700,t=2,v=139,r=8589934770,g={1,-2305,-455},e={1,-2305,-455},o={1,-1132,-702,1,-940,-650,1,-790,-635},gn="Harken Windtotem"}
 t[762]={n="An Ambassador of Evil",l=44,m=35,x=4700,t=3,v=745,r=4294967373,p={726},g={0,-4632,-1327},e={0,-4620,-1325},o={0,-6369,-3126},gn="Historian Karnik",en="Advisor Belgrum"}
 t[763]={n="Rites of the Earthmother",l=5,m=1,x=350,t=1,v=399,r=8589934770,p={757},g={1,-2878,-222},e={1,-2334,-393},gn="Chief Hawkwind",en="Baine Bloodhoof"}
-t[764]={n="The Venture Co.",l=10,m=5,x=650,t=4,v=87,r=8589934770,p={751},g={1,-2313,-617},e={1,-2313,-617},o={1,-1724,-1140,1,-1628,-1155,1,-1865,-1134},gn="Morin Cloudstalker"}
-t[765]={n="Supervisor Fizsprocket",l=12,m=5,x=900,t=3,v=191,r=8589934770,p={751},g={1,-2313,-617},e={1,-2313,-617},o={1,-1756,-1286},gn="Morin Cloudstalker"}
+t[764]={n="The Venture Co.",l=10,m=5,x=650,t=4,v=87,r=8589934770,p={751},g={1,-2313,-617},e={1,-2313,-617},ga={{1,-2313,-617,"Morin Cloudstalker"},{1,-2370,-891,"Morin Cloudstalker"}},ea={{1,-2313,-617,"Morin Cloudstalker"},{1,-2370,-891,"Morin Cloudstalker"}},o={1,-1724,-1140,1,-1628,-1155,1,-1865,-1134},gn="Morin Cloudstalker"}
+t[765]={n="Supervisor Fizsprocket",l=12,m=5,x=900,t=3,v=191,r=8589934770,p={751},g={1,-2313,-617},e={1,-2313,-617},ga={{1,-2313,-617,"Morin Cloudstalker"},{1,-2370,-891,"Morin Cloudstalker"}},ea={{1,-2313,-617,"Morin Cloudstalker"},{1,-2370,-891,"Morin Cloudstalker"}},o={1,-1756,-1286},gn="Morin Cloudstalker"}
 t[766]={n="Mazzranache",l=8,m=5,x=700,t=4,v=39,r=8589934770,g={1,-2228,-366},e={1,-2228,-366},o={1,-1743,-540,1,-2328,-1259,1,-2240,-1362},gn="Maur Raincaller"}
 t[767]={n="Rite of Vision",l=6,m=3,x=50,t=1,v=596,r=8589934770,p={763},g={1,-2334,-393},e={1,-2243,-406},gn="Baine Bloodhoof",en="Zarlman Two-Moons"}
 t[768]={n="Gathering Leather",l=8,m=4,x=900,t=4,v=77,r=8589934770,g={1,-1161,53},e={1,-1161,53},o={0,-5677,57,0,-5572,-43,0,-5435,-170},gn="Veren Tallstrider",sk={393,1},f=64}
@@ -768,7 +769,7 @@ t[815]={n="Break a Few Eggs",l=8,m=6,x=700,t=3,v=118,r=8589934770,g={1,312,-4665
 t[816]={n="Lost But Not Forgotten",l=11,m=8,x=900,t=4,v=82,r=8589934770,g={1,742,-4242},e={1,742,-4242},o={1,-63,-3781,1,896,-3796,1,186,-3752},gn="Misha Tor'kren"}
 t[817]={n="Practical Prey",l=8,m=5,x=700,t=2,v=167,r=8589934770,g={1,-798,-4921},e={1,-798,-4921},o={1,-1381,-5204,1,-774,-5590,1,-1607,-5312},gn="Vel'rin Fang"}
 t[818]={n="A Solvent Spirit",l=7,m=5,x=650,t=2,v=171,r=8589934770,g={1,-814,-4921},e={1,-814,-4921},o={1,-161,-5341,1,-1121,-4839,1,-1147,-4728},gn="Master Vornal"}
-t[819]={n="Chen's Empty Keg",l=15,m=11,x=1100,t=2,v=426,r=8589934770,g={1,-2591,-1938},e={1,-981,-3686},gn="Chen's Empty Keg",en="Brewmaster Drohn"}
+t[819]={n="Chen's Empty Keg",l=15,m=11,x=1100,t=2,v=426,r=8589934770,g={1,-2591,-1938},e={1,-981,-3686},ga={{1,-2591,-1938,"Chen's Empty Keg"},{1,-232,-3021,"Chen's Empty Keg"},{1,-1006,-1614,"Chen's Empty Keg"},{1,-1338,-3108,"Chen's Empty Keg"}},gn="Chen's Empty Keg",en="Brewmaster Drohn"}
 t[821]={n="Chen's Empty Keg",l=15,m=11,x=1400,t=2,v=262,r=8589934770,p={819},g={1,-981,-3686},e={1,-981,-3686},o={1,-644,-1726,1,-2456,-2336,1,-633,-3664},gn="Brewmaster Drohn"}
 t[823]={n="Report to Orgnil",l=7,m=4,x=300,t=1,v=352,r=8589934770,g={1,-826,-4921},e={1,287,-4725},gn="Master Gadrin",en="Orgnil Soulscar"}
 t[824]={n="Je'neu of the Earthen Ring",l=27,m=23,x=2200,t=3,v=379,r=8589934770,p={1918},g={1,2366,-2548},e={1,3355,1033},gn="Mastok Wrilehiss",en="Je'neu Sancrea"}
@@ -864,7 +865,7 @@ t[920]={n="Tenaron's Summons",l=5,m=1,x=50,t=1,v=1680,r=4294967373,p={917},g={1,
 t[921]={n="Crown of the Earth",l=5,m=1,x=350,t=1,v=524,r=4294967373,p={920},g={1,10492,807},e={1,10492,807},o={1,10710,762},gn="Tenaron Stormgrip"}
 t[922]={n="Rellian Greenspyre",l=7,m=4,x=300,t=2,v=242,r=4294967373,p={918},g={1,9507,714},e={1,10086,2534},gn="Denalan",en="Rellian Greenspyre"}
 t[923]={n="Tumors",l=9,m=4,x=1000,t=2,v=240,r=4294967373,p={922},g={1,10086,2534},e={1,10086,2534},o={1,10862,1608,1,10626,1622,1,10480,1617},gn="Rellian Greenspyre"}
-t[924]={n="The Demon Seed",l=14,m=9,x=1300,t=3,v=220,r=8589934770,p={809},g={1,256,-3694},e={1,256,-3694},o={1,324,-2239},gn="Ak'Zeloth"}
+t[924]={n="The Demon Seed",l=14,m=9,x=1300,t=3,v=220,r=8589934770,p={809},g={1,256,-3694},e={1,256,-3694},ga={{1,256,-3694,"Ak'Zeloth"},{1,324,-2239,"The Altar of Fire"}},o={1,324,-2239},gn="Ak'Zeloth"}
 t[927]={n="The Moss-twined Heart",l=12,m=5,x=450,t=4,v=125,r=4294967373,e={1,9507,714},en="Denalan",si="Moss-twined Heart",f=32}
 t[928]={n="Crown of the Earth",l=5,m=1,x=200,t=1,v=336,r=4294967373,p={921},g={1,10492,807},e={1,9737,956},gn="Tenaron Stormgrip",en="Corithras Moonrage"}
 t[929]={n="Crown of the Earth",l=5,m=1,x=350,t=2,v=138,r=4294967373,p={928},g={1,9737,956},e={1,9737,956},o={1,9860,587},gn="Corithras Moonrage"}
@@ -882,7 +883,7 @@ t[940]={n="Teldrassil",l=11,m=6,x=450,t=1,v=487,r=4294967373,p={98398},g={1,1067
 t[941]={n="Planting the Heart",l=12,m=9,x=900,t=3,v=138,r=4294967373,p={927},g={1,9507,714},e={1,9502,721},gn="Denalan",en="Denalan's Planter",f=32}
 t[942]={n="The Absent Minded Prospector",l=20,m=15,x=1600,t=2,v=545,r=4294967373,p={741},g={1,9642,2608},e={0,-3814,-838},gn="Chief Archaeologist Greywhisker",en="Archaeologist Flagongut"}
 t[943]={n="The Absent Minded Prospector",l=24,m=15,x=2400,t=4,v=215,r=4294967373,p={942},g={0,-3814,-838},e={0,-3814,-838},o={0,-3529,-1849,0,-3502,-1745,0,-3674,-1350},gn="Archaeologist Flagongut"}
-t[944]={n="The Master's Glaive",l=17,m=12,x=650,t=1,v=890,r=4294967373,p={948},g={1,5002,89},e={1,4569,413},o={1,4561,420},gn="Onu",en="Scrying Bowl"}
+t[944]={n="The Master's Glaive",l=17,m=12,x=650,t=1,v=890,r=4294967373,p={948},g={1,5002,89},e={1,4569,413},ga={{1,5002,89,"Onu"},{1,4569,413,"Scrying Bowl"}},o={1,4561,420},gn="Onu",en="Scrying Bowl"}
 t[945]={n="Therylune's Escape",l=18,m=10,x=1400,t=2,v=344,r=4294967373,g={1,4520,410},e={1,2677,394},o={1,4530,289},gn="Therylune",en="Therysil"}
 t[947]={n="Cave Mushrooms",l=17,m=12,x=1300,t=3,v=241,r=4294967373,g={1,6428,497},e={1,6428,497},o={1,6778,-691,1,6808,-758,1,6864,-672},gn="Barithras Moonshade"}
 t[948]={n="Onu",l=17,m=12,x=650,t=2,v=527,r=4294967373,p={947},g={1,6428,497},e={1,5002,89},gn="Barithras Moonshade",en="Onu"}
@@ -947,7 +948,7 @@ t[1014]={n="Arugal Must Die",l=27,m=18,x=3300,t=5,v=1478,r=8589934770,g={0,552,1
 t[1015]={n="The New Frontier",l=55,m=54,x=5500,t=2,v=2804,r=4294967373,ex={1047,1019},g={0,-8854,743},e={1,10173,2570},gn="Crier Goodman",en="Arch Druid Fandral Staghelm"}
 t[1016]={n="Elemental Bracers",l=24,m=20,x=2000,t=1,v=1520,r=4294967373,g={1,2090,-1172},e={1,2090,-1172},gn="Sentinel Velene Starstrike"}
 t[1017]={n="Mage Summoner",l=25,m=20,x=2600,t=3,v=318,r=4294967373,p={1016},g={1,2090,-1172},e={1,2090,-1172},o={1,319,-2264},gn="Sentinel Velene Starstrike"}
-t[1018]={n="The New Frontier",l=55,m=54,x=5500,t=2,v=2874,r=8589934770,ex={1000,1004},g={1,1569,-4207},e={1,-1049,-304},gn="Warcaller Gorlach",en="Arch Druid Hamuul Runetotem"}
+t[1018]={n="The New Frontier",l=55,m=54,x=5500,t=2,v=2874,r=8589934770,ex={1000,1004},g={1,1569,-4207},e={1,-1049,-304},ga={{1,1569,-4207,"Warcaller Gorlach"},{1,1655,-4356,"Warcaller Gorlach"}},gn="Warcaller Gorlach",en="Arch Druid Hamuul Runetotem"}
 t[1019]={n="The New Frontier",l=55,m=54,x=5500,t=2,v=2804,r=4294967373,ex={1015,1047},g={0,-4999,-1156},e={1,10173,2570},gn="Courier Hammerfall",en="Arch Druid Fandral Staghelm"}
 t[1020]={n="Orendil's Cure",l=20,m=20,x=2000,t=1,v=1946,r=4294967373,p={1010},g={1,3190,175},e={1,2682,-455},gn="Orendil Broadleaf",en="Pelturas Whitemoon"}
 t[1021]={n="Vile Satyr! Dryads in Danger!",l=32,m=26,x=2600,t=2,v=782,r=4294967373,g={1,2622,447},e={1,2950,-2817},gn="Illiyana",en="Anilia"}
@@ -1018,7 +1019,7 @@ t[1085]={n="On Guard in Stonetalon",l=21,m=17,x=150,t=4,v=210,r=4294967373,p={10
 t[1086]={n="The Flying Machine Airport",l=23,m=13,x=2300,t=4,v=242,r=8589934770,p={1067},g={1,-995,279},e={1,-995,279},o={1,1436,-2,1,1435,3},gn="Apothecary Zamah"}
 t[1087]={n="Cenarius' Legacy",l=25,m=20,x=1500,t=4,v=234,r=8589934770,g={1,949,1002},e={1,949,1002},o={1,2461,1489,1,2546,1502,1,2495,1407},gn="Braelyn Firehand"}
 t[1088]={n="Ordanus",l=29,m=20,x=2400,t=3,v=303,r=8589934770,p={1087},g={1,949,1002},e={1,949,1002},o={1,2699,-1878},gn="Braelyn Firehand"}
-t[1089]={n="The Den",l=29,m=20,x=3000,t=3,v=358,r=8589934770,p={1088},g={1,949,1002},e={1,2563,1947},o={1,2434,1842,1,2547,1998},gn="Braelyn Firehand",en="Talon Den Hoard"}
+t[1089]={n="The Den",l=29,m=20,x=3000,t=3,v=358,r=8589934770,p={1088},g={1,949,1002},e={1,2563,1947},ga={{1,949,1002,"Braelyn Firehand"},{1,2563,1947,"Talon Den Hoard"}},o={1,2434,1842,1,2547,1998},gn="Braelyn Firehand",en="Talon Den Hoard"}
 t[1090]={n="Gerenzo's Orders",l=22,m=17,x=2200,t=1,v=907,g={1,963,-264},e={1,963,-264},o={1,963,-264},gn="Piznik"}
 t[1091]={n="Kaela's Update",l=22,m=17,x=150,t=3,v=403,r=4294967373,pg={1079,1080},g={1,730,340},e={1,740,321},gn="Gaxim Rustfizzle",en="Kaela Shadowspear",f=32}
 t[1092]={n="Gerenzo's Orders",l=22,m=17,x=1300,t=1,v=924,p={1090},g={1,963,-264},e={1,878,365},gn="Piznik",en="Ziz Fizziks"}
@@ -1026,7 +1027,7 @@ t[1093]={n="Super Reaper 6000",l=21,m=16,x=1700,t=3,v=268,p={1483},g={1,878,365}
 t[1094]={n="Further Instructions",l=21,m=16,x=850,t=4,v=237,p={1093},g={1,878,365},e={1,-902,-3759},gn="Ziz Fizziks",en="Sputtervalve"}
 t[1095]={n="Further Instructions",l=27,m=16,x=1100,t=4,v=286,p={1094},g={1,-902,-3759},e={1,878,365},gn="Sputtervalve",en="Ziz Fizziks"}
 t[1096]={n="Gerenzo Wrenchwhistle",l=27,m=16,x=2200,t=2,v=502,p={1095},g={1,878,365},e={1,878,365},o={1,1606,97,1,1608,185},gn="Ziz Fizziks"}
-t[1097]={n="Elmore's Task",l=15,m=9,x=100,t=4,v=111,r=4294967373,g={0,-9259,-2243},e={0,-8387,685},gn="Verner Osgood",en="Grimand Elmore"}
+t[1097]={n="Elmore's Task",l=15,m=9,x=100,t=4,v=111,r=4294967373,g={0,-9259,-2243},e={0,-8387,685},ga={{0,-9259,-2243,"Verner Osgood"},{0,-9457,88,"Smith Argus"}},gn="Verner Osgood",en="Grimand Elmore"}
 t[1098]={n="Deathstalkers in Shadowfang",l=25,m=18,x=2000,t=5,v=308,r=8589934770,g={0,522,1626},gn="High Executor Hadrec",en="Deathstalker Vincent",f=33}
 t[1099]={n="Goblins Win!",l=1,m=1,x=0,t=4,v=0,f=32}
 t[1100]={n="Lonebrow's Journal",l=34,m=29,x=1400,t=1,v=1421,r=4294967373,g={1,-4681,-1785},e={1,-4524,-788},gn="Henrig Lonebrow's Journal",en="Falfindel Waywarder"}
@@ -1122,8 +1123,8 @@ t[1204]={n="Mudrock Soup and Bugs",l=38,m=33,x=2900,t=3,v=686,r=4294967373,p={12
 t[1205]={n="Deadmire",l=45,m=35,x=3900,t=3,v=497,r=8589934770,g={1,-1413,-126},e={1,-1413,-126},o={1,-4019,-3537},gn="Melor Stonehoof"}
 t[1206]={n="Jarl Needs Eyes",l=35,m=30,x=2800,t=2,v=767,p={1218},g={1,-2953,-3885},e={1,-2953,-3885},o={1,-2817,-2794,1,-2811,-2695,1,-2802,-2606},gn="\"Swamp Eye\" Jarl"}
 t[1218]={n="Soothing Spices",l=35,m=30,x=1400,t=1,v=1540,g={1,-2953,-3885},e={1,-2953,-3885},gn="\"Swamp Eye\" Jarl"}
-t[1219]={n="The Orc Report",l=35,m=30,x=700,t=2,v=1021,r=4294967373,g={1,-2941,-3886},e={1,-3683,-4391},gn="Loose Dirt",en="Theramore Lieutenant"}
-t[1220]={n="Captain Vimes",l=35,m=30,x=2800,t=1,v=3733,r=4294967373,p={1219},g={1,-3683,-4391},e={1,-3735,-4556},gn="Theramore Lieutenant",en="Captain Garran Vimes"}
+t[1219]={n="The Orc Report",l=35,m=30,x=700,t=2,v=1021,r=4294967373,g={1,-2941,-3886},e={1,-3683,-4391},ea={{1,-3683,-4391,"Theramore Lieutenant"},{1,-3720,-4552,"Theramore Lieutenant"},{1,-3896,-4496,"Theramore Lieutenant"}},gn="Loose Dirt",en="Theramore Lieutenant"}
+t[1220]={n="Captain Vimes",l=35,m=30,x=2800,t=1,v=3733,r=4294967373,p={1219},g={1,-3683,-4391},e={1,-3735,-4556},ga={{1,-3683,-4391,"Theramore Lieutenant"},{1,-3720,-4552,"Theramore Lieutenant"},{1,-3896,-4496,"Theramore Lieutenant"}},gn="Theramore Lieutenant",en="Captain Garran Vimes"}
 t[1221]={n="Blueleaf Tubers",l=26,m=20,x=2100,t=5,v=282,g={1,-929,-3697},e={1,-929,-3697},o={1,-929,-3693},gn="Mebok Mizzyrix",f=1}
 t[1222]={n="Stinky's Escape",l=37,m=30,x=2900,t=2,v=876,r=4294967373,g={1,-2646,-3436},e={1,-3625,-4458},o={1,-2894,-3542},gn="\"Stinky\" Ignatz",en="Morgan Stern"}
 t[1238]={n="The Lost Report",l=35,m=30,x=2100,t=1,v=1805,r=8589934770,g={1,-2941,-3886},e={1,-3106,-2824},gn="Loose Dirt",en="Nazeer Bloodpike"}
@@ -1131,9 +1132,9 @@ t[1239]={n="The Severed Head",l=35,m=30,x=2100,t=1,v=1954,r=8589934770,p={1238},
 t[1240]={n="The Troll Witchdoctor",l=35,m=30,x=2800,t=2,v=999,r=8589934770,p={1239},g={1,-3106,-2824},e={0,-12347,161},gn="Nazeer Bloodpike",en="Kin'weelay"}
 t[1241]={n="The Missing Diplomat",l=28,m=28,x=250,t=2,v=469,r=4294967373,p={1274},g={0,-8506,329},e={0,-8982,397},gn="Bishop DeLavey",en="Jorgen"}
 t[1242]={n="The Missing Diplomat",l=28,m=28,x=250,t=1,v=948,r=4294967373,p={1241},g={0,-8982,397},e={0,-8854,576},gn="Jorgen",en="Elling Trias"}
-t[1243]={n="The Missing Diplomat",l=28,m=28,x=250,t=3,v=360,r=4294967373,p={1242},g={0,-8854,576},e={0,-10331,-1123},gn="Elling Trias",en="Watcher Backus"}
-t[1244]={n="The Missing Diplomat",l=30,m=28,x=2500,t=3,v=423,r=4294967373,p={1243},g={0,-10331,-1123},e={0,-10331,-1123},o={0,-11014,187},gn="Watcher Backus"}
-t[1245]={n="The Missing Diplomat",l=30,m=28,x=250,t=4,v=159,r=4294967373,p={1244},g={0,-10331,-1123},e={0,-8854,576},gn="Watcher Backus",en="Elling Trias"}
+t[1243]={n="The Missing Diplomat",l=28,m=28,x=250,t=3,v=360,r=4294967373,p={1242},g={0,-8854,576},e={0,-10331,-1123},ea={{0,-10331,-1123,"Watcher Backus"},{0,-10513,-1187,"Watcher Backus"}},gn="Elling Trias",en="Watcher Backus"}
+t[1244]={n="The Missing Diplomat",l=30,m=28,x=2500,t=3,v=423,r=4294967373,p={1243},g={0,-10331,-1123},e={0,-10331,-1123},ga={{0,-10331,-1123,"Watcher Backus"},{0,-10513,-1187,"Watcher Backus"}},ea={{0,-10331,-1123,"Watcher Backus"},{0,-10513,-1187,"Watcher Backus"}},o={0,-11014,187},gn="Watcher Backus"}
+t[1245]={n="The Missing Diplomat",l=30,m=28,x=250,t=4,v=159,r=4294967373,p={1244},g={0,-10331,-1123},e={0,-8854,576},ga={{0,-10331,-1123,"Watcher Backus"},{0,-10513,-1187,"Watcher Backus"}},gn="Watcher Backus",en="Elling Trias"}
 t[1246]={n="The Missing Diplomat",l=31,m=28,x=250,t=2,v=1078,r=4294967373,p={1245},g={0,-8854,576},e={0,-8681,433},gn="Elling Trias",en="Dashel Stonefist"}
 t[1247]={n="The Missing Diplomat",l=31,m=28,x=250,t=2,v=935,r=4294967373,p={1447},g={0,-8681,433},e={0,-8854,576},gn="Dashel Stonefist",en="Elling Trias"}
 t[1248]={n="The Missing Diplomat",l=33,m=28,x=650,t=4,v=163,r=4294967373,p={1247},g={0,-8854,576},e={0,-3823,-828},gn="Elling Trias",en="Mikhail"}
@@ -1166,8 +1167,8 @@ t[1286]={n="The Deserters",l=38,m=30,x=2900,t=2,v=1388,r=4294967373,p={1285},g={
 t[1287]={n="The Deserters",l=38,m=30,x=2900,t=2,v=991,r=4294967373,p={1286},g={1,-3934,-2870},e={1,-3735,-4556},gn="Balos Jacken",en="Captain Garran Vimes"}
 t[1288]={n="Vimes's Report",l=38,m=30,x=300,t=3,v=400,g={1,-3735,-4556},e={1,-3750,-4454},gn="Captain Garran Vimes",en="Lady Jaina Proudmoore"}
 t[1289]={n="Vimes's Report",l=38,m=30,x=290,t=4,v=45,f=32}
-t[1301]={n="James Hyal",l=35,m=30,x=700,t=4,v=181,r=4294967373,g={0,-9102,835},e={0,-3813,-837},gn="Connor Rivers",en="Vincent Hyal"}
-t[1302]={n="James Hyal",l=35,m=30,x=700,t=3,v=453,r=4294967373,p={1301},g={0,-3813,-837},e={1,-3722,-4539},gn="Vincent Hyal",en="Clerk Lendry"}
+t[1301]={n="James Hyal",l=35,m=30,x=700,t=4,v=181,r=4294967373,g={0,-9102,835},e={0,-3813,-837},ea={{0,-3813,-837,"Vincent Hyal"},{0,-3850,-736,"Vincent Hyal"}},gn="Connor Rivers",en="Vincent Hyal"}
+t[1302]={n="James Hyal",l=35,m=30,x=700,t=3,v=453,r=4294967373,p={1301},g={0,-3813,-837},e={1,-3722,-4539},ga={{0,-3813,-837,"Vincent Hyal"},{0,-3850,-736,"Vincent Hyal"}},gn="Vincent Hyal",en="Clerk Lendry"}
 t[1318]={n="Unfinished Gordok Business",l=60,m=56,x=83000,t=5,v=41839,f=1}
 t[1319]={n="The Black Shield",l=35,m=30,x=250,t=2,v=1047,r=4294967373,p={1253},g={1,-3735,-4556},e={1,-3798,-4375},gn="Captain Garran Vimes",en="Caz Twosprocket"}
 t[1320]={n="The Black Shield",l=35,m=30,x=1400,t=1,v=1809,r=4294967373,p={1319},g={1,-3798,-4375},e={1,-3735,-4556},gn="Caz Twosprocket",en="Captain Garran Vimes"}
@@ -1180,7 +1181,7 @@ t[1339]={n="Mountaineer Stormpike's Task",l=15,m=9,x=550,t=1,v=688,r=4294967373,
 t[1358]={n="Sample for Helbrim",l=15,m=10,x=1100,t=2,v=234,r=8589934770,p={1359},g={0,1443,392},e={1,-425,-2590},gn="Apothecary Zinge",en="Apothecary Helbrim"}
 t[1359]={n="Zinge's Delivery",l=15,m=10,x=100,t=3,v=198,r=8589934770,p={3221},g={0,522,1652},e={0,1443,392},gn="Apothecary Renferrel",en="Apothecary Zinge"}
 t[1360]={n="Reclaimed Treasures",l=43,m=33,x=3600,t=4,v=402,r=4294967373,g={0,-4619,-1300},e={0,-4619,-1300},o={0,-6279,-2964},gn="Krom Stoutarm"}
-t[1361]={n="Regthar Deathgate",l=32,m=30,x=650,t=4,v=194,r=8589934770,g={0,-41,-957},e={1,-307,-1972},gn="Krusk",en="Regthar Deathgate"}
+t[1361]={n="Regthar Deathgate",l=32,m=30,x=650,t=4,v=194,r=8589934770,g={0,-41,-957},e={1,-307,-1972},ga={{0,-41,-957,"Krusk"},{1,1939,-4133,"Nazgrel"},{1,1954,-4736,"Belgrom Rockmaul"}},gn="Krusk",en="Regthar Deathgate"}
 t[1362]={n="The Kolkar of Desolace",l=32,m=30,x=650,t=4,v=109,r=8589934770,p={1361},g={1,-307,-1972},e={1,-1334,1707},gn="Regthar Deathgate",en="Felgur Twocuts"}
 t[1363]={n="Mazen's Behest",l=41,m=37,x=350,t=4,v=257,r=4294967373,g={0,-8856,823},e={0,-8851,830},gn="Mazen Mac'Nadir",en="Acolyte Dellis",f=32}
 t[1364]={n="Mazen's Behest",l=41,m=37,x=3300,t=4,v=137,r=4294967373,p={1363},g={0,-8851,830},e={0,-10995,-3508},o={0,-10127,-2461,0,-10176,-2545,0,-10224,-2586},gn="Acolyte Dellis",en="Watcher Mahar Ba"}
@@ -1208,7 +1209,7 @@ t[1389]={n="Draenethyst Crystals",l=35,m=30,x=2800,t=1,v=1515,g={0,-10101,-2819}
 t[1390]={n="Oops, We Killed Them Again.",l=60,m=60,x=100,t=4,v=15,f=32}
 t[1391]={n="Nothing But The Truth",l=42,m=37,x=2600,t=3,v=887,r=8589934770,p={1388},g={0,-10358,-1538},e={0,-10422,-3239},gn="Deathstalker Zraedus",en="Infiltrator Marksen"}
 t[1392]={n="Noboru the Cudgel",l=39,m=29,x=2300,t=4,v=354,e={0,-10101,-2819},en="Magtoor",si="Noboru's Cudgel",f=32}
-t[1393]={n="Galen's Escape",l=38,m=30,x=2900,t=2,v=1444,g={0,-9899,-3725},e={0,-10229,-3319},o={0,-10073,-3441},gn="Galen Goodward",en="Galen's Strongbox"}
+t[1393]={n="Galen's Escape",l=38,m=30,x=2900,t=2,v=1444,g={0,-9899,-3725},e={0,-10229,-3319},ga={{0,-9899,-3725,"Galen Goodward"},{0,-10229,-3319,"Galen's Strongbox"}},o={0,-10073,-3441},gn="Galen Goodward",en="Galen's Strongbox"}
 t[1394]={n="Final Passage",l=36,m=25,x=4200,t=2,v=894,r=8589934770,p={6628},g={0,1459,319},e={1,-5184,-2807},gn="Parqual Fintallas",en="Dorn Plainstalker"}
 t[1395]={n="Supplies for Nethergarde",l=45,m=40,x=2900,t=3,v=763,r=4294967373,p={1477},g={0,-10548,-1213},e={0,-11044,-3470},gn="Watchmaster Sorigal",en="Quartermaster Lungertz"}
 t[1396]={n="Encroaching Wildlife",l=37,m=30,x=2900,t=3,v=599,r=4294967373,g={0,-10536,-2836},e={0,-10536,-2836},o={0,-10137,-3066,0,-10250,-2817,0,-10367,-2818},gn="Watcher Biggs"}
@@ -1282,7 +1283,7 @@ t[1501]={n="Creature of the Void",l=11,m=10,x=900,t=2,v=314,r=2,c=256,p={1506},g
 t[1502]={n="Thun'grim Firegaze",l=10,m=10,x=200,t=1,v=343,r=8589934770,c=1,p={1498,1819},g={1,186,-3597},e={1,-438,-3176},gn="Uzzek",en="Thun'grim Firegaze",f=4}
 t[1503]={n="Forged Steel",l=10,m=10,x=850,t=2,v=267,r=8589934770,c=1,p={1502},g={1,-438,-3176},e={1,-438,-3176},o={1,-188,-2955},gn="Thun'grim Firegaze",f=4}
 t[1504]={n="The Binding",l=11,m=10,x=650,t=2,v=288,r=2,c=256,p={1501},g={1,1850,-4357},e={1,1850,-4357},o={1,1806,-4373,0,-8972,1044,0,1704,42},gn="Gan'rul Bloodeye",f=132}
-t[1505]={n="Veteran Uzzek",l=10,m=10,x=100,t=3,v=117,r=8589934770,c=1,ex={1819},g={1,-1458,-81},e={1,186,-3597},gn="Torm Ragetotem",en="Uzzek",f=4}
+t[1505]={n="Veteran Uzzek",l=10,m=10,x=100,t=3,v=117,r=8589934770,c=1,ex={1819},g={1,-1458,-81},e={1,186,-3597},ga={{1,-1458,-81,"Torm Ragetotem"},{1,-2348,-496,"Krang Stonehoof"},{1,311,-4828,"Tarshaw Jaggedscar"},{1,1971,-4808,"Sorek"},{1,268,-4711,"Kaplak"}},gn="Torm Ragetotem",en="Uzzek",f=4}
 t[1506]={n="Gan'rul's Summons",l=10,m=10,x=200,t=2,v=242,r=8589934770,c=256,g={1,353,-4837},e={1,1850,-4357},gn="Ophek",en="Gan'rul Bloodeye",f=4}
 t[1509]={n="News of Dogran",l=20,m=20,x=400,t=3,v=247,r=8589934770,c=256,p={1508},ex={1472},g={1,1718,-4200},e={1,-436,-2639},gn="Zankaja",en="Gazrog",f=4}
 t[1510]={n="News of Dogran",l=20,m=20,x=800,t=2,v=442,r=8589934770,c=256,p={1509},ex={1472},g={1,-436,-2639},e={1,-181,-331},gn="Gazrog",en="Ken'zigla",f=4}
@@ -1291,11 +1292,11 @@ t[1512]={n="Love's Gift",l=20,m=20,x=400,t=4,v=132,r=8589934770,c=256,p={1515},e
 t[1513]={n="The Binding",l=20,m=20,x=1200,t=2,v=531,r=8589934770,c=256,p={1512},ex={1472},g={1,1850,-4357},e={1,1850,-4357},o={1,1806,-4374,0,-8972,1044,0,1704,41},gn="Gan'rul Bloodeye",f=4}
 t[1515]={n="Dogran's Captivity",l=20,m=20,x=1200,t=1,v=961,r=8589934770,c=256,p={1511},ex={1472},g={1,-2392,-1899},e={1,-1623,-1765},gn="Grunt Logmar",en="Grunt Dogran",f=4}
 t[1516]={n="Call of Earth",l=4,m=4,x=250,t=1,v=266,r=8589934770,c=64,ex={1519,92466},g={1,-630,-4205},e={1,-630,-4205},o={1,-69,-4252,1,-74,-4332,1,-132,-4278},gn="Canaga Earthcaller",f=4}
-t[1517]={n="Call of Earth",l=4,m=4,x=250,t=2,v=93,r=8589934770,c=64,p={1516,1519,92466,94373},ex={1520,92467,94374},g={1,-630,-4205},e={1,-3031,-721},gn="Canaga Earthcaller",en="Minor Manifestation of Earth",f=4}
-t[1518]={n="Call of Earth",l=4,m=4,x=450,t=2,v=69,r=8589934770,c=64,p={1517,1520,92467,94374},ex={1521,92468,94375},g={1,-3031,-721},e={1,-630,-4205},gn="Minor Manifestation of Earth",en="Canaga Earthcaller",f=4}
+t[1517]={n="Call of Earth",l=4,m=4,x=250,t=2,v=93,r=8589934770,c=64,p={1516,1519,92466,94373},ex={1520,92467,94374},g={1,-630,-4205},e={1,-3031,-721},ea={{1,-3031,-721,"Minor Manifestation of Earth"},{1,-878,-4290,"Minor Manifestation of Earth"}},gn="Canaga Earthcaller",en="Minor Manifestation of Earth",f=4}
+t[1518]={n="Call of Earth",l=4,m=4,x=450,t=2,v=69,r=8589934770,c=64,p={1517,1520,92467,94374},ex={1521,92468,94375},g={1,-3031,-721},e={1,-630,-4205},ga={{1,-3031,-721,"Minor Manifestation of Earth"},{1,-878,-4290,"Minor Manifestation of Earth"}},gn="Minor Manifestation of Earth",en="Canaga Earthcaller",f=4}
 t[1519]={n="Call of Earth",l=4,m=4,x=250,t=1,v=257,r=8589934770,c=64,ex={1516,92466},g={1,-2882,-250},e={1,-2882,-250},o={1,-3055,-1223,1,-2929,-1264,1,-2862,-1027},gn="Seer Ravenfeather",f=4}
-t[1520]={n="Call of Earth",l=4,m=4,x=200,t=1,v=464,r=8589934770,c=64,p={1516,1519,92466,94373},ex={1517,92467,94374},g={1,-2882,-250},e={1,-3031,-721},gn="Seer Ravenfeather",en="Minor Manifestation of Earth",f=4}
-t[1521]={n="Call of Earth",l=4,m=4,x=450,t=1,v=373,r=8589934770,c=64,p={1517,1520,92467,94374},ex={1518,92468,94375},g={1,-3031,-721},e={1,-2882,-250},gn="Minor Manifestation of Earth",en="Seer Ravenfeather",f=4}
+t[1520]={n="Call of Earth",l=4,m=4,x=200,t=1,v=464,r=8589934770,c=64,p={1516,1519,92466,94373},ex={1517,92467,94374},g={1,-2882,-250},e={1,-3031,-721},ea={{1,-3031,-721,"Minor Manifestation of Earth"},{1,-878,-4290,"Minor Manifestation of Earth"}},gn="Seer Ravenfeather",en="Minor Manifestation of Earth",f=4}
+t[1521]={n="Call of Earth",l=4,m=4,x=450,t=1,v=373,r=8589934770,c=64,p={1517,1520,92467,94374},ex={1518,92468,94375},g={1,-3031,-721},e={1,-2882,-250},ga={{1,-3031,-721,"Minor Manifestation of Earth"},{1,-878,-4290,"Minor Manifestation of Earth"}},gn="Minor Manifestation of Earth",en="Seer Ravenfeather",f=4}
 t[1522]={n="Call of Fire",l=10,m=10,x=400,t=2,v=268,r=8589934770,c=64,ex={1523,2983,2984},g={1,1921,-4213},e={1,265,-3037},gn="Searn Firewarder",en="Kranal Fiss",f=4}
 t[1523]={n="Call of Fire",l=10,m=10,x=400,t=2,v=165,r=8589934770,c=64,ex={1522,2983,2984},g={1,-993,254},e={1,265,-3037},gn="Xanis Flameweaver",en="Kranal Fiss",f=4}
 t[1524]={n="Call of Fire",l=11,m=10,x=650,t=1,v=616,r=8589934770,c=64,p={1522,1523,2983,2984},ex={97243},g={1,265,-3037},e={1,-270,-4001},gn="Kranal Fiss",en="Telf Joolam",f=4}
@@ -1320,7 +1321,7 @@ t[1582]={n="Moonglow Vest",l=18,m=8,x=1400,t=3,v=280,r=4294967373,g={1,10082,225
 t[1598]={n="The Stolen Tome",l=4,m=1,x=350,t=2,v=120,r=4294967373,c=256,ex={1599},g={0,-8927,-196},e={0,-8927,-196},o={0,-8957,-433},gn="Drusilla La Salle",f=4}
 t[1599]={n="Beginnings",l=4,m=1,x=350,t=2,v=113,r=4294967373,c=256,ex={1598},g={0,-6049,391},e={0,-6049,391},o={0,-6531,318,0,-6565,372,0,-6607,389},gn="Alamar Grimm",f=4}
 t[1618]={n="Gearing Redridge",l=16,m=1,x=1200,t=4,v=119,r=4294967373,g={0,-4793,-1098},e={0,-9259,-2243},gn="Tormus Deepforge",en="Verner Osgood",sk={164,35},f=64}
-t[1638]={n="A Warrior's Training",l=10,m=10,x=100,t=4,v=56,r=4294967373,c=1,ex={1678,1683,1639},g={0,-9462,109},e={0,-8613,383},gn="Lyria Du Lac",en="Harry Burlguard",f=4}
+t[1638]={n="A Warrior's Training",l=10,m=10,x=100,t=4,v=56,r=4294967373,c=1,ex={1678,1683,1639},g={0,-9462,109},e={0,-8613,383},ga={{0,-9462,109,"Lyria Du Lac"},{0,-8689,326,"Ilsa Corbin"}},gn="Lyria Du Lac",en="Harry Burlguard",f=4}
 t[1639]={n="Bartleby the Drunk",l=10,m=10,x=100,t=2,v=198,r=4294967373,c=1,ex={1678,1683},g={0,-8613,383},e={0,-8604,389},gn="Harry Burlguard",en="Bartleby",f=36}
 t[1640]={n="Beat Bartleby",l=10,m=10,x=200,t=2,v=159,r=4294967373,c=1,p={1639,1678,1683},g={0,-8604,389},e={0,-8604,389},o={0,-8604,389},gn="Bartleby",f=4}
 t[1642]={n="The Tome of Divinity",l=12,m=12,x=100,t=4,v=72,r=1,c=2,p={1641,2998,3681},g={0,-8546,846},e={0,-8546,846},gn="Duthorian Rall",f=164}
@@ -1332,7 +1333,7 @@ t[1648]={n="The Tome of Divinity",l=13,m=12,x=900,t=5,v=310,r=4,c=2,p={1647},g={
 t[1649]={n="The Tome of Valor",l=20,m=20,x=400,t=3,v=232,r=5,c=2,p={1793,1794},g={0,-8546,846},e={0,-8546,846},gn="Duthorian Rall",f=164}
 t[1650]={n="The Tome of Valor",l=23,m=20,x=1900,t=2,v=580,r=5,c=2,p={1649},g={0,-8546,846},e={0,-11482,1557},gn="Duthorian Rall",en="Daphne Stilwell",f=132}
 t[1651]={n="The Tome of Valor",l=25,m=20,x=1000,t=1,v=1727,r=5,c=2,p={1650},g={0,-11482,1557},e={0,-11482,1557},o={0,-11463,1540},gn="Daphne Stilwell",f=132}
-t[1652]={n="The Tome of Valor",l=25,m=20,x=2600,t=2,v=668,r=5,c=2,p={1651},g={0,-11482,1557},e={0,-8546,846},gn="Daphne Stilwell",en="Duthorian Rall",f=132}
+t[1652]={n="The Tome of Valor",l=25,m=20,x=2600,t=2,v=668,r=5,c=2,p={1651},g={0,-11482,1557},e={0,-8546,846},ga={{0,-11482,1557,"Daphne Stilwell"},{0,-8546,846,"Duthorian Rall"}},gn="Daphne Stilwell",en="Duthorian Rall",f=132}
 t[1653]={n="The Test of Righteousness",l=21,m=20,x=850,t=4,v=259,r=5,c=2,p={1652},g={0,-8546,846},e={0,-5089,-783},gn="Duthorian Rall",en="Jordan Stilwell",f=132}
 t[1654]={n="The Test of Righteousness",l=22,m=20,x=850,t=5,v=114,r=5,c=2,p={1653},g={0,-5089,-783},e={0,-5089,-783},o={0,-5314,-2986,1,6581,492},gn="Jordan Stilwell",f=133}
 t[1656]={n="A Task Unfinished",l=5,m=1,x=100,t=3,v=60,r=8589934770,g={1,-3066,69},e={1,-2365,-347},gn="Antur Fallow",en="Innkeeper Kauth"}
@@ -1346,7 +1347,7 @@ t[1680]={n="Tormus Deepforge",l=11,m=10,x=100,t=1,v=494,r=4294967373,c=1,p={1683
 t[1681]={n="Ironband's Compound",l=11,m=10,x=650,t=3,v=142,r=4294967373,c=1,p={1683,1678,1639},g={0,-4793,-1098},e={0,-4793,-1098},o={0,-5918,-2038},gn="Tormus Deepforge",f=4}
 t[1682]={n="Grey Iron Weapons",l=10,m=10,x=650,t=3,v=100,r=4294967373,c=1,p={1681},g={0,-4793,-1098},e={0,-4793,-1098},gn="Tormus Deepforge",f=36}
 t[1683]={n="Vorlus Vilehoof",l=10,m=10,x=850,t=1,v=405,r=4294967373,c=1,ex={1639,1678},g={1,9994,2332},e={1,9994,2332},o={1,9673,1409},gn="Elanaria",f=4}
-t[1684]={n="Elanaria",l=10,m=10,x=100,t=4,v=41,r=4294967373,c=1,ex={1639,1678,1683},g={1,9837,966},e={1,9994,2332},gn="Moon Priestess Amara",en="Elanaria",f=4}
+t[1684]={n="Elanaria",l=10,m=10,x=100,t=4,v=41,r=4294967373,c=1,ex={1639,1678,1683},g={1,9837,966},e={1,9994,2332},ga={{1,9837,966,"Moon Priestess Amara"},{1,6432,384,"Sentinel Elissa Starbreeze"}},gn="Moon Priestess Amara",en="Elanaria",f=4}
 t[1685]={n="Gakin's Summons",l=10,m=10,x=400,t=1,v=354,r=4294967373,c=256,g={0,-9473,-9},e={0,-8983,1042},gn="Remen Marcot",en="Gakin the Darkbinder",f=4}
 t[1686]={n="The Shade of Elura",l=10,m=10,x=850,t=4,v=74,r=4294967373,c=1,p={1683,1678,1639},g={1,9994,2332},e={1,9994,2332},o={1,6425,783,1,6410,875,1,6323,769},gn="Elanaria",f=4}
 t[1688]={n="Surena Caledon",l=10,m=10,x=650,t=3,v=118,r=4294967373,c=256,p={1685},g={0,-8983,1042},e={0,-8983,1042},o={0,-9809,-929},gn="Gakin the Darkbinder",f=4}
@@ -1355,7 +1356,7 @@ t[1690]={n="Wastewander Justice",l=43,m=40,x=3600,t=2,v=938,g={1,-7187,-3839},e=
 t[1691]={n="More Wastewander Justice",l=44,m=40,x=3800,t=3,v=535,p={1690},g={1,-7187,-3839},e={1,-7187,-3839},o={1,-7634,-4385,1,-7609,-4272,1,-7600,-4731},gn="Chief Engineer Bilgewhizzle"}
 t[1692]={n="Smith Mathiel",l=10,m=10,x=400,t=1,v=880,r=4294967373,c=1,p={1686},g={1,9994,2332},e={1,9918,2309},gn="Elanaria",en="Mathiel",f=4}
 t[1693]={n="Weapons of Elunite",l=10,m=10,x=650,t=3,v=100,r=4294967373,c=1,p={1692},g={1,9918,2309},e={1,9918,2309},gn="Mathiel",f=36}
-t[1698]={n="Yorus Barleybrew",l=20,m=20,x=150,t=4,v=148,r=4294967373,c=1,g={0,-5048,-1270},e={0,-9223,-2148},gn="Kelv Sternhammer",en="Yorus Barleybrew",f=4}
+t[1698]={n="Yorus Barleybrew",l=20,m=20,x=150,t=4,v=148,r=4294967373,c=1,g={0,-5048,-1270},e={0,-9223,-2148},ga={{0,-5048,-1270,"Kelv Sternhammer"},{0,-8689,323,"Wu Shen"},{1,9989,2315,"Darnath Bladesinger"}},gn="Kelv Sternhammer",en="Yorus Barleybrew",f=4}
 t[1699]={n="The Rethban Gauntlet",l=22,m=20,x=1300,t=1,v=1035,r=4294967373,c=1,p={1698},g={0,-9223,-2148},e={0,-9223,-2148},o={0,-8933,-1985},gn="Yorus Barleybrew",f=4}
 t[1700]={n="Grimand Elmore",l=28,m=20,x=550,t=1,v=2621,r=1,c=1,p={1782},g={0,-8427,600},e={0,-8387,685},gn="Furen Longbeard",en="Grimand Elmore",f=132}
 t[1701]={n="Fire Hardened Mail",l=28,m=20,x=2300,t=5,v=300,r=4294967373,c=1,p={1702},g={0,-8427,600},e={0,-8427,600},o={0,-3897,-2703,0,-3877,-2332,0,-3799,-2462},gn="Furen Longbeard",f=5}
@@ -1373,7 +1374,7 @@ t[1712]={n="Cyclonian",l=40,m=30,x=2400,t=5,v=190,c=1,p={1791},g={0,251,-1471},e
 t[1713]={n="The Summoning",l=40,m=30,x=2400,t=1,v=1590,c=1,p={1712},g={0,251,-1471},e={0,251,-1471},o={0,341,-1465},gn="Bath'rah the Windwatcher",f=4}
 t[1715]={n="The Slaughtered Lamb",l=10,m=10,x=400,t=4,v=54,r=4294967373,c=256,ex={1688},g={0,-4618,-1090},e={0,-8983,1042},gn="Lago Blackwrench",en="Gakin the Darkbinder",f=4}
 t[1717]={n="Gakin's Summons",l=20,m=20,x=400,t=4,v=54,r=4294967373,c=256,ex={1716},g={0,-4618,-1090},e={0,-8983,1042},gn="Lago Blackwrench",en="Gakin the Darkbinder",f=4}
-t[1718]={n="The Islander",l=30,m=30,x=600,t=4,v=282,c=1,g={1,-1458,-81},e={1,-1709,-4330},gn="Torm Ragetotem",en="Klannoc Macleod",f=4}
+t[1718]={n="The Islander",l=30,m=30,x=600,t=4,v=282,c=1,g={1,-1458,-81},e={1,-1709,-4330},ga={{1,-1458,-81,"Torm Ragetotem"},{1,1971,-4808,"Sorek"},{0,1767,418,"Baltus Fowler"},{0,-5048,-1270,"Kelv Sternhammer"},{0,-8689,323,"Wu Shen"},{1,9989,2315,"Darnath Bladesinger"}},gn="Torm Ragetotem",en="Klannoc Macleod",f=4}
 t[1719]={n="The Affray",l=30,m=30,x=2500,t=1,v=843,c=1,p={1718},g={1,-1709,-4330},e={1,-1709,-4330},o={1,-1678,-4329},gn="Klannoc Macleod",f=4}
 t[1738]={n="Heartswood",l=20,m=20,x=1600,t=4,v=142,r=4294967373,c=256,p={1716},g={1,-2245,-2374},e={0,-8983,1042},o={1,3471,-130,1,3462,-110,1,3483,-106},gn="Takar the Seer",en="Gakin the Darkbinder",f=4}
 t[1739]={n="The Binding",l=20,m=20,x=1200,t=2,v=557,r=4294967373,c=256,p={1738},g={0,-8983,1042},e={0,-8983,1042},o={0,-8973,1043,1,1806,-4373,0,1704,41},gn="Gakin the Darkbinder",f=4}
@@ -1394,7 +1395,7 @@ t[1791]={n="The Windwatcher",l=30,m=30,x=250,t=3,v=392,c=1,p={1719},g={1,-1709,-
 t[1792]={n="Whirlwind Weapon",l=40,m=30,x=3900,t=3,v=600,c=1,p={1713},g={0,251,-1471},e={0,251,-1471},gn="Bath'rah the Windwatcher",f=36}
 t[1795]={n="The Binding",l=30,m=30,x=2500,t=2,v=821,c=256,p={1805,1804},g={1,-786,-3723},e={1,-786,-3723},o={1,-771,-3721,0,-769,-3722},gn="Strahad Farsan",f=4}
 t[1796]={n="Components for the Enchanted Gold Bloodrobe",l=31,m=31,x=2500,t=1,v=1882,c=256,p={4736,4737,4738,4739},g={1,-783,-3711},e={1,-783,-3711},gn="Menara Voidrender",f=4}
-t[1798]={n="Seeking Strahad",l=30,m=30,x=600,t=3,v=311,r=4294967373,c=256,g={0,-4618,-1090},e={1,-786,-3723},gn="Lago Blackwrench",en="Strahad Farsan",f=4}
+t[1798]={n="Seeking Strahad",l=30,m=30,x=600,t=3,v=311,r=4294967373,c=256,g={0,-4618,-1090},e={1,-786,-3723},ga={{0,-4618,-1090,"Lago Blackwrench"},{0,-8983,1042,"Gakin the Darkbinder"}},gn="Lago Blackwrench",en="Strahad Farsan",f=4}
 t[1799]={n="Fragments of the Orb of Orahil",l=40,m=35,x=3200,t=4,v=334,c=256,p={4965,4967,4968,4969},g={1,-783,-3711},e={1,-4032,-3393},o={1,-1858,613,1,-1978,1881,1,-1962,546},gn="Menara Voidrender",en="Tabetha",f=4}
 t[1801]={n="Tome of the Cabal",l=30,m=30,x=600,t=3,v=298,r=8589934770,c=256,p={2996,3001},g={1,-786,-3723},e={0,1635,145},gn="Strahad Farsan",en="Jorah Annison",f=4}
 t[1802]={n="Tome of the Cabal",l=30,m=30,x=2500,t=3,v=350,r=4294967373,c=256,p={1758},g={0,-4619,-1300},e={0,-4619,-1300},o={0,-1153,178,1,-4926,-2345},gn="Krom Stoutarm",f=4}
@@ -1402,12 +1403,12 @@ t[1803]={n="Tome of the Cabal",l=30,m=30,x=600,t=4,v=187,r=8589934770,c=256,p={1
 t[1804]={n="Tome of the Cabal",l=30,m=30,x=2500,t=3,v=431,r=4294967373,c=256,p={1802},g={0,-4619,-1300},e={1,-786,-3723},o={0,-3431,-2431,0,-3433,-2320,0,-3644,-2590},gn="Krom Stoutarm",en="Strahad Farsan",f=4}
 t[1805]={n="Tome of the Cabal",l=30,m=30,x=2500,t=4,v=251,r=8589934770,c=256,p={1803},g={0,1635,145},e={1,-786,-3723},o={0,-3431,-2431,0,-3433,-2320,0,-3644,-2590},gn="Jorah Annison",en="Strahad Farsan",f=4}
 t[1806]={n="The Test of Righteousness",l=22,m=20,x=2200,t=3,v=338,r=5,c=2,p={1654},g={0,-5089,-783},e={0,-5089,-783},gn="Jordan Stilwell",f=164}
-t[1818]={n="Speak with Dillinger",l=10,m=10,x=100,t=1,v=1046,r=8589934770,c=1,ex={1498},g={0,2255,238},e={0,2288,403},gn="Austil de Mon",en="Deathguard Dillinger",f=4}
+t[1818]={n="Speak with Dillinger",l=10,m=10,x=100,t=1,v=1046,r=8589934770,c=1,ex={1498},g={0,2255,238},e={0,2288,403},ga={{0,2255,238,"Austil de Mon"},{0,1767,418,"Baltus Fowler"}},gn="Austil de Mon",en="Deathguard Dillinger",f=4}
 t[1819]={n="Ulag the Cleaver",l=10,m=10,x=850,t=1,v=516,r=8589934770,c=1,p={1818},ex={1498},g={0,2288,403},e={0,2288,403},o={0,2382,345},gn="Deathguard Dillinger",f=4}
 t[1820]={n="Speak with Coleman",l=10,m=10,x=200,t=1,v=805,r=8589934770,c=1,p={1498,1819},g={0,2288,403},e={0,2262,244},gn="Deathguard Dillinger",en="Coleman Farthing",f=4}
 t[1821]={n="Agamand Heirlooms",l=11,m=10,x=650,t=4,v=101,r=8589934770,c=1,p={1498,1819},g={0,2262,244},e={0,2262,244},o={0,3035,673},gn="Coleman Farthing",f=4}
 t[1822]={n="Heirloom Weapon",l=11,m=10,x=900,t=3,v=138,r=8589934770,c=1,p={1821},g={0,2262,244},e={0,2262,244},gn="Coleman Farthing",f=36}
-t[1823]={n="Speak with Ruga",l=20,m=20,x=150,t=1,v=643,r=8589934770,c=1,g={1,-1458,-81},e={1,-2402,-1904},gn="Torm Ragetotem",en="Ruga Ragetotem",f=4}
+t[1823]={n="Speak with Ruga",l=20,m=20,x=150,t=1,v=643,r=8589934770,c=1,g={1,-1458,-81},e={1,-2402,-1904},ga={{1,-1458,-81,"Torm Ragetotem"},{1,1971,-4808,"Sorek"},{0,1767,418,"Baltus Fowler"}},gn="Torm Ragetotem",en="Ruga Ragetotem",f=4}
 t[1824]={n="Trial at the Field of Giants",l=20,m=20,x=1600,t=1,v=1519,r=8589934770,c=1,p={1823},g={1,-2402,-1904},e={1,-2402,-1904},o={1,-3168,-1737,1,-3096,-1736,1,-3172,-2222},gn="Ruga Ragetotem",f=4}
 t[1825]={n="Speak with Thun'grim",l=20,m=20,x=800,t=1,v=904,r=8589934770,c=1,p={1824},g={1,-2402,-1904},e={1,-438,-3176},gn="Ruga Ragetotem",en="Thun'grim Firegaze",f=4}
 t[1838]={n="Brutal Armor",l=30,m=20,x=3700,t=5,v=394,r=8589934770,c=1,p={1824},g={1,-438,-3176},e={1,-438,-3176},o={0,-770,80,1,926,-303,0,-802,167},gn="Thun'grim Firegaze",f=5}
@@ -1429,18 +1430,18 @@ t[1879]={n="Speak with Bink",l=10,m=10,x=100,t=2,v=220,r=65,c=128,ex={1861},g={0
 t[1880]={n="Mage-tastic Gizmonitor",l=10,m=10,x=850,t=3,v=134,r=65,c=128,p={1879},ex={1861},g={0,-4613,-929},e={0,-4613,-929},o={0,-5073,437},gn="Bink",f=132}
 t[1881]={n="Speak with Anastasia",l=10,m=10,x=100,t=1,v=372,r=144,c=128,ex={1884},g={0,2257,233},e={0,1814,56},gn="Cain Firesong",en="Anastasia Hartwell",f=132}
 t[1882]={n="The Balnir Farmstead",l=10,m=10,x=850,t=2,v=223,r=144,c=128,p={1881},ex={1884},g={0,1814,56},e={0,1814,56},o={0,1977,-472},gn="Anastasia Hartwell",f=132}
-t[1883]={n="Speak with Un'thuwa",l=10,m=10,x=100,t=4,v=56,c=128,ex={1882},g={1,-996,254},e={1,-839,-4940},gn="Thurston Xane",en="Un'Thuwa",f=4}
+t[1883]={n="Speak with Un'thuwa",l=10,m=10,x=100,t=4,v=56,c=128,ex={1882},g={1,-996,254},e={1,-839,-4940},ga={{1,-996,254,"Thurston Xane"},{1,1467,-4230,"Uthel'nay"}},gn="Thurston Xane",en="Un'Thuwa",f=4}
 t[1884]={n="Ju-Ju Heaps",l=10,m=10,x=850,t=2,v=229,r=146,c=128,p={1883},ex={1882},g={1,-839,-4940},e={1,-839,-4940},o={1,-1122,-5564,1,-1262,-5508},gn="Un'Thuwa",f=132}
 t[1885]={n="Mennet Carkad",l=10,m=10,x=200,t=1,v=325,r=16,c=8,ex={1859},g={0,2271,243},e={0,1436,72},gn="Marion Call",en="Mennet Carkad",f=132}
 t[1886]={n="The Deathstalkers",l=13,m=10,x=700,t=3,v=140,r=16,c=8,p={1885},g={0,1436,72},e={0,1436,72},o={0,764,1362},gn="Mennet Carkad",f=132}
 t[1898]={n="The Deathstalkers",l=13,m=10,x=250,t=1,v=550,r=16,c=8,p={1886},g={0,1436,72},e={0,1389,347},gn="Mennet Carkad",en="Andron Gant",f=132}
 t[1899]={n="The Deathstalkers",l=13,m=10,x=250,t=2,v=231,r=16,c=8,p={1898},g={0,1389,347},e={0,1436,72},o={0,1385,342},gn="Andron Gant",en="Mennet Carkad",f=132}
 t[1918]={n="The Befouled Element",l=27,m=23,x=550,t=4,v=220,r=8589934770,e={1,2366,-2548},en="Mastok Wrilehiss",si="Befouled Water Globe",f=32}
-t[1919]={n="Report to Jennea",l=15,m=15,x=100,t=2,v=417,r=65,c=128,g={0,-9472,34},e={0,-8990,862},gn="Zaldimar Wefhellt",en="Jennea Cannon",f=132}
+t[1919]={n="Report to Jennea",l=15,m=15,x=100,t=2,v=417,r=65,c=128,g={0,-9472,34},e={0,-8990,862},ga={{0,-9472,34,"Zaldimar Wefhellt"},{0,-5587,-537,"Magis Sparkmantle"},{0,-4614,-928,"Dink"}},gn="Zaldimar Wefhellt",en="Jennea Cannon",f=132}
 t[1920]={n="Investigate the Blue Recluse",l=16,m=15,x=1200,t=2,v=436,r=4294967361,c=128,p={1919},g={0,-8990,862},e={0,-8990,862},o={0,1406,372,0,-9087,831,0,-8986,862},gn="Jennea Cannon",f=132}
 t[1921]={n="Gathering Materials",l=15,m=15,x=800,t=5,v=439,r=4294967361,c=128,p={1920},g={0,-8990,862},e={0,-8963,822},o={0,-4958,-2967,0,-4885,-2975,0,-8990,858},gn="Jennea Cannon",en="Wynne Larson",f=133}
 t[1938]={n="Ur's Treatise on Shadow Magic",l=28,m=26,x=2300,t=4,v=232,r=4294967361,c=128,p={1939},g={0,-9011,877},e={0,-9011,877},o={0,-9264,-3283},gn="High Sorcerer Andromath",f=132}
-t[1939]={n="High Sorcerer Andromath",l=26,m=26,x=1100,t=3,v=331,r=65,c=128,g={0,-4613,-929},e={0,-9011,877},gn="Bink",en="High Sorcerer Andromath",f=132}
+t[1939]={n="High Sorcerer Andromath",l=26,m=26,x=1100,t=3,v=331,r=65,c=128,g={0,-4613,-929},e={0,-9011,877},ga={{0,-4613,-929,"Bink"},{0,-8990,862,"Jennea Cannon"}},gn="Bink",en="High Sorcerer Andromath",f=132}
 t[1940]={n="Pristine Spider Silk",l=26,m=26,x=1600,t=3,v=380,r=4294967361,c=128,p={1938},g={0,-9011,877},e={0,-8963,822},o={0,-10734,-56,0,-10631,57,0,-10377,-50},gn="High Sorcerer Andromath",en="Wynne Larson",f=132}
 t[1941]={n="Manaweave Robe",l=15,m=15,x=1100,t=3,v=169,r=65,c=128,p={1921},g={0,-8963,822},e={0,-8963,822},gn="Wynne Larson",f=164}
 t[1942]={n="Astral Knot Garment",l=26,m=26,x=2100,t=3,v=323,r=65,c=128,p={1940},g={0,-8963,822},e={0,-8963,822},gn="Wynne Larson",f=164}
@@ -1448,19 +1449,19 @@ t[1943]={n="Speak with Deino",l=26,m=26,x=200,t=3,v=304,r=144,c=128,g={0,1814,56
 t[1944]={n="Waters of Xavian",l=26,m=26,x=2100,t=4,v=268,r=146,c=128,p={1943},g={1,1468,-4220},e={1,1468,-4220},o={1,3078,-2699},gn="Deino",f=132}
 t[1945]={n="Laughing Sisters",l=26,m=26,x=1600,t=4,v=229,r=144,c=128,p={1944},g={1,1468,-4220},e={1,-529,-2667},o={1,2503,-1716,1,2566,-1747,1,2698,-1829},gn="Deino",en="Kil'hala",f=132}
 t[1946]={n="Nether-lace Garment",l=26,m=26,x=2100,t=3,v=323,r=144,c=128,p={1945},g={1,-529,-2667},e={1,-529,-2667},gn="Kil'hala",f=164}
-t[1947]={n="Journey to the Marsh",l=38,m=30,x=300,t=3,v=449,c=128,g={1,-949,248},e={1,-4032,-3393},gn="Ursyn Ghull",en="Tabetha",f=4}
+t[1947]={n="Journey to the Marsh",l=38,m=30,x=300,t=3,v=449,c=128,g={1,-949,248},e={1,-4032,-3393},ga={{1,-949,248,"Ursyn Ghull"},{0,1814,56,"Anastasia Hartwell"},{0,-4613,-929,"Bink"},{0,-8990,862,"Jennea Cannon"},{1,1468,-4220,"Deino"}},gn="Ursyn Ghull",en="Tabetha",f=4}
 t[1948]={n="Items of Power",l=40,m=30,x=3200,t=4,v=281,c=128,p={1947},g={1,-4032,-3393},e={1,-4032,-3393},o={0,-1150,49,0,-1112,288,0,-1005,318},gn="Tabetha",f=4}
 t[1949]={n="Hidden Secrets",l=38,m=30,x=1500,t=2,v=814,c=128,p={1947},g={1,-4032,-3393},e={1,-6187,-3878},gn="Tabetha",en="Magus Tirth",f=4}
 t[1950]={n="Get the Scoop",l=30,m=30,x=1900,t=1,v=1166,c=128,p={1949},g={1,-6187,-3878},e={1,-6187,-3878},o={1,-6185,-3936},gn="Magus Tirth",f=4}
 t[1951]={n="Rituals of Power",l=40,m=30,x=3200,t=5,v=831,c=128,p={1950},g={1,-6187,-3878},e={1,-4032,-3393},gn="Magus Tirth",en="Tabetha",f=5}
 t[1952]={n="Mage's Wand",l=40,m=30,x=3200,t=3,v=492,c=128,pg={1948,1951},g={1,-4032,-3393},e={1,-4032,-3393},gn="Tabetha",f=36}
-t[1953]={n="Return to the Marsh",l=40,m=35,x=300,t=4,v=267,c=128,g={1,-949,248},e={1,-4032,-3393},gn="Ursyn Ghull",en="Tabetha",f=4}
+t[1953]={n="Return to the Marsh",l=40,m=35,x=300,t=4,v=267,c=128,g={1,-949,248},e={1,-4032,-3393},ga={{1,-949,248,"Ursyn Ghull"},{0,1814,56,"Anastasia Hartwell"},{0,-4613,-929,"Bink"},{0,-8990,862,"Jennea Cannon"},{1,1468,-4220,"Deino"}},gn="Ursyn Ghull",en="Tabetha",f=4}
 t[1954]={n="The Infernal Orb",l=40,m=35,x=2400,t=4,v=286,c=128,p={1953},g={1,-4032,-3393},e={1,-4032,-3393},o={1,-1858,613,1,-1978,1881,1,-1962,546},gn="Tabetha",f=4}
 t[1955]={n="The Exorcism",l=40,m=35,x=2400,t=2,v=1044,c=128,p={1954},g={1,-4032,-3393},e={1,-4032,-3393},o={1,-4032,-3374},gn="Tabetha",f=6}
 t[1956]={n="Power in Uldaman",l=40,m=35,x=3900,t=5,v=2405,c=128,p={1955},g={1,-4032,-3393},e={1,-4032,-3393},gn="Tabetha",f=5}
 t[1957]={n="Mana Surges",l=40,m=35,x=2400,t=2,v=1209,c=128,p={1956},g={1,-4032,-3393},e={1,-4032,-3393},o={1,-4025,-3380},gn="Tabetha",f=4}
 t[1958]={n="Celestial Power",l=40,m=35,x=3200,t=3,v=492,c=128,p={1957},g={1,-4032,-3393},e={1,-4032,-3393},gn="Tabetha",f=36}
-t[1959]={n="Report to Anastasia",l=15,m=15,x=100,t=1,v=659,r=144,c=128,g={0,2257,233},e={0,1814,56},gn="Cain Firesong",en="Anastasia Hartwell",f=132}
+t[1959]={n="Report to Anastasia",l=15,m=15,x=100,t=1,v=659,r=144,c=128,g={0,2257,233},e={0,1814,56},ga={{0,2257,233,"Cain Firesong"},{1,-996,254,"Thurston Xane"},{1,-839,-4940,"Un'Thuwa"},{1,1467,-4230,"Uthel'nay"}},gn="Cain Firesong",en="Anastasia Hartwell",f=132}
 t[1960]={n="Investigate the Alchemist Shop",l=16,m=15,x=1200,t=2,v=317,r=146,c=128,p={1959},g={0,1814,56},e={0,1814,56},o={0,1406,372,0,-9087,831,0,-8986,862},gn="Anastasia Hartwell",f=132}
 t[1961]={n="Gathering Materials",l=15,m=15,x=800,t=5,v=147,r=146,c=128,p={1960},g={0,1814,56},e={0,1681,194},o={0,-97,802,0,-171,800,0,-83,921},gn="Anastasia Hartwell",en="Josef Gregorian",f=133}
 t[1962]={n="Spellfire Robes",l=15,m=15,x=1100,t=3,v=169,r=144,c=128,p={1961},g={0,1681,194},e={0,1681,194},gn="Josef Gregorian",f=164}
@@ -1597,7 +1598,7 @@ t[2770]={n="Gahz'rilla",l=50,m=40,x=14626,t=1,v=2925,p={2769},g={1,-6229,-3872},
 t[2771]={n="A Good Head On Your Shoulders",l=45,m=40,x=3900,t=1,v=1914,p={2764},g={1,-7198,-3766},e={1,-7198,-3766},gn="Trenton Lighthammer",sk={164,210},f=64}
 t[2772]={n="The World At Your Feet",l=45,m=40,x=3900,t=1,v=1914,p={2764},g={1,-7198,-3766},e={1,-7198,-3766},gn="Trenton Lighthammer",sk={164,210},f=64}
 t[2773]={n="The Mithril Kid",l=45,m=40,x=3900,t=1,v=1914,p={2764},g={1,-7198,-3766},e={1,-7198,-3766},gn="Trenton Lighthammer",sk={164,210},f=64}
-t[2781]={n="WANTED: Caliph Scorpidsting",l=46,m=39,x=5000,t=2,v=1110,g={1,-6900,-4829},e={1,-7187,-3839},o={1,-7631,-4481},gn="Wanted Poster",en="Chief Engineer Bilgewhizzle"}
+t[2781]={n="WANTED: Caliph Scorpidsting",l=46,m=39,x=5000,t=2,v=1110,g={1,-6900,-4829},e={1,-7187,-3839},ga={{1,-6900,-4829,"Wanted Poster"},{1,-7119,-3795,"Wanted Poster"}},o={1,-7631,-4481},gn="Wanted Poster",en="Chief Engineer Bilgewhizzle"}
 t[2782]={n="Rin'ji's Secret",l=47,m=42,x=2100,t=4,v=464,r=8589934770,p={2742},g={0,-48,-4898},e={0,1668,172},gn="Rin'ji's Secret",en="Oran Snakewrithe"}
 t[2783]={n="Petty Squabbles",l=57,m=50,x=45000,t=1,v=45586,r=4294967373,g={0,-10998,-3505},e={0,-10632,-3009},gn="Ambassador Ardalan",en="Fallen Hero of the Horde"}
 t[2784]={n="Fall From Grace",l=50,m=45,x=450,t=2,v=1631,r=8589934770,g={0,-10632,-3009},e={0,-10632,-3009},o={0,-10632,-3009},gn="Fallen Hero of the Horde"}
@@ -1626,7 +1627,7 @@ t[2857]={n="Wild Leather Helmet",l=45,m=30,x=2900,t=2,v=984,r=8589934770,p={2854
 t[2858]={n="Wild Leather Boots",l=48,m=30,x=2900,t=2,v=929,r=8589934770,pg={2855,2856,2857},g={1,-4355,269},e={1,-4355,269},o={0,-660,-3770,0,-561,-3867,0,-548,-3814},gn="Jangdor Swiftstrider",sk={165,225},f=64}
 t[2859]={n="Wild Leather Leggings",l=45,m=30,x=2900,t=2,v=929,r=8589934770,pg={2855,2856,2857},g={1,-4355,269},e={1,-4355,269},o={0,-660,-3770,0,-561,-3867,0,-548,-3814},gn="Jangdor Swiftstrider",sk={165,225},f=64}
 t[2860]={n="Master of the Wild Leather",l=45,m=30,x=3900,t=1,v=4065,r=8589934770,pg={2858,2859},g={1,-4355,269},e={1,-1146,83},gn="Jangdor Swiftstrider",en="Una",sk={165,225},f=64}
-t[2861]={n="Tabetha's Task",l=46,m=40,x=410,t=2,v=1117,g={0,1814,56},e={1,-4032,-3393},gn="Anastasia Hartwell",en="Tabetha"}
+t[2861]={n="Tabetha's Task",l=46,m=40,x=410,t=2,v=1117,g={0,1814,56},e={1,-4032,-3393},ga={{0,1814,56,"Anastasia Hartwell"},{0,-4613,-929,"Bink"},{0,-8990,862,"Jennea Cannon"},{1,1468,-4220,"Deino"},{1,-949,248,"Ursyn Ghull"}},gn="Anastasia Hartwell",en="Tabetha"}
 t[2862]={n="War on the Woodpaw",l=42,m=39,x=2600,t=2,v=1216,r=8589934770,g={1,-4334,236},e={1,-4334,236},o={1,-4988,407,1,-4963,645,1,-4992,71},gn="Hadoken Swiftstrider"}
 t[2863]={n="Alpha Strike",l=43,m=39,x=2700,t=2,v=1168,r=8589934770,p={2862},g={1,-4334,236},e={1,-4334,236},o={1,-4988,407,1,-4889,659,1,-4961,653},gn="Hadoken Swiftstrider"}
 t[2864]={n="Tran'rek",l=45,m=40,x=400,t=3,v=769,g={0,-14453,501},e={1,-7106,-3777},gn="Krazek",en="Tran'rek"}
@@ -1639,7 +1640,7 @@ t[2871]={n="Delivering the Relic",l=45,m=40,x=3900,t=1,v=5200,r=4294967373,p={28
 t[2872]={n="Stoley's Debt",l=45,m=40,x=390,t=3,v=548,g={0,-14447,448},e={1,-6978,-4849},gn="\"Sea Wolf\" MacKinley",en="Stoley"}
 t[2873]={n="Stoley's Shipment",l=45,m=40,x=3900,t=2,v=1013,p={2872},g={1,-6978,-4849},e={1,-6978,-4849},o={1,-8026,-5198},gn="Stoley"}
 t[2874]={n="Deliver to MacKinley",l=45,m=40,x=3900,t=3,v=830,p={2873},g={1,-6978,-4849},e={0,-14447,448},gn="Stoley",en="\"Sea Wolf\" MacKinley"}
-t[2875]={n="WANTED: Andre Firebeard",l=45,m=40,x=3900,t=3,v=775,g={1,-6900,-4829},e={1,-6974,-4846},o={1,-8043,-5281},gn="Wanted Poster",en="Security Chief Bilgewhizzle"}
+t[2875]={n="WANTED: Andre Firebeard",l=45,m=40,x=3900,t=3,v=775,g={1,-6900,-4829},e={1,-6974,-4846},ga={{1,-6900,-4829,"Wanted Poster"},{1,-7119,-3795,"Wanted Poster"}},o={1,-8043,-5281},gn="Wanted Poster",en="Security Chief Bilgewhizzle"}
 t[2876]={n="Ship Schedules",l=45,m=40,x=4900,t=3,v=754,e={1,-6974,-4846},en="Security Chief Bilgewhizzle",si="Ship Schedule",f=32}
 t[2877]={n="Skulk Rock Clean-up",l=48,m=40,x=4400,t=4,v=495,r=4294967373,g={0,323,-2146},e={0,323,-2146},o={0,404,-3784,0,329,-3780,0,410,-3327},gn="Fraggar Thundermantle"}
 t[2879]={n="The Stave of Equinex",l=50,m=42,x=4700,t=3,v=887,r=4294967373,p={2943},g={1,-4475,3233},e={1,-2977,2743},o={1,-2977,2743},gn="Troyas Moonbreeze",en="Equinex Monolith"}
@@ -1658,7 +1659,7 @@ t[2929]={n="The Grand Betrayal",l=35,m=25,x=2800,t=5,v=818,r=4294967373,g={0,-48
 t[2930]={n="Data Rescue",l=30,m=25,x=3700,t=5,v=341,r=4294967373,p={2931},g={0,-4823,-1266},e={0,-4823,-1266},o={0,-4947,719,0,-4946,736,0,-4894,723},gn="Master Mechanic Castpipe",f=1}
 t[2931]={n="Castpipe's Task",l=28,m=25,x=250,t=3,v=368,r=4294967373,g={1,730,340},e={0,-4823,-1266},gn="Gaxim Rustfizzle",en="Master Mechanic Castpipe"}
 t[2932]={n="Grim Message",l=42,m=35,x=3500,t=4,v=190,r=8589934770,g={0,-12348,169},e={0,-12348,169},o={0,-25,-2476},gn="Nimboya"}
-t[2933]={n="Venom Bottles",l=43,m=40,x=3600,t=1,v=2347,r=8589934770,g={0,-43,-2481},e={0,-7,-899},gn="Venom Bottle",en="Apothecary Lydon"}
+t[2933]={n="Venom Bottles",l=43,m=40,x=3600,t=1,v=2347,r=8589934770,g={0,-43,-2481},e={0,-7,-899},ga={{0,-43,-2481,"Venom Bottle"},{0,-15,-2790,"Venom Bottle"}},gn="Venom Bottle",en="Apothecary Lydon"}
 t[2934]={n="Undamaged Venom Sac",l=45,m=40,x=3900,t=2,v=1160,r=8589934770,p={2933},g={0,-7,-899},e={0,-7,-899},o={0,-425,-2888,0,-428,-2788},gn="Apothecary Lydon",f=16}
 t[2935]={n="Consult Master Gadrin",l=45,m=40,x=2900,t=1,v=1870,r=8589934770,p={2934},g={0,-7,-899},e={1,-826,-4921},gn="Apothecary Lydon",en="Master Gadrin"}
 t[2936]={n="The Spider God",l=45,m=40,x=9991,t=5,v=800,r=8589934770,p={2935},g={1,-826,-4921},e={1,-826,-4921},o={1,-6790,-2889},gn="Master Gadrin",f=1}
@@ -1685,7 +1686,7 @@ t[2964]={n="A Future Task",l=50,m=45,x=4700,t=1,v=6267,r=4294967373,p={2977},g={
 t[2965]={n="Portents of Uldum",l=50,m=45,x=450,t=1,v=2981,r=8589934770,p={2440},g={1,-1176,158},e={1,-1070,-273},gn="Sage Truthseeker",en="Nara Wildmane"}
 t[2966]={n="Seeing What Happens",l=50,m=45,x=4700,t=3,v=553,r=8589934770,p={2965},g={1,-1070,-273},e={1,-9619,-2815},gn="Nara Wildmane",en="Uldum Pedestal"}
 t[2967]={n="Return to Thunder Bluff",l=50,m=45,x=450,t=4,v=176,r=8589934770,p={2954},g={1,-9619,-2815},e={1,-1070,-273},gn="Uldum Pedestal",en="Nara Wildmane"}
-t[2968]={n="A Future Task",l=50,m=45,x=4700,t=1,v=4144,r=8589934770,p={2967},g={1,-1070,-273},e={1,-1176,158},gn="Nara Wildmane",en="Sage Truthseeker"}
+t[2968]={n="A Future Task",l=50,m=45,x=4700,t=1,v=4144,r=8589934770,p={2967},g={1,-1070,-273},e={1,-1176,158},ga={{1,-1070,-273,"Nara Wildmane"},{1,-1176,158,"Sage Truthseeker"}},gn="Nara Wildmane",en="Sage Truthseeker"}
 t[2969]={n="Freedom for All Creatures",l=47,m=38,x=3200,t=1,v=3628,r=4294967373,g={1,-4482,859},e={1,-4482,859},o={1,-4532,787,0,-11600,-699},gn="Kindal Moonweaver"}
 t[2970]={n="Doling Justice",l=47,m=38,x=3200,t=2,v=1018,r=4294967373,p={2969},g={1,-4480,858},e={1,-4480,858},o={1,-4164,801,1,-4521,785,1,-4170,635},gn="Jer'kai Moonweaver"}
 t[2972]={n="Doling Justice",l=47,m=38,x=5250,t=4,v=363,r=4294967373,p={2970},g={1,-4480,858},e={1,9663,2525},gn="Jer'kai Moonweaver",en="Tyrande Whisperwind"}
@@ -1694,7 +1695,7 @@ t[2974]={n="A Grim Discovery",l=45,m=38,x=3900,t=3,v=532,r=8589934770,p={2973},g
 t[2975]={n="The Ogres of Feralas",l=43,m=38,x=2700,t=3,v=635,r=8589934770,p={2981},g={1,-4353,162},e={1,-4353,162},o={1,-3910,179,1,-3550,225,1,-3996,-152},gn="Rok Orhan"}
 t[2976]={n="A Grim Discovery",l=45,m=37,x=4850,t=4,v=407,r=8589934770,p={2974},g={1,-4347,164},e={1,1954,-4736},gn="Krueg Skullsplitter",en="Belgrom Rockmaul"}
 t[2977]={n="Return to Ironforge",l=50,m=45,x=450,t=4,v=496,r=4294967373,p={2954},g={1,-9619,-2815},e={0,-4632,-1327},gn="Uldum Pedestal",en="Historian Karnik"}
-t[2978]={n="The Gordunni Scroll",l=43,m=38,x=1800,t=1,v=2748,r=8589934770,g={1,-3744,220},e={1,-4353,162},gn="Gordunni Scroll",en="Rok Orhan"}
+t[2978]={n="The Gordunni Scroll",l=43,m=38,x=1800,t=1,v=2748,r=8589934770,g={1,-3744,220},e={1,-4353,162},ga={{1,-3744,220,"Gordunni Scroll"},{1,-3955,-157,"Gordunni Scroll"}},gn="Gordunni Scroll",en="Rok Orhan"}
 t[2979]={n="Dark Ceremony",l=46,m=38,x=4100,t=4,v=418,r=8589934770,p={2978},g={1,-4353,162},e={1,-4353,162},o={1,-5460,1254,1,-5570,1282,1,-5717,1360},gn="Rok Orhan"}
 t[2980]={n="The Ogres of Feralas",l=44,m=38,x=3800,t=4,v=433,r=8589934770,p={2975},g={1,-4353,162},e={1,-4353,162},o={1,-4968,1181,1,-5458,1254,1,-5331,1289},gn="Rok Orhan"}
 t[2981]={n="A Threat in Feralas",l=43,m=38,x=900,t=4,v=217,r=8589934770,g={1,1954,-4736},e={1,-4353,162},gn="Belgrom Rockmaul",en="Rok Orhan"}
@@ -1802,7 +1803,7 @@ t[3377]={n="Prayer to Elune",l=50,m=40,x=450,t=2,v=950,r=4294967373,g={0,-6491,-
 t[3378]={n="Prayer to Elune",l=50,m=40,x=6000,t=3,v=794,r=4294967373,p={3377},g={0,-6491,-983},e={1,9667,2533},o={0,-6648,-864,0,-6650,-765,0,-6491,-983},gn="Zamael Lunthistle",en="Astarii Starseeker"}
 t[3379]={n="Shadoweaver",l=50,m=46,x=4700,t=2,v=1349,g={0,-7215,-1237},e={0,-7215,-1237},o={0,-6474,-1657},gn="Nilith Lokrav",sk={197,230},f=64}
 t[3380]={n="The Sunken Temple",l=51,m=46,x=6550,t=3,v=1445,r=8589934770,g={1,-4376,270},e={1,-7988,-3856},gn="Witch Doctor Uzer'i",en="Marvon Rivetseeker"}
-t[3381]={n="A Meeting with the Master",l=48,m=45,x=2200,t=1,v=2933,g={1,3777,-4619},e={1,3648,-4703},gn="Nyrill",en="Sanath Lim-yo"}
+t[3381]={n="A Meeting with the Master",l=48,m=45,x=2200,t=1,v=2933,g={1,3777,-4619},e={1,3648,-4703},ga={{1,3777,-4619,"Nyrill"},{1,3648,-4703,"Sanath Lim-yo"}},gn="Nyrill",en="Sanath Lim-yo"}
 t[3385]={n="The Undermarket",l=50,m=46,x=4700,t=4,v=481,p={3379},g={0,-7215,-1237},e={0,-7215,-1237},o={0,-6873,-1097},gn="Nilith Lokrav",sk={197,230},f=66}
 t[3402]={n="The Undermarket",l=50,m=43,x=4700,t=2,v=1000,p={3385},g={0,-7215,-1237},e={1,-7134,-3739},gn="Nilith Lokrav",en="Vizzklick",sk={197,230},f=64}
 t[3441]={n="Divine Retribution",l=48,m=40,x=450,t=2,v=942,g={0,-6680,-1194},e={0,-6680,-1194},o={0,-6680,-1194},gn="Kalaran Windblade",f=2}
@@ -1866,7 +1867,7 @@ t[3625]={n="Enchanted Azsharite Fel Weaponry",l=58,m=45,x=6250,t=2,v=10699,p={36
 t[3626]={n="Return to the Blasted Lands",l=58,m=45,x=15500,t=2,v=16179,p={3625},g={0,-12040,-1009},e={0,-10632,-3009},gn="Galvan the Ancient",en="Fallen Hero of the Horde"}
 t[3627]={n="Uniting the Shattered Amulet",l=60,m=45,x=83000,t=2,v=17882,p={3626},g={0,-10632,-3009},e={0,-10632,-3009},o={0,-10857,-2668,0,-11236,-2607,0,-11220,-3476},gn="Fallen Hero of the Horde"}
 t[3628]={n="You Are Rakh'likh, Demon",l=60,m=45,x=99500,t=1,v=27712,p={3627},g={0,-10632,-3009},e={0,-10632,-3009},o={0,-11240,-2834,0,-11082,-2856,0,-11337,-2849},gn="Fallen Hero of the Horde"}
-t[3629]={n="Goblin Engineering",l=47,m=30,x=400,t=4,v=228,r=4294967373,ex={3526,3633,4181,3640,3642},g={0,-4799,-1255},e={1,-7132,-3840},gn="Springspindle Fizzlegear",en="Nixx Sprocketspring",sk={202,200},f=64}
+t[3629]={n="Goblin Engineering",l=47,m=30,x=400,t=4,v=228,r=4294967373,ex={3526,3633,4181,3640,3642},g={0,-4799,-1255},e={1,-7132,-3840},ga={{0,-4799,-1255,"Springspindle Fizzlegear"},{0,-8347,644,"Lilliam Sparkspindle"}},gn="Springspindle Fizzlegear",en="Nixx Sprocketspring",sk={202,200},f=64}
 t[3630]={n="Gnome Engineering",l=47,m=30,x=400,t=4,v=173,r=4294967373,ex={3632,3634,3635,3637,3638,3642},g={0,-8347,644},e={0,-4835,-1263},gn="Lilliam Sparkspindle",en="Tinkmaster Overspark",sk={202,200},f=64}
 t[3631]={n="Summon Felsteed",l=40,m=40,x=300,t=4,v=96,r=8589934770,c=256,ex={4487,4488,4489},g={1,1849,-4360},e={1,-786,-3723},gn="Zevrost",en="Strahad Farsan",f=4}
 t[3632]={n="Gnome Engineering",l=47,m=30,x=400,t=4,v=165,r=4294967373,ex={3630,3634,3635,3637,3638,3642},g={0,-4799,-1255},e={0,-4835,-1263},gn="Springspindle Fizzlegear",en="Tinkmaster Overspark",sk={202,200},f=96}
@@ -1984,9 +1985,9 @@ t[4144]={n="Bloodpetal Sprouts",l=53,m=47,x=23500,t=2,v=5464,r=4294967373,p={414
 t[4145]={n="Larion and Muigin",l=52,m=47,x=5100,t=4,v=798,r=8589934770,g={1,-6182,-1152},e={1,-6182,-1152},o={1,-6904,-1627,1,-6485,-1213,1,-6559,-1146},gn="Larion",f=16}
 t[4146]={n="Zapper Fuel",l=52,m=47,x=9200,t=5,v=2008,r=8589934770,p={4147},g={1,-1004,-3705},e={1,-6182,-1152},gn="Liv Rizzlefix",en="Larion",f=17}
 t[4147]={n="Marvon's Workshop",l=52,m=47,x=2550,t=4,v=1142,r=8589934770,p={4145},g={1,-6182,-1152},e={1,-1004,-3705},gn="Larion",en="Liv Rizzlefix"}
-t[4148]={n="Bloodpetal Zapper",l=53,m=47,x=23500,t=2,v=5323,r=8589934770,p={4146},g={1,-6182,-1152},e={1,-6182,-1152},o={1,-7131,-925,1,-8220,-1591,1,-7102,-500},gn="Larion"}
+t[4148]={n="Bloodpetal Zapper",l=53,m=47,x=23500,t=2,v=5323,r=8589934770,p={4146},g={1,-6182,-1152},e={1,-6182,-1152},ga={{1,-6182,-1152,"Larion"},{1,-6442,-1838,"Bloodpetal Sprout"},{1,-7524,-2194,"Bloodpetal Sprout"},{1,-7637,-1034,"Bloodpetal Sprout"},{1,-7164,-2186,"Bloodpetal Sprout"}},o={1,-7131,-925,1,-8220,-1591,1,-7102,-500},gn="Larion"}
 t[4161]={n="Recipe of the Kaldorei",l=7,m=1,x=650,t=4,v=65,r=4294967373,g={1,9751,906},e={1,9751,906},o={0,1267,1964,0,-5204,-4116,0,-5437,-3910},gn="Zarrin",sk={185,1},f=64}
-t[4181]={n="Goblin Engineering",l=47,m=30,x=400,t=4,v=228,r=4294967373,ex={3526,3629,3633,3640,3642},g={0,-8347,644},e={1,-7132,-3840},gn="Lilliam Sparkspindle",en="Nixx Sprocketspring",sk={202,200},f=64}
+t[4181]={n="Goblin Engineering",l=47,m=30,x=400,t=4,v=228,r=4294967373,ex={3526,3629,3633,3640,3642},g={0,-8347,644},e={1,-7132,-3840},ga={{0,-8347,644,"Lilliam Sparkspindle"},{0,-4799,-1255,"Springspindle Fizzlegear"}},gn="Lilliam Sparkspindle",en="Nixx Sprocketspring",sk={202,200},f=64}
 t[4182]={n="Dragonkin Menace",l=54,m=48,x=43500,t=2,v=3259,r=4294967373,g={0,-8377,-2780},e={0,-8377,-2780},o={0,-8093,-2948,0,-7738,-2857,0,-7751,-2935},gn="Helendis Riverhorn",f=2}
 t[4183]={n="The True Masters",l=54,m=48,x=33000,t=1,v=25621,r=4294967373,p={4182},g={0,-8377,-2780},e={0,-9219,-2222},gn="Helendis Riverhorn",en="Magistrate Solomon"}
 t[4184]={n="The True Masters",l=54,m=48,x=33000,t=2,v=9759,r=4294967373,p={4183},g={0,-9219,-2222},e={0,-8440,329},gn="Magistrate Solomon",en="Highlord Bolvar Fordragon"}
@@ -2000,7 +2001,7 @@ t[4242]={n="Abandoned Hope",l=54,m=48,x=43500,t=1,v=12823,r=4294967373,p={4241},
 t[4243]={n="Chasing A-Me 01",l=53,m=48,x=16000,t=1,v=19456,g={1,-6298,-1183},e={1,-6380,-1970},gn="Karna Remtravel",en="A-Me 01"}
 t[4244]={n="Chasing A-Me 01",l=53,m=48,x=23500,t=1,v=22557,p={4243},g={1,-6380,-1970},e={1,-6380,-1970},gn="A-Me 01"}
 t[4245]={n="Chasing A-Me 01",l=53,m=48,x=39500,t=1,v=16517,p={4244},g={1,-6380,-1970},e={1,-6298,-1183},o={1,-6307,-1183},gn="A-Me 01",en="Karna Remtravel"}
-t[4261]={n="Ancient Spirit",l=56,m=49,x=73000,t=2,v=9122,r=4294967373,p={4442},g={1,5999,-1210},e={1,2954,-3218},o={1,6577,-1199},gn="Arei",en="Kayneth Stillwind"}
+t[4261]={n="Ancient Spirit",l=56,m=49,x=73000,t=2,v=9122,r=4294967373,p={4442},g={1,5999,-1210},e={1,2954,-3218},ga={{1,5999,-1210,"Arei"},{1,6581,-1199,"Arei"}},o={1,6577,-1199},gn="Arei",en="Kayneth Stillwind"}
 t[4262]={n="Overmaster Pyron",l=52,m=48,x=20500,t=2,v=4500,r=4294967373,g={0,-8399,-2769},e={0,-8399,-2769},o={0,-7262,-886},gn="Jalinda Sprig",f=2}
 t[4263]={n="Incendius!",l=56,m=48,x=58000,t=5,v=16934,r=4294967373,p={4262},g={0,-8399,-2769},e={0,-8399,-2769},gn="Jalinda Sprig",f=3}
 t[4264]={n="A Crumpled Up Note",l=58,m=50,x=62000,t=5,v=15762,r=4294967373,p={4242},en="Marshal Windsor",si="A Crumpled Up Note",f=33}
@@ -2041,7 +2042,7 @@ t[4442]={n="Purified!",l=54,m=49,x=43500,t=1,v=11185,r=4294967373,p={4441},g={1,
 t[4449]={n="Caught!",l=45,m=43,x=3900,t=2,v=1203,g={0,-7025,-1786},e={0,-7025,-1786},o={0,-7003,-1730,0,-8710,-2820,0,-8595,-2932},gn="Wooden Outhouse"}
 t[4450]={n="Ledger from Tanaris",l=46,m=43,x=5000,t=4,v=420,p={4449},g={0,-7025,-1786},e={1,-7200,-3770},o={0,-6874,-1722,0,-7140,-1727,0,-6822,-1785},gn="Wooden Outhouse",en="Krinkle Goodsteel"}
 t[4451]={n="The Key to Freedom",l=47,m=43,x=5250,t=3,v=808,g={0,-7025,-1786},e={0,-7025,-1786},gn="Wooden Outhouse",f=32}
-t[4485]={n="The Tome of Nobility",l=40,m=40,x=300,t=3,v=390,r=5,c=2,ex={4486},g={0,-4634,-932},e={0,-8546,846},gn="Tiza Battleforge",en="Duthorian Rall",f=132}
+t[4485]={n="The Tome of Nobility",l=40,m=40,x=300,t=3,v=390,r=5,c=2,ex={4486},g={0,-4634,-932},e={0,-8546,846},ga={{0,-4634,-932,"Tiza Battleforge"},{0,-8573,861,"Arthur the Faithful"}},gn="Tiza Battleforge",en="Duthorian Rall",f=132}
 t[4486]={n="The Tome of Nobility",l=40,m=40,x=300,t=3,v=389,r=5,c=2,ex={4485},g={0,-4602,-896},e={0,-8546,846},gn="Brandur Ironhammer",en="Duthorian Rall",f=132}
 t[4487]={n="Summon Felsteed",l=40,m=40,x=300,t=4,v=89,r=4294967373,c=256,ex={3631,4488,4489},g={0,-4599,-1112},e={1,-786,-3723},gn="Briarthorn",en="Strahad Farsan",f=4}
 t[4488]={n="Summon Felsteed",l=40,m=40,x=300,t=4,v=89,r=4294967373,c=256,ex={3631,4487,4489},g={0,-8980,1041},e={1,-786,-3723},gn="Demisette Cloyce",en="Strahad Farsan",f=4}
@@ -2176,13 +2177,13 @@ t[5041]={n="Supplies for the Crossroads",l=14,m=9,x=1000,t=2,v=226,r=8589934770,
 t[5047]={n="Pip Quickwit, At Your Service!",l=60,m=55,x=66000,t=2,v=10154,e={1,6698,-4647},gn="Pip Quickwit",en="Malyfous Darkhammer",si="Glowing Hunk of the Beast's Flesh",f=32}
 t[5048]={n="Good Natured Emma",l=52,m=50,x=20500,t=1,v=41947,r=4294967373,p={5022},g={0,-8553,729},e={0,-8656,677},gn="Royal Factor Bathrilor",en="Ol' Emma"}
 t[5049]={n="The Jeremiah Blues",l=52,m=50,x=20500,t=2,v=4840,r=8589934770,p={5023},g={0,1602,204},e={0,1595,225},gn="Royal Overseer Bauhaus",en="Jeremiah Payson",f=32}
-t[5050]={n="Good Luck Charm",l=52,m=50,x=10000,t=3,v=1744,p={5048,5049},g={0,-8656,677},e={0,1817,-1235},gn="Ol' Emma",en="Janice Felstone"}
+t[5050]={n="Good Luck Charm",l=52,m=50,x=10000,t=3,v=1744,p={5048,5049},g={0,-8656,677},e={0,1817,-1235},ga={{0,-8656,677,"Ol' Emma"},{0,1595,225,"Jeremiah Payson"}},gn="Ol' Emma",en="Janice Felstone"}
 t[5051]={n="Two Halves Become One",l=54,m=50,x=43500,t=1,v=21750,p={5050},g={0,1817,-1235},e={0,1817,-1235},gn="Janice Felstone"}
 t[5052]={n="Blood Shards of Agamaggan",l=21,m=14,x=1300,t=1,v=784,r=8589934770,p={878},g={1,-2392,-1891},e={1,-2392,-1891},o={1,-2103,-2573,1,-1985,-2712,1,-2117,-1750},gn="Mangletooth"}
 t[5054]={n="Ursius of the Shardtooth",l=56,m=53,x=58000,t=2,v=14086,r=8589934770,g={1,6717,-4714},e={1,6717,-4714},o={1,7391,-4861},gn="Storm Shadowhoof",f=2}
 t[5055]={n="Brumeran of the Chillwind",l=58,m=53,x=62000,t=2,v=13147,r=8589934770,p={5054},g={1,6717,-4714},e={1,6717,-4714},o={1,5793,-4757},gn="Storm Shadowhoof",f=2}
 t[5056]={n="Shy-Rotam",l=60,m=53,x=83000,t=2,v=10040,r=8589934770,p={5055},g={1,6717,-4714},e={1,6717,-4714},o={1,8069,-3852},gn="Storm Shadowhoof",f=2}
-t[5057]={n="Past Endeavors",l=60,m=53,x=33000,t=3,v=5077,r=8589934770,p={5056},g={1,6717,-4714},e={1,6717,-4714},gn="Storm Shadowhoof",f=32}
+t[5057]={n="Past Endeavors",l=60,m=53,x=33000,t=3,v=5077,r=8589934770,p={5056},g={1,6717,-4714},e={1,6717,-4714},ea={{1,6717,-4714,"Storm Shadowhoof"},{1,-1413,-126,"Melor Stonehoof"}},gn="Storm Shadowhoof",f=32}
 t[5058]={n="Mrs. Dalson's Diary",l=55,m=52,x=9680,t=3,v=1489,g={0,1914,-1639},e={0,1914,-1639},gn="Mrs. Dalson's Diary",f=40}
 t[5060]={n="Locked Away",l=55,m=52,x=70500,t=1,v=30178,g={0,1944,-1620},e={0,1944,-1620},o={0,1942,-1656},gn="Locked Cabinet"}
 t[5061]={n="Aquatic Form",l=16,m=16,x=1200,t=4,v=140,r=8,c=1024,p={272},g={1,8020,-2679},e={1,10179,2564},gn="Dendrite Starblaze",en="Mathrengyl Bearwalker",f=132}
@@ -2202,7 +2203,7 @@ t[5089]={n="General Drakkisath's Command",l=60,m=55,x=66000,t=2,v=16277,r=429496
 t[5090]={n="A Call to Arms: The Plaguelands!",l=50,m=50,x=450,t=1,v=3070,r=4294967373,ex={5066,5091},g={0,-4999,-1156},e={0,958,-1419},gn="Courier Hammerfall",en="Commander Ashlam Valorfist"}
 t[5091]={n="A Call to Arms: The Plaguelands!",l=50,m=50,x=450,t=1,v=5890,r=4294967373,ex={5066,5090},g={1,9660,2432},e={0,958,-1419},gn="Herald Moonstalker",en="Commander Ashlam Valorfist"}
 t[5092]={n="Clear the Way",l=52,m=50,x=20500,t=1,v=10840,r=4294967373,p={5066,5090,5091},g={0,958,-1419},e={0,958,-1419},o={0,1164,-1739,0,1046,-1727,0,1753,-1238},gn="Commander Ashlam Valorfist"}
-t[5093]={n="A Call to Arms: The Plaguelands!",l=50,m=50,x=450,t=1,v=6826,r=8589934770,ex={5094,5095},g={1,1569,-4207},e={0,1761,-723},gn="Warcaller Gorlach",en="High Executor Derrington"}
+t[5093]={n="A Call to Arms: The Plaguelands!",l=50,m=50,x=450,t=1,v=6826,r=8589934770,ex={5094,5095},g={1,1569,-4207},e={0,1761,-723},ga={{1,1569,-4207,"Warcaller Gorlach"},{1,1655,-4356,"Warcaller Gorlach"}},gn="Warcaller Gorlach",en="High Executor Derrington"}
 t[5094]={n="A Call to Arms: The Plaguelands!",l=50,m=50,x=450,t=1,v=17180,r=8589934770,ex={5093,5095},g={0,1570,215},e={0,1761,-723},gn="Harbinger Balthazad",en="High Executor Derrington"}
 t[5095]={n="A Call to Arms: The Plaguelands!",l=50,m=50,x=450,t=1,v=6826,r=8589934770,ex={5093,5094},g={1,-1259,54},e={0,1761,-723},gn="Bluff Runner Windstrider",en="High Executor Derrington"}
 t[5096]={n="Scarlet Diversions",l=53,m=50,x=31500,t=1,v=26629,r=8589934770,p={5093,5094,5095},g={0,1761,-723},e={0,1761,-723},o={0,1876,-1333},gn="High Executor Derrington"}
@@ -2352,9 +2353,9 @@ t[5536]={n="A Land Filled with Hatred",l=47,m=45,x=4200,t=4,v=437,g={1,2699,-385
 t[5537]={n="Skeletal Fragments",l=57,m=55,x=45000,t=2,v=22497,r=4294967373,p={5533},g={0,965,-1418},e={0,965,-1418},o={0,1393,-1528,0,1393,-1289,0,1275,-1379},gn="Alchemist Arbington"}
 t[5538]={n="Mold Rhymes With...",l=57,m=55,x=600,t=2,v=6997,r=4294967373,p={5537},g={0,965,-1418},e={1,-7200,-3770},gn="Alchemist Arbington",en="Krinkle Goodsteel"}
 t[5541]={n="Ammo for Rumbleshot",l=6,m=5,x=550,t=2,v=170,r=4294967373,g={0,-5500,-665},e={0,-6016,-202},o={0,-5747,-371},gn="Loslor Rudge",en="Hegnar Rumbleshot"}
-t[5542]={n="Demon Dogs",l=56,m=52,x=58000,t=2,v=7555,g={0,2672,-2478},e={0,2672,-2478},o={0,3175,-2958,0,1750,-2811,0,2206,-4239},gn="Tirion Fordring"}
-t[5543]={n="Blood Tinged Skies",l=56,m=52,x=58000,t=2,v=13008,g={0,2672,-2478},e={0,2672,-2478},o={0,1750,-2811,0,1732,-2939,0,1513,-3174},gn="Tirion Fordring"}
-t[5544]={n="Carrion Grubbage",l=56,m=52,x=58000,t=2,v=8915,g={0,2672,-2478},e={0,2672,-2478},o={0,3085,-4726,0,2948,-4606,0,2568,-4898},gn="Tirion Fordring"}
+t[5542]={n="Demon Dogs",l=56,m=52,x=58000,t=2,v=7555,g={0,2672,-2478},e={0,2672,-2478},ga={{0,2672,-2478,"Tirion Fordring"},{0,2667,-1905,"Lord Tirion Fordring"}},o={0,3175,-2958,0,1750,-2811,0,2206,-4239},gn="Tirion Fordring"}
+t[5543]={n="Blood Tinged Skies",l=56,m=52,x=58000,t=2,v=13008,g={0,2672,-2478},e={0,2672,-2478},ga={{0,2672,-2478,"Tirion Fordring"},{0,2667,-1905,"Lord Tirion Fordring"}},o={0,1750,-2811,0,1732,-2939,0,1513,-3174},gn="Tirion Fordring"}
+t[5544]={n="Carrion Grubbage",l=56,m=52,x=58000,t=2,v=8915,g={0,2672,-2478},e={0,2672,-2478},ga={{0,2672,-2478,"Tirion Fordring"},{0,2667,-1905,"Lord Tirion Fordring"}},o={0,3085,-4726,0,2948,-4606,0,2568,-4898},gn="Tirion Fordring"}
 t[5545]={n="A Bundle of Trouble",l=9,m=5,x=800,t=1,v=320,r=4294967373,g={0,-9470,-1289},e={0,-9470,-1289},o={0,-9319,-1251,0,-9381,-1262,0,-9392,-1137},gn="Supervisor Raelen"}
 t[5561]={n="Kodo Roundup",l=34,m=30,x=2000,t=4,v=292,g={1,-1402,1497},e={1,-1402,1497},o={1,-1277,1968,1,-1260,1855,1,-1382,1844},gn="Smeed Scrabblescrew"}
 t[5581]={n="Portals of the Legion",l=38,m=32,x=3600,t=3,v=684,r=8589934770,p={5381},g={1,-1593,3073},e={1,-1593,3073},o={1,-1951,1855,1,-1841,2003,1,-1739,1954},gn="Taiga Wisemane"}
@@ -2365,45 +2366,45 @@ t[5623]={n="In Favor of the Light",l=4,m=5,x=100,t=2,v=140,r=1,c=16,g={0,-8854,-
 t[5624]={n="Garments of the Light",l=4,m=5,x=250,t=2,v=71,r=1,c=16,p={5623},g={0,-9461,33},e={0,-9461,33},o={0,-9515,-136},gn="Priestess Josetta",f=132}
 t[5625]={n="Garments of the Light",l=4,m=5,x=250,t=2,v=76,r=68,c=16,p={5626},g={0,-5591,-530},e={0,-5591,-530},o={0,-5669,-454},gn="Maxan Anvol",f=132}
 t[5626]={n="In Favor of the Light",l=4,m=5,x=100,t=2,v=101,r=68,c=16,g={0,-6057,394},e={0,-5591,-530},gn="Branstock Khalder",en="Maxan Anvol",f=132}
-t[5627]={n="Stars of Elune",l=10,m=10,x=770,t=3,v=118,r=8,c=16,p={5628,5629,5630,5631,5632,5633},ex={5628,5629,5630,5631,5632,5633},g={1,9665,2520},e={1,9665,2520},gn="Priestess Alathea",f=172}
+t[5627]={n="Stars of Elune",l=10,m=10,x=770,t=3,v=118,r=8,c=16,p={5628,5629,5630,5631,5632,5633},ex={5628,5629,5630,5631,5632,5633},g={1,9665,2520},e={1,9665,2520},ga={{1,9665,2520,"Priestess Alathea"},{1,9905,985,"Laurna Morninglight"},{0,-5591,-530,"Maxan Anvol"},{0,-9461,33,"Priestess Josetta"},{0,-4618,-907,"Braenna Flintcrag"},{0,-8520,863,"Brother Joshua"},{0,-8728,1103,"Nara Meideros"}},gn="Priestess Alathea",f=172}
 t[5628]={n="Returning Home",l=10,m=10,x=200,t=3,v=108,r=8,c=16,ex={5627,5629,5630,5631,5632,5633},g={0,-9461,33},e={1,9665,2520},gn="Priestess Josetta",en="Priestess Alathea",f=132}
 t[5629]={n="Returning Home",l=10,m=10,x=200,t=2,v=187,r=8,c=16,ex={5627,5628,5630,5631,5632,5633},g={1,9905,985},e={1,9665,2520},gn="Laurna Morninglight",en="Priestess Alathea",f=132}
 t[5630]={n="Returning Home",l=10,m=10,x=200,t=3,v=108,r=8,c=16,ex={5627,5628,5629,5631,5632,5633},g={0,-5591,-530},e={1,9665,2520},gn="Maxan Anvol",en="Priestess Alathea",f=132}
 t[5631]={n="Returning Home",l=10,m=10,x=200,t=3,v=108,r=8,c=16,ex={5627,5628,5629,5630,5632,5633},g={0,-8512,862},e={1,9665,2520},gn="High Priestess Laurena",en="Priestess Alathea",f=132}
 t[5632]={n="Returning Home",l=10,m=10,x=200,t=3,v=108,r=8,c=16,ex={5627,5628,5629,5630,5631,5633},g={0,-8728,1103},e={1,9665,2520},gn="Nara Meideros",en="Priestess Alathea",f=132}
 t[5633]={n="Returning Home",l=10,m=10,x=200,t=3,v=108,r=8,c=16,ex={5627,5628,5629,5630,5631,5632},g={0,-4612,-909},e={1,9665,2520},gn="High Priest Rohan",en="Priestess Alathea",f=132}
-t[5634]={n="Desperate Prayer",l=10,m=10,x=770,t=3,v=118,r=4,c=16,ex={5635,5636,5637,5638,5639,5640},g={0,-8512,862},e={0,-8512,862},gn="High Priestess Laurena",f=172}
-t[5635]={n="Desperate Prayer",l=10,m=10,x=200,t=4,v=87,r=4,c=16,ex={5634,5636,5637,5638,5639,5640},g={0,-9461,33},e={0,-8512,862},gn="Priestess Josetta",en="High Priestess Laurena",f=132}
+t[5634]={n="Desperate Prayer",l=10,m=10,x=770,t=3,v=118,r=4,c=16,ex={5635,5636,5637,5638,5639,5640},g={0,-8512,862},e={0,-8512,862},ga={{0,-8512,862,"High Priestess Laurena"},{1,9612,2511,"Lariia"}},gn="High Priestess Laurena",f=172}
+t[5635]={n="Desperate Prayer",l=10,m=10,x=200,t=4,v=87,r=4,c=16,ex={5634,5636,5637,5638,5639,5640},g={0,-9461,33},e={0,-8512,862},ga={{0,-9461,33,"Priestess Josetta"},{0,-5591,-530,"Maxan Anvol"}},gn="Priestess Josetta",en="High Priestess Laurena",f=132}
 t[5636]={n="Desperate Prayer",l=10,m=10,x=200,t=4,v=43,r=4,c=16,ex={5634,5635,5637,5638,5639,5640},g={1,9905,985},e={0,-8512,862},gn="Laurna Morninglight",en="High Priestess Laurena",f=132}
-t[5637]={n="Desperate Prayer",l=10,m=10,x=200,t=4,v=39,r=4,c=16,ex={5634,5635,5636,5638,5639,5640},g={0,-5591,-530},e={0,-8512,862},gn="Maxan Anvol",en="High Priestess Laurena",f=132}
+t[5637]={n="Desperate Prayer",l=10,m=10,x=200,t=4,v=39,r=4,c=16,ex={5634,5635,5636,5638,5639,5640},g={0,-5591,-530},e={0,-8512,862},ga={{0,-5591,-530,"Maxan Anvol"},{0,-9461,33,"Priestess Josetta"}},gn="Maxan Anvol",en="High Priestess Laurena",f=132}
 t[5638]={n="Desperate Prayer",l=10,m=10,x=200,t=2,v=208,r=4,c=16,ex={5634,5635,5636,5637,5639,5640},g={0,-8728,1103},e={0,-8512,862},gn="Nara Meideros",en="High Priestess Laurena",f=132}
 t[5639]={n="Desperate Prayer",l=10,m=10,x=210,t=4,v=32,r=4,c=16,ex={5634,5635,5636,5637,5638,5640},g={0,-4612,-909},e={0,-8512,862},gn="High Priest Rohan",en="High Priestess Laurena",f=132}
 t[5640]={n="Desperate Prayer",l=10,m=10,x=200,t=4,v=43,r=4,ex={5634,5635,5636,5637,5638,5639},g={1,9665,2520},e={0,-8512,862},gn="Priestess Alathea",en="High Priestess Laurena",f=128}
-t[5641]={n="A Lack of Fear",l=20,m=20,x=1980,t=3,v=305,r=4,c=16,ex={5645,5647},g={0,-4612,-909},e={0,-4612,-909},gn="High Priest Rohan",f=172}
+t[5641]={n="A Lack of Fear",l=20,m=20,x=1980,t=3,v=305,r=4,c=16,ex={5645,5647},g={0,-4612,-909},e={0,-4612,-909},ga={{0,-4612,-909,"High Priest Rohan"},{0,-8512,862,"High Priestess Laurena"}},gn="High Priest Rohan",f=172}
 t[5642]={n="Shadowguard",l=20,m=20,x=400,t=4,v=52,r=128,c=16,ex={5643,5680},g={1,-956,252},e={1,1452,-4180},gn="Miles Welsh",en="Ur'kyo",f=132}
 t[5643]={n="Shadowguard",l=20,m=20,x=400,t=4,v=85,r=128,c=16,ex={5642,5680},g={0,1761,403},e={1,1452,-4180},gn="Aelthalyste",en="Ur'kyo",f=132}
-t[5644]={n="Dark Sacrifice",l=20,m=20,x=400,t=4,v=85,r=16,c=16,ex={5646,5679},g={1,-956,252},e={0,1761,403},gn="Miles Welsh",en="Aelthalyste",f=132}
-t[5645]={n="A Lack of Fear",l=20,m=20,x=400,t=4,v=60,r=4,c=16,ex={5641,5647},g={0,-8512,862},e={0,-4612,-909},gn="High Priestess Laurena",en="High Priest Rohan",f=132}
-t[5646]={n="Dark Sacrifice",l=20,m=20,x=400,t=4,v=85,r=16,c=16,ex={5644,5679},g={1,1452,-4180},e={0,1761,403},gn="Ur'kyo",en="Aelthalyste",f=132}
+t[5644]={n="Dark Sacrifice",l=20,m=20,x=400,t=4,v=85,r=16,c=16,ex={5646,5679},g={1,-956,252},e={0,1761,403},ga={{1,-956,252,"Miles Welsh"},{1,1461,-4182,"Zayus"}},gn="Miles Welsh",en="Aelthalyste",f=132}
+t[5645]={n="A Lack of Fear",l=20,m=20,x=400,t=4,v=60,r=4,c=16,ex={5641,5647},g={0,-8512,862},e={0,-4612,-909},ga={{0,-8512,862,"High Priestess Laurena"},{0,-4626,-913,"Toldren Deepiron"}},gn="High Priestess Laurena",en="High Priest Rohan",f=132}
+t[5646]={n="Dark Sacrifice",l=20,m=20,x=400,t=4,v=85,r=16,c=16,ex={5644,5679},g={1,1452,-4180},e={0,1761,403},ga={{1,1452,-4180,"Ur'kyo"},{1,-994,249,"Father Cobb"}},gn="Ur'kyo",en="Aelthalyste",f=132}
 t[5647]={n="A Lack of Fear",l=20,m=20,x=400,t=4,v=85,r=4,c=16,ex={5641,5645},g={1,9665,2520},e={0,-4612,-909},gn="Priestess Alathea",en="High Priest Rohan",f=132}
 t[5648]={n="Garments of Spirituality",l=4,m=5,x=250,t=2,v=74,r=128,c=16,p={5649},g={1,295,-4831},e={1,295,-4831},o={1,171,-4770},gn="Tai'jin",f=132}
 t[5649]={n="In Favor of Spirituality",l=4,m=5,x=100,t=2,v=96,r=128,c=16,g={1,-617,-4202},e={1,295,-4831},gn="Ken'jai",en="Tai'jin",f=132}
 t[5650]={n="Garments of Darkness",l=4,m=5,x=250,t=2,v=70,r=16,c=16,p={5651},g={0,2265,251},e={0,2265,251},o={0,2437,359},gn="Dark Cleric Beryl",f=132}
 t[5651]={n="In Favor of Darkness",l=4,m=5,x=100,t=2,v=78,r=16,c=16,g={0,1848,1628},e={0,2265,251},gn="Dark Cleric Duesten",en="Dark Cleric Beryl",f=132}
 t[5652]={n="Hex of Weakness",l=10,m=10,x=770,t=3,v=118,r=128,c=16,ex={5654,5655,5656,5657},g={1,1452,-4180},e={1,1452,-4180},gn="Ur'kyo",f=172}
-t[5654]={n="Hex of Weakness",l=10,m=10,x=200,t=4,v=83,r=128,c=16,ex={5652,5655,5656,5657},g={1,295,-4831},e={1,1452,-4180},gn="Tai'jin",en="Ur'kyo",f=132}
-t[5655]={n="Hex of Weakness",l=10,m=10,x=200,t=4,v=25,r=128,c=16,ex={5652,5654,5656,5657},g={1,-2288,-364},e={1,1452,-4180},gn="Var'jun",en="Ur'kyo",f=132}
-t[5656]={n="Hex of Weakness",l=10,m=10,x=200,t=4,v=26,r=128,c=16,ex={5652,5654,5655,5657},g={1,-956,252},e={1,1452,-4180},gn="Miles Welsh",en="Ur'kyo",f=132}
-t[5657]={n="Hex of Weakness",l=10,m=10,x=200,t=4,v=43,r=128,c=16,ex={5652,5654,5655,5656},g={0,1761,403},e={1,1452,-4180},gn="Aelthalyste",en="Ur'kyo",f=132}
+t[5654]={n="Hex of Weakness",l=10,m=10,x=200,t=4,v=83,r=128,c=16,ex={5652,5655,5656,5657},g={1,295,-4831},e={1,1452,-4180},ga={{1,295,-4831,"Tai'jin"},{1,-2288,-364,"Var'jun"}},gn="Tai'jin",en="Ur'kyo",f=132}
+t[5655]={n="Hex of Weakness",l=10,m=10,x=200,t=4,v=25,r=128,c=16,ex={5652,5654,5656,5657},g={1,-2288,-364},e={1,1452,-4180},ga={{1,-2288,-364,"Var'jun"},{1,295,-4831,"Tai'jin"}},gn="Var'jun",en="Ur'kyo",f=132}
+t[5656]={n="Hex of Weakness",l=10,m=10,x=200,t=4,v=26,r=128,c=16,ex={5652,5654,5655,5657},g={1,-956,252},e={1,1452,-4180},ga={{1,-956,252,"Miles Welsh"},{0,1776,400,"Father Lankester"}},gn="Miles Welsh",en="Ur'kyo",f=132}
+t[5657]={n="Hex of Weakness",l=10,m=10,x=200,t=4,v=43,r=128,c=16,ex={5652,5654,5655,5656},g={0,1761,403},e={1,1452,-4180},ga={{0,1761,403,"Aelthalyste"},{1,-617,-4202,"Ken'jai"}},gn="Aelthalyste",en="Ur'kyo",f=132}
 t[5658]={n="Touch of Weakness",l=10,m=10,x=770,t=3,v=118,r=16,c=16,ex={5660,5661,5662,5663},g={0,1761,403},e={0,1761,403},gn="Aelthalyste",f=172}
 t[5659]={n="Touch of Weakness",l=10,m=10,x=200,t=4,v=31,f=32}
 t[5660]={n="Touch of Weakness",l=10,m=10,x=200,t=4,v=43,r=16,c=16,ex={5658,5661,5662,5663},g={1,295,-4831},e={0,1761,403},gn="Tai'jin",en="Aelthalyste",f=132}
-t[5661]={n="Touch of Weakness",l=10,m=10,x=200,t=4,v=43,r=16,c=16,ex={5658,5660,5662,5663},g={1,-2288,-364},e={0,1761,403},gn="Var'jun",en="Aelthalyste",f=132}
+t[5661]={n="Touch of Weakness",l=10,m=10,x=200,t=4,v=43,r=16,c=16,ex={5658,5660,5662,5663},g={1,-2288,-364},e={0,1761,403},ga={{1,-2288,-364,"Var'jun"},{1,-956,252,"Miles Welsh"}},gn="Var'jun",en="Aelthalyste",f=132}
 t[5662]={n="Touch of Weakness",l=10,m=10,x=200,t=4,v=43,r=16,c=16,ex={5658,5660,5661,5663},g={1,1452,-4180},e={0,1761,403},gn="Ur'kyo",en="Aelthalyste",f=132}
-t[5663]={n="Touch of Weakness",l=10,m=10,x=200,t=4,v=43,r=16,c=16,ex={5658,5660,5661,5662},g={1,-956,252},e={0,1761,403},gn="Miles Welsh",en="Aelthalyste",f=132}
-t[5672]={n="Elune's Grace",l=20,m=20,x=1980,t=3,v=305,r=8,c=16,ex={5673,5674,5675},g={1,9665,2520},e={1,9665,2520},gn="Priestess Alathea",f=172}
+t[5663]={n="Touch of Weakness",l=10,m=10,x=200,t=4,v=43,r=16,c=16,ex={5658,5660,5661,5662},g={1,-956,252},e={0,1761,403},ga={{1,-956,252,"Miles Welsh"},{0,2265,251,"Dark Cleric Beryl"}},gn="Miles Welsh",en="Aelthalyste",f=132}
+t[5672]={n="Elune's Grace",l=20,m=20,x=1980,t=3,v=305,r=8,c=16,ex={5673,5674,5675},g={1,9665,2520},e={1,9665,2520},ga={{1,9665,2520,"Priestess Alathea"},{1,9905,985,"Laurna Morninglight"}},gn="Priestess Alathea",f=172}
 t[5673]={n="Elune's Grace",l=20,m=20,x=400,t=4,v=85,r=8,c=16,ex={5672,5674,5675},g={0,-8512,862},e={1,9665,2520},gn="High Priestess Laurena",en="Priestess Alathea",f=132}
-t[5674]={n="Elune's Grace",l=20,m=20,x=400,t=4,v=85,r=8,c=16,ex={5672,5673,5675},g={0,-8728,1103},e={1,9665,2520},gn="Nara Meideros",en="Priestess Alathea",f=132}
+t[5674]={n="Elune's Grace",l=20,m=20,x=400,t=4,v=85,r=8,c=16,ex={5672,5673,5675},g={0,-8728,1103},e={1,9665,2520},ga={{0,-8728,1103,"Nara Meideros"},{1,9905,985,"Laurna Morninglight"},{1,9667,2533,"Astarii Starseeker"}},gn="Nara Meideros",en="Priestess Alathea",f=132}
 t[5675]={n="Elune's Grace",l=20,m=20,x=400,t=4,v=85,r=8,c=16,ex={5672,5673,5674},g={0,-4612,-909},e={1,9665,2520},gn="High Priest Rohan",en="Priestess Alathea",f=132}
 t[5676]={n="Arcane Feedback",l=20,m=20,x=390,t=4,v=60,r=1,c=16,ex={5677,5678},g={0,-8512,862},e={0,-8512,862},gn="High Priestess Laurena",f=164}
 t[5677]={n="Arcane Feedback",l=20,m=20,x=400,t=4,v=60,r=1,c=16,ex={5676,5678},g={0,-4612,-909},e={0,-8512,862},gn="High Priest Rohan",en="High Priestess Laurena",f=132}
@@ -2434,7 +2435,7 @@ t[5802]={n="Fire Plume Forged",l=57,m=55,x=45000,t=2,v=7143,r=8589934770,p={5514
 t[5803]={n="Araj's Scarab",l=60,m=55,x=49500,t=1,v=31182,r=4294967373,p={5801},g={0,965,-1418},e={0,965,-1418},o={0,1383,-1531},gn="Alchemist Arbington"}
 t[5804]={n="Araj's Scarab",l=60,m=55,x=49500,t=2,v=21533,r=8589934770,p={5802},g={0,1752,-730},e={0,1752,-730},o={0,1383,-1531},gn="Apothecary Dithers"}
 t[5805]={n="Welcome!",l=1,m=1,x=0,t=4,v=0,r=1,e={0,-8908,-109},en="Merissa Stilwell",si="Northshire Gift Voucher",f=160}
-t[5821]={n="Bodyguard for Hire",l=35,m=30,x=2800,t=2,v=753,g={1,-1889,2459},e={1,-1402,1497},o={1,-1245,1212},gn="Cork Gizelton",en="Smeed Scrabblescrew"}
+t[5821]={n="Bodyguard for Hire",l=35,m=30,x=2800,t=2,v=753,g={1,-1889,2459},e={1,-1402,1497},ga={{1,-1889,2459,"Cork Gizelton"},{1,-691,1520,"Cork Gizelton"}},o={1,-1245,1212},gn="Cork Gizelton",en="Smeed Scrabblescrew"}
 t[5841]={n="Welcome!",l=1,m=1,x=0,t=4,v=0,r=68,e={0,-6230,320},en="Yori Crackhelm",si="Coldridge Valley Gift Voucher",f=160}
 t[5842]={n="Welcome!",l=1,m=1,x=0,t=4,v=0,r=8,e={1,10324,820},en="Orenthil Whisperwind",si="Shadowglen Gift Voucher",f=160}
 t[5843]={n="Welcome!",l=1,m=1,x=0,t=4,v=0,r=130,e={1,-638,-4238},en="Magga",si="Valley of Trials Gift Voucher",f=160}
@@ -2463,12 +2464,12 @@ t[5903]={n="A Plague Upon Thee",l=55,m=48,x=56500,t=2,v=8563,r=4294967373,g={0,9
 t[5904]={n="A Plague Upon Thee",l=55,m=48,x=28000,t=1,v=18853,r=4294967373,p={5903},g={0,935,-1450},e={0,2449,-1662},o={0,2449,-1662},gn="Nathaniel Dumah",en="Termite Barrel"}
 t[5921]={n="Moonglade",l=10,m=10,x=200,t=4,v=50,r=8,c=1024,p={5923,5924,5925},g={1,10179,2564},e={1,8020,-2679},gn="Mathrengyl Bearwalker",en="Dendrite Starblaze",f=132}
 t[5922]={n="Moonglade",l=10,m=10,x=200,t=4,v=31,r=32,c=1024,p={5926,5927,5928},g={1,-1039,-282},e={1,8020,-2679},gn="Turak Runetotem",en="Dendrite Starblaze",f=132}
-t[5923]={n="Heeding the Call",l=10,m=10,x=100,t=4,v=42,r=8,c=1024,ex={5924,5925},g={1,10186,2570},e={1,10179,2564},gn="Denatharion",en="Mathrengyl Bearwalker",f=164}
-t[5924]={n="Heeding the Call",l=10,m=10,x=100,t=4,v=58,r=8,c=1024,ex={5923,5925},g={0,-8742,1096},e={1,10179,2564},gn="Theridran",en="Mathrengyl Bearwalker",f=132}
-t[5925]={n="Heeding the Call",l=10,m=10,x=100,t=3,v=95,r=8,c=1024,ex={5923,5924},g={1,9742,966},e={1,10179,2564},gn="Kal",en="Mathrengyl Bearwalker",f=132}
-t[5926]={n="Heeding the Call",l=10,m=10,x=100,t=2,v=250,r=32,c=1024,ex={5927,5928},g={1,-1300,38},e={1,-1039,-282},gn="Innkeeper Pala",en="Turak Runetotem",f=132}
-t[5927]={n="Heeding the Call",l=10,m=10,x=100,t=4,v=36,r=32,c=1024,ex={5926,5928},g={1,1634,-4439},e={1,-1039,-282},gn="Innkeeper Gryshka",en="Turak Runetotem",f=132}
-t[5928]={n="Heeding the Call",l=10,m=10,x=100,t=3,v=116,r=32,c=1024,ex={5926,5927},g={1,-2316,-443},e={1,-1039,-282},gn="Gennia Runetotem",en="Turak Runetotem",f=132}
+t[5923]={n="Heeding the Call",l=10,m=10,x=100,t=4,v=42,r=8,c=1024,ex={5924,5925},g={1,10186,2570},e={1,10179,2564},ga={{1,10186,2570,"Denatharion"},{1,9742,966,"Kal"}},gn="Denatharion",en="Mathrengyl Bearwalker",f=164}
+t[5924]={n="Heeding the Call",l=10,m=10,x=100,t=4,v=58,r=8,c=1024,ex={5923,5925},g={0,-8742,1096},e={1,10179,2564},ga={{0,-8742,1096,"Theridran"},{1,10179,2584,"Fylerian Nightwing"}},gn="Theridran",en="Mathrengyl Bearwalker",f=132}
+t[5925]={n="Heeding the Call",l=10,m=10,x=100,t=3,v=95,r=8,c=1024,ex={5923,5924},g={1,9742,966},e={1,10179,2564},ga={{1,9742,966,"Kal"},{1,10186,2570,"Denatharion"}},gn="Kal",en="Mathrengyl Bearwalker",f=132}
+t[5926]={n="Heeding the Call",l=10,m=10,x=100,t=2,v=250,r=32,c=1024,ex={5927,5928},g={1,-1300,38},e={1,-1039,-282},ga={{1,-1300,38,"Innkeeper Pala"},{1,-2316,-443,"Gennia Runetotem"}},gn="Innkeeper Pala",en="Turak Runetotem",f=132}
+t[5927]={n="Heeding the Call",l=10,m=10,x=100,t=4,v=36,r=32,c=1024,ex={5926,5928},g={1,1634,-4439},e={1,-1039,-282},ga={{1,1634,-4439,"Innkeeper Gryshka"},{1,-2874,-269,"Gart Mistrunner"}},gn="Innkeeper Gryshka",en="Turak Runetotem",f=132}
+t[5928]={n="Heeding the Call",l=10,m=10,x=100,t=3,v=116,r=32,c=1024,ex={5926,5927},g={1,-2316,-443},e={1,-1039,-282},ga={{1,-2316,-443,"Gennia Runetotem"},{1,-1300,38,"Innkeeper Pala"}},gn="Gennia Runetotem",en="Turak Runetotem",f=132}
 t[5929]={n="Great Bear Spirit",l=10,m=10,x=400,t=2,v=177,r=8,c=1024,p={5921},g={1,8020,-2679},e={1,8020,-2679},o={1,8068,-2284},gn="Dendrite Starblaze",f=132}
 t[5930]={n="Great Bear Spirit",l=10,m=10,x=400,t=2,v=177,r=32,c=1024,p={5922},g={1,8020,-2679},e={1,8020,-2679},o={1,8068,-2284},gn="Dendrite Starblaze",f=132}
 t[5931]={n="Back to Darnassus",l=10,m=10,x=100,t=4,v=50,r=8,c=1024,p={5929},g={1,8020,-2679},e={1,10179,2564},o={1,7795,-2400},gn="Dendrite Starblaze",en="Mathrengyl Bearwalker",f=132}
@@ -2476,7 +2477,7 @@ t[5932]={n="Back to Thunder Bluff",l=10,m=10,x=100,t=4,v=31,r=32,c=1024,p={5930}
 t[5941]={n="Return to Chromie",l=60,m=50,x=33000,t=2,v=12803,p={5206},g={0,2257,-5341},e={0,1453,-1280},gn="Carlin Redpath",en="Chromie"}
 t[5942]={n="Hidden Treasures",l=60,m=50,x=99500,t=2,v=15308,p={5721},g={0,1456,-3596},e={0,1462,-3587},gn="Pamela Redpath",en="Joseph's Chest",f=32}
 t[5943]={n="Gizelton Caravan",l=38,m=32,x=2900,t=2,v=977,g={1,-694,1524},e={1,-1402,1497},o={1,-1581,1729},gn="Rigger Gizelton",en="Smeed Scrabblescrew"}
-t[5944]={n="In Dreams",l=60,m=52,x=99500,t=1,v=34288,p={5862},g={0,2943,-1390},e={0,2672,-2478},o={0,2670,-1901},gn="Highlord Taelan Fordring",en="Tirion Fordring"}
+t[5944]={n="In Dreams",l=60,m=52,x=99500,t=1,v=34288,p={5862},g={0,2943,-1390},e={0,2672,-2478},ea={{0,2672,-2478,"Tirion Fordring"},{0,2667,-1905,"Lord Tirion Fordring"}},o={0,2670,-1901},gn="Highlord Taelan Fordring",en="Tirion Fordring"}
 t[5961]={n="The Champion of the Banshee Queen",l=56,m=54,x=14500,t=3,v=2585,r=8589934770,g={0,1290,316},e={0,1871,-3213},gn="Lady Sylvanas Windrunner",en="Nathanos Blightcaller"}
 t[6000]={n="Swearing to Gakin",l=50,m=40,x=8250,t=2,v=1269,f=40}
 t[6001]={n="Body and Heart",l=10,m=10,x=850,t=4,v=57,r=8,c=1024,p={5931},g={1,10179,2564},e={1,10179,2564},o={1,-2464,-1640,1,6326,93,1,6368,138},gn="Mathrengyl Bearwalker",f=132}
@@ -2501,16 +2502,16 @@ t[6062]={n="Taming the Beast",l=10,m=10,x=850,t=1,v=550,r=130,c=4,p={6068,6069,6
 t[6063]={n="Taming the Beast",l=10,m=10,x=850,t=1,v=388,r=8,c=4,p={6071,6072,6073,6721,6722},ex={94013},g={1,9812,929},e={1,9812,929},o={1,9765,1120,1,9564,1140,1,9801,761},gn="Dazalar",f=132}
 t[6064]={n="Taming the Beast",l=10,m=10,x=850,t=1,v=441,r=4,c=4,p={6074,6075,6076},g={0,-5619,-454},e={0,-5619,-454},o={0,-5432,-184,0,-5677,57,0,-5572,-43},gn="Grif Wildheart",f=132}
 t[6065]={n="The Hunter's Path",l=10,m=10,x=100,t=1,v=396,r=32,c=4,ex={6066,6067},g={1,-1465,-94},e={1,-2180,-409},gn="Kary Thunderhorn",en="Yaw Sharpmane",f=132}
-t[6066]={n="The Hunter's Path",l=10,m=10,x=100,t=4,v=70,r=32,c=4,ex={6065,6067},g={1,2107,-4634},e={1,-2180,-409},gn="Sian'dur",en="Yaw Sharpmane",f=132}
+t[6066]={n="The Hunter's Path",l=10,m=10,x=100,t=4,v=70,r=32,c=4,ex={6065,6067},g={1,2107,-4634},e={1,-2180,-409},ga={{1,2107,-4634,"Sian'dur"},{1,-2865,-226,"Lanka Farshot"}},gn="Sian'dur",en="Yaw Sharpmane",f=132}
 t[6067]={n="The Hunter's Path",l=10,m=10,x=100,t=4,v=85,r=32,c=4,ex={6065,6066},g={1,275,-4704},e={1,-2180,-409},gn="Thotar",en="Yaw Sharpmane",f=132}
-t[6068]={n="The Hunter's Path",l=10,m=10,x=100,t=2,v=205,r=130,c=4,ex={6069,6070},g={1,2107,-4634},e={1,275,-4704},gn="Sian'dur",en="Thotar",f=132}
-t[6069]={n="The Hunter's Path",l=10,m=10,x=100,t=2,v=308,r=130,c=4,ex={6068,6070},g={1,-809,-4930},e={1,275,-4704},gn="Kali Remik",en="Thotar",f=132}
-t[6070]={n="The Hunter's Path",l=10,m=10,x=100,t=4,v=85,r=130,c=4,ex={6068,6069},g={1,-1465,-94},e={1,275,-4704},gn="Kary Thunderhorn",en="Thotar",f=132}
+t[6068]={n="The Hunter's Path",l=10,m=10,x=100,t=2,v=205,r=130,c=4,ex={6069,6070},g={1,2107,-4634},e={1,275,-4704},ga={{1,2107,-4634,"Sian'dur"},{1,-635,-4228,"Jen'shan"}},gn="Sian'dur",en="Thotar",f=132}
+t[6069]={n="The Hunter's Path",l=10,m=10,x=100,t=2,v=308,r=130,c=4,ex={6068,6070},g={1,-809,-4930},e={1,275,-4704},ga={{1,-809,-4930,"Kali Remik"},{1,2107,-4634,"Sian'dur"}},gn="Kali Remik",en="Thotar",f=132}
+t[6070]={n="The Hunter's Path",l=10,m=10,x=100,t=4,v=85,r=130,c=4,ex={6068,6069},g={1,-1465,-94},e={1,275,-4704},ga={{1,-1465,-94,"Kary Thunderhorn"},{1,2107,-4634,"Sian'dur"}},gn="Kary Thunderhorn",en="Thotar",f=132}
 t[6071]={n="The Hunter's Path",l=10,m=10,x=100,t=2,v=227,r=8,c=4,ex={6072,6073,6721,6722},g={1,10178,2511},e={1,9812,929},gn="Jocaste",en="Dazalar",f=132}
-t[6072]={n="The Hunter's Path",l=10,m=10,x=100,t=1,v=447,r=8,c=4,ex={6071,6073,6721,6722},g={1,10458,828},e={1,9812,929},gn="Ayanna Everstride",en="Dazalar",f=132}
-t[6073]={n="The Hunter's Path",l=10,m=10,x=100,t=2,v=136,r=8,c=4,ex={6071,6072,6721,6722},g={0,-8416,553},e={1,9812,929},gn="Einris Brightspear",en="Dazalar",f=132}
-t[6074]={n="The Hunter's Path",l=10,m=10,x=100,t=1,v=327,r=4,c=4,ex={6075,6076},g={0,-5010,-1274},e={0,-5619,-454},gn="Olmin Burningbeard",en="Grif Wildheart",f=132}
-t[6075]={n="The Hunter's Path",l=10,m=10,x=100,t=1,v=396,r=4,c=4,ex={6074,6076},g={0,-5367,286},e={0,-5619,-454},gn="Tristane Shadowstone",en="Grif Wildheart",f=132}
+t[6072]={n="The Hunter's Path",l=10,m=10,x=100,t=1,v=447,r=8,c=4,ex={6071,6073,6721,6722},g={1,10458,828},e={1,9812,929},ga={{1,10458,828,"Ayanna Everstride"},{1,6435,363,"Terenthis"}},gn="Ayanna Everstride",en="Dazalar",f=132}
+t[6073]={n="The Hunter's Path",l=10,m=10,x=100,t=2,v=136,r=8,c=4,ex={6071,6072,6721,6722},g={0,-8416,553},e={1,9812,929},ga={{0,-8416,553,"Einris Brightspear"},{1,10187,2492,"Dorion"}},gn="Einris Brightspear",en="Dazalar",f=132}
+t[6074]={n="The Hunter's Path",l=10,m=10,x=100,t=1,v=327,r=4,c=4,ex={6075,6076},g={0,-5010,-1274},e={0,-5619,-454},ga={{0,-5010,-1274,"Olmin Burningbeard"},{0,-6092,365,"Thorgas Grimson"}},gn="Olmin Burningbeard",en="Grif Wildheart",f=132}
+t[6075]={n="The Hunter's Path",l=10,m=10,x=100,t=1,v=396,r=4,c=4,ex={6074,6076},g={0,-5367,286},e={0,-5619,-454},ga={{0,-5351,270,"Tristane Shadowstone"},{0,-5007,-1266,"Regnus Thundergranite"}},gn="Tristane Shadowstone",en="Grif Wildheart",f=132}
 t[6076]={n="The Hunter's Path",l=10,m=10,x=100,t=3,v=135,r=4,c=4,ex={6074,6075},g={0,-8416,553},e={0,-5619,-454},gn="Einris Brightspear",en="Grif Wildheart",f=132}
 t[6081]={n="Training the Beast",l=10,m=10,x=400,t=3,v=129,r=146,c=4,p={6082},g={1,275,-4704},e={1,2101,-4607},gn="Thotar",en="Ormak Grimshot",f=132}
 t[6082]={n="Taming the Beast",l=10,m=10,x=850,t=2,v=258,r=130,c=4,p={6083},g={1,275,-4704},e={1,275,-4704},o={1,208,-4281,1,527,-3893,1,524,-4501},gn="Thotar",f=132}
@@ -2524,12 +2525,12 @@ t[6089]={n="Training the Beast",l=10,m=10,x=400,t=2,v=248,r=32,c=4,p={6088},g={1
 t[6101]={n="Taming the Beast",l=10,m=10,x=850,t=2,v=278,r=8,c=4,p={6063},g={1,9812,929},e={1,9812,929},o={1,9180,1252,1,9872,1851,1,9415,584},gn="Dazalar",f=132}
 t[6102]={n="Taming the Beast",l=10,m=10,x=850,t=2,v=210,r=8,c=4,p={6101},g={1,9812,929},e={1,9812,929},o={1,9206,1122,1,10088,1854,1,9669,1838},gn="Dazalar",f=132}
 t[6103]={n="Training the Beast",l=10,m=10,x=400,t=2,v=142,r=8,c=4,p={6102},g={1,9812,929},e={1,10178,2511},gn="Dazalar",en="Jocaste",f=132}
-t[6121]={n="Lessons Anew",l=14,m=14,x=100,t=4,v=69,r=4294967304,c=1024,g={1,10179,2564},e={1,8020,-2679},gn="Mathrengyl Bearwalker",en="Dendrite Starblaze",f=132}
+t[6121]={n="Lessons Anew",l=14,m=14,x=100,t=4,v=69,r=4294967304,c=1024,g={1,10179,2564},e={1,8020,-2679},ga={{1,10179,2564,"Mathrengyl Bearwalker"},{0,443,453,"Alfina Nightgaze"}},gn="Mathrengyl Bearwalker",en="Dendrite Starblaze",f=132}
 t[6122]={n="The Principal Source",l=14,m=14,x=750,t=4,v=121,r=4294967304,c=1024,p={6121},g={1,8020,-2679},e={1,6558,473},o={1,6879,-656},gn="Dendrite Starblaze",en="Alanndarian Nightsong",f=132}
 t[6123]={n="Gathering the Cure",l=14,m=14,x=750,t=2,v=278,r=4294967304,c=1024,p={6122},g={1,6558,473},e={1,6558,473},o={1,6158,84,0,-10281,1633,0,-10186,1526},gn="Alanndarian Nightsong",f=132}
 t[6124]={n="Curing the Sick",l=14,m=14,x=750,t=3,v=144,r=4294967304,c=1024,p={6123},g={1,6558,473},e={1,8020,-2679},o={1,6524,-66,1,6636,186,1,6510,-147},gn="Alanndarian Nightsong",en="Dendrite Starblaze",f=132}
 t[6125]={n="Power over Poison",l=14,m=14,x=1000,t=4,v=116,r=8,c=1024,p={6124},g={1,8020,-2679},e={1,10179,2564},gn="Dendrite Starblaze",en="Mathrengyl Bearwalker",f=132}
-t[6126]={n="Lessons Anew",l=14,m=14,x=100,t=4,v=43,r=32,c=1024,g={1,-1039,-282},e={1,8020,-2679},gn="Turak Runetotem",en="Dendrite Starblaze",f=132}
+t[6126]={n="Lessons Anew",l=14,m=14,x=100,t=4,v=43,r=32,c=1024,g={1,-1039,-282},e={1,8020,-2679},ga={{1,-1039,-282,"Turak Runetotem"},{1,-640,424,"Hana Lighthoof"}},gn="Turak Runetotem",en="Dendrite Starblaze",f=132}
 t[6127]={n="The Principal Source",l=14,m=14,x=750,t=4,v=70,r=32,c=1024,p={6126},g={1,8020,-2679},e={1,-545,-2673},o={1,337,-2282},gn="Dendrite Starblaze",en="Tonga Runetotem",f=132}
 t[6128]={n="Gathering the Cure",l=14,m=14,x=750,t=4,v=126,r=32,c=1024,p={6127},g={1,-545,-2673},e={1,-545,-2673},o={0,-10281,1633,0,-10186,1526,1,-2869,-2170},gn="Tonga Runetotem",f=132}
 t[6129]={n="Curing the Sick",l=14,m=14,x=750,t=4,v=80,r=32,c=1024,p={6128},g={1,-545,-2673},e={1,8020,-2679},o={1,218,-3218,1,174,-2836,1,-866,-2316},gn="Tonga Runetotem",en="Dendrite Starblaze",f=132}
@@ -2548,7 +2549,7 @@ t[6145]={n="The Crimson Courier",l=60,m=56,x=66000,t=2,v=8823,r=8589934770,p={61
 t[6146]={n="Nathanos' Ruse",l=60,m=56,x=66000,t=2,v=17546,r=8589934770,p={6145},g={0,1871,-3213},e={0,1651,-5492},gn="Nathanos Blightcaller",en="Crusader Lord Valdelmar"}
 t[6147]={n="Return to Nathanos",l=60,m=56,x=33000,t=2,v=17556,r=8589934770,p={6146},g={0,1651,-5492},e={0,1871,-3213},gn="Crusader Lord Valdelmar",en="Nathanos Blightcaller"}
 t[6148]={n="The Scarlet Oracle, Demetria",l=60,m=56,x=83000,t=2,v=7228,r=8589934770,p={6147},g={0,1871,-3213},e={0,1871,-3213},o={0,1638,-5470},gn="Nathanos Blightcaller",f=2}
-t[6161]={n="Claim Rackmore's Treasure!",l=36,m=30,x=2800,t=4,v=367,g={1,-460,2612},e={1,191,2884},o={1,174,2946,1,-548,2683,1,168,2705},gn="Rackmore's Log",en="Rackmore's Chest"}
+t[6161]={n="Claim Rackmore's Treasure!",l=36,m=30,x=2800,t=4,v=367,g={1,-460,2612},e={1,191,2884},ga={{1,-460,2612,"Rackmore's Log"},{1,191,2884,"Rackmore's Chest"}},o={1,174,2946,1,-548,2683,1,168,2705},gn="Rackmore's Log",en="Rackmore's Chest"}
 t[6162]={n="A Husband's Last Battle",l=51,m=46,x=9750,t=4,v=1337,r=8589934770,g={1,5112,-359},e={1,5112,-359},o={1,3519,-1132},gn="Dreka'Sur"}
 t[6163]={n="Ramstein",l=60,m=56,x=66000,t=1,v=40574,r=8589934770,pg={6135,6136},g={0,1871,-3213},e={0,1871,-3213},gn="Nathanos Blightcaller"}
 t[6164]={n="Augustus' Receipt Book",l=55,m=50,x=14000,t=2,v=5371,g={0,2936,-2745},e={0,2936,-2745},o={0,2998,-2860},gn="Augustus the Touched"}
@@ -2597,8 +2598,8 @@ t[6393]={n="Elemental War",l=25,m=19,x=2000,t=2,v=574,r=8589934770,g={1,823,933}
 t[6394]={n="Thazz'ril's Pick",l=4,m=3,x=450,t=2,v=120,r=8589934770,p={5441},g={1,-612,-4322},e={1,-612,-4322},o={1,-88,-4275},gn="Foreman Thazz'ril"}
 t[6395]={n="Marla's Last Wish",l=5,m=3,x=450,t=1,v=409,r=8589934770,p={376},g={0,1848,1639},e={0,1848,1639},o={0,1879,1623},gn="Novice Elreth",f=16}
 t[6401]={n="Kaya's Alive",l=18,m=12,x=1000,t=3,v=267,r=8589934770,p={6523},g={1,-265,-943},e={1,1016,928},gn="Makaba Flathoof",en="Tammra Windfield"}
-t[6402]={n="Stormwind Rendezvous",l=60,m=50,x=6500,t=2,v=13404,r=4294967373,p={4322},g={0,-8379,-2749},e={0,-9050,444},o={0,-9042,434},gn="Marshal Maxwell",en="Reginald Windsor"}
-t[6403]={n="The Great Masquerade",l=60,m=50,x=99500,t=1,v=69138,r=4294967373,p={6402},ex={99435},g={0,-9050,444},e={0,-8440,329},o={0,-8445,338},gn="Reginald Windsor",en="Highlord Bolvar Fordragon"}
+t[6402]={n="Stormwind Rendezvous",l=60,m=50,x=6500,t=2,v=13404,r=4294967373,p={4322},g={0,-8379,-2749},e={0,-9050,444},ea={{0,-9050,444,"Reginald Windsor"},{0,-8885,599,"Reginald Windsor"}},o={0,-9042,434},gn="Marshal Maxwell",en="Reginald Windsor"}
+t[6403]={n="The Great Masquerade",l=60,m=50,x=99500,t=1,v=69138,r=4294967373,p={6402},ex={99435},g={0,-9050,444},e={0,-8440,329},ga={{0,-9050,444,"Reginald Windsor"},{0,-8885,599,"Reginald Windsor"}},o={0,-8445,338},gn="Reginald Windsor",en="Highlord Bolvar Fordragon"}
 t[6421]={n="Boulderslide Ravine",l=18,m=14,x=1400,t=2,v=343,r=8589934770,g={1,831,940},e={1,831,940},o={1,-64,311,1,-53,397,1,-130,384},gn="Mor'rogal"}
 t[6441]={n="Satyr Horns",l=26,m=21,x=2100,t=2,v=523,r=8589934770,g={1,2310,-2513},e={1,2310,-2513},o={1,2785,-2955,1,2731,-2950,1,2714,-3053},gn="Pixel"}
 t[6442]={n="Naga at the Zoram Strand",l=19,m=14,x=1500,t=1,v=680,r=8589934770,g={1,3331,1026},e={1,3331,1026},o={1,4143,1257,1,3898,869,1,3532,1001},gn="Marukai"}
@@ -2624,8 +2625,8 @@ t[6563]={n="The Essence of Aku'Mai",l=22,m=17,x=1800,t=3,v=392,r=8589934770,p={6
 t[6564]={n="Allegiance to the Old Gods",l=22,m=17,x=1300,t=3,v=366,r=8589934770,e={1,3355,1033},en="Je'neu Sancrea",si="Damp Note",f=32}
 t[6565]={n="Allegiance to the Old Gods",l=26,m=17,x=2700,t=5,v=540,r=8589934770,p={6564},g={1,3355,1033},e={1,3355,1033},gn="Je'neu Sancrea",f=3}
 t[6566]={n="What the Wind Carries",l=60,m=55,x=6500,t=1,v=26447,r=8589934770,p={4974},g={1,1920,-4126},e={1,1920,-4126},o={1,1920,-4127},gn="Thrall"}
-t[6567]={n="The Champion of the Horde",l=60,m=55,x=33000,t=2,v=7662,r=8589934770,p={6566},g={1,1920,-4126},e={1,248,1835},gn="Thrall",en="Rexxar"}
-t[6568]={n="The Testament of Rexxar",l=60,m=55,x=49500,t=2,v=21609,r=8589934770,p={6567},g={1,248,1835},e={0,1135,-1767},gn="Rexxar",en="Myranda the Hag"}
+t[6567]={n="The Champion of the Horde",l=60,m=55,x=33000,t=2,v=7662,r=8589934770,p={6566},g={1,1920,-4126},e={1,248,1835},ea={{1,248,1835,"Rexxar"},{1,-3212,2217,"Rexxar"}},gn="Thrall",en="Rexxar"}
+t[6568]={n="The Testament of Rexxar",l=60,m=55,x=49500,t=2,v=21609,r=8589934770,p={6567},g={1,248,1835},e={0,1135,-1767},ga={{1,248,1835,"Rexxar"},{1,-3212,2217,"Rexxar"}},gn="Rexxar",en="Myranda the Hag"}
 t[6569]={n="Oculus Illusions",l=60,m=55,x=66000,t=5,v=79184,r=8589934770,p={6568},g={0,1135,-1767},e={0,1135,-1767},gn="Myranda the Hag",f=1}
 t[6570]={n="Emberstrife",l=60,m=55,x=49500,t=1,v=37771,r=8589934770,p={6569},g={0,1135,-1767},e={1,-5103,-3950},gn="Myranda the Hag",en="Emberstrife"}
 t[6571]={n="Warsong Supplies",l=27,m=22,x=2800,t=4,v=150,r=8589934770,g={1,2073,-2417},e={1,2073,-2417},o={1,3286,-550,1,3300,-425,1,3423,-404},gn="Locke Okarr"}
@@ -2633,8 +2634,8 @@ t[6582]={n="The Test of Skulls, Scryer",l=60,m=55,x=66000,t=2,v=5638,r=858993477
 t[6583]={n="The Test of Skulls, Somnus",l=60,m=55,x=66000,t=2,v=10273,r=8589934770,p={6570},g={1,-5103,-3950},e={1,-5103,-3950},o={0,-10661,-3925},gn="Emberstrife"}
 t[6584]={n="The Test of Skulls, Chronalis",l=60,m=55,x=66000,t=2,v=9894,r=8589934770,p={6570},g={1,-5103,-3950},e={1,-5103,-3950},o={1,-8185,-4695,1,-8106,-4646},gn="Emberstrife"}
 t[6585]={n="The Test of Skulls, Axtroz",l=60,m=55,x=66000,t=2,v=10405,r=8589934770,pg={6582,6583,6584},g={1,-5103,-3950},e={1,-5103,-3950},o={0,-3478,-3773},gn="Emberstrife"}
-t[6601]={n="Ascension...",l=60,m=55,x=49500,t=2,v=9515,r=8589934770,p={6585},g={1,-5103,-3950},e={1,248,1835},gn="Emberstrife",en="Rexxar"}
-t[6602]={n="Blood of the Black Dragon Champion",l=60,m=55,x=99500,t=5,v=95864,r=8589934770,p={6601},g={1,248,1835},e={1,248,1835},gn="Rexxar",f=1}
+t[6601]={n="Ascension...",l=60,m=55,x=49500,t=2,v=9515,r=8589934770,p={6585},g={1,-5103,-3950},e={1,248,1835},ea={{1,248,1835,"Rexxar"},{1,-3212,2217,"Rexxar"}},gn="Emberstrife",en="Rexxar"}
+t[6602]={n="Blood of the Black Dragon Champion",l=60,m=55,x=99500,t=5,v=95864,r=8589934770,p={6601},g={1,248,1835},e={1,248,1835},ga={{1,248,1835,"Rexxar"},{1,-3212,2217,"Rexxar"}},ea={{1,248,1835,"Rexxar"},{1,-3212,2217,"Rexxar"}},gn="Rexxar",f=1}
 t[6603]={n="Trouble in Winterspring!",l=56,m=52,x=5750,t=2,v=8007,g={1,6712,-4695},e={1,6396,-2537},gn="Meggi Peppinrocker",en="Donova Snowden"}
 t[6604]={n="Enraged Wildkin",l=59,m=53,x=6500,t=2,v=18293,r=4294967373,g={1,6714,-4656},e={1,7093,-4019},gn="Harlo Wigglesworth",en="Jaron Stoneshaper"}
 t[6605]={n="A Strange One",l=54,m=49,x=4300,t=2,v=4043,r=8589934770,g={1,6714,-4656},e={1,5127,-325},gn="Harlo Wigglesworth",en="Winna Hazzard"}
@@ -2659,7 +2660,7 @@ t[6661]={n="Deeprun Rat Roundup",l=12,m=10,x=900,t=5,v=280,r=4294967373,gn="Mont
 t[6662]={n="Me Brother, Nipsy",l=12,m=10,x=100,t=5,v=15,r=4294967373,p={6661},gn="Monty",en="Nipsy",si="Squirrel Token",f=33}
 t[6681]={n="The Manor, Ravenholdt",l=24,m=24,x=2000,t=1,v=2510,c=8,e={0,1,-1581},o={0,63,-1471},en="Fahrad",si="Elegant Letter",f=4}
 t[6721]={n="The Hunter's Path",l=10,m=10,x=100,t=2,v=136,r=8,c=4,ex={6071,6072,6073,6722},g={0,-5010,-1274},e={1,9812,929},gn="Olmin Burningbeard",en="Dazalar",f=132}
-t[6722]={n="The Hunter's Path",l=10,m=10,x=100,t=2,v=136,r=8,c=4,ex={6071,6072,6073,6721},g={0,-5619,-454},e={1,9812,929},gn="Grif Wildheart",en="Dazalar",f=132}
+t[6722]={n="The Hunter's Path",l=10,m=10,x=100,t=2,v=136,r=8,c=4,ex={6071,6072,6073,6721},g={0,-5619,-454},e={1,9812,929},ga={{0,-5619,-454,"Grif Wildheart"},{0,-8416,553,"Einris Brightspear"}},gn="Grif Wildheart",en="Dazalar",f=132}
 t[6761]={n="The New Frontier",l=55,m=54,x=5500,t=2,v=3190,r=4294967373,p={1015,1019,1047},g={1,10173,2570},e={1,10179,2564},gn="Arch Druid Fandral Staghelm",en="Mathrengyl Bearwalker",f=32}
 t[6762]={n="Rabine Saturna",l=55,m=54,x=14000,t=2,v=4522,r=4294967373,p={6761},g={1,10179,2564},e={1,7797,-2574},gn="Mathrengyl Bearwalker",en="Rabine Saturna"}
 t[6804]={n="Poisoned Water",l=56,m=55,x=43500,t=2,v=9549,g={1,2852,-7296},e={1,2852,-7296},o={0,2909,-4949,0,2536,-4162},gn="Duke Hydraxis"}
@@ -2692,8 +2693,8 @@ t[7102]={n="Towers and Bunkers",l=60,m=51,x=66000,t=1,v=31059,r=4294967373,g={0,
 t[7121]={n="The Quartermaster",l=60,m=51,x=6500,t=1,v=43867,r=4294967373,g={30,613,-151},e={30,588,-46},gn="Mountaineer Boombellow",en="Stormpike Quartermaster"}
 t[7122]={n="Capture a Mine",l=60,m=51,x=66000,t=2,v=6271,r=4294967373,p={7121},g={0,59,-246},e={0,59,-246},o={30,-833,-96,30,871,-443},gn="Sergeant Durgen Stormpike"}
 t[7123]={n="Speak with our Quartermaster",l=60,m=51,x=6500,t=1,v=42316,r=8589934770,g={30,-1214,-371},e={30,-1294,-194},gn="Jotek",en="Frostwolf Quartermaster"}
-t[7124]={n="Capture a Mine",l=60,m=51,x=66000,t=2,v=6271,r=8589934770,p={7123},g={0,471,-1052},e={0,471,-1052},o={30,-833,-96,30,871,-443},gn="Corporal Teeka Bloodsnarl"}
-t[7141]={n="The Battle of Alterac",l=60,m=51,x=99500,t=2,v=10580,r=4294967373,p={7221},g={0,15,-355},e={0,15,-355},o={30,-1372,-219},gn="Prospector Stonehewer"}
+t[7124]={n="Capture a Mine",l=60,m=51,x=66000,t=2,v=6271,r=8589934770,p={7123},g={0,471,-1052},e={0,471,-1052},ga={{0,471,-1052,"Corporal Teeka Bloodsnarl"},{30,-1294,-194,"Frostwolf Quartermaster"}},o={30,-833,-96,30,871,-443},gn="Corporal Teeka Bloodsnarl"}
+t[7141]={n="The Battle of Alterac",l=60,m=51,x=99500,t=2,v=10580,r=4294967373,p={7221},g={0,15,-355},e={0,15,-355},ga={{0,15,-355,"Prospector Stonehewer"},{30,704,-23,"Prospector Stonehewer"}},ea={{0,15,-355,"Prospector Stonehewer"},{30,704,-23,"Prospector Stonehewer"}},o={30,-1372,-219},gn="Prospector Stonehewer"}
 t[7142]={n="The Battle for Alterac",l=60,m=51,x=99500,t=2,v=10580,r=8589934770,p={7222},g={0,371,-1004},e={0,371,-1004},o={30,724,-11},gn="Voggah Deathgrip"}
 t[7161]={n="Proving Grounds",l=60,m=51,x=66000,t=2,v=10422,r=8589934770,p={7241},g={0,401,-960},e={0,401,-960},o={30,-1552,-364},gn="Warmaster Laggrond"}
 t[7162]={n="Proving Grounds",l=60,m=51,x=66000,t=2,v=10422,p={7261},g={0,-16,-322},e={0,-16,-322},o={30,63,6},gn="Lieutenant Haggerdin"}
@@ -2708,7 +2709,7 @@ t[7170]={n="Earned Reverence",l=60,m=51,x=83000,t=1,v=69360,r=4294967373,p={7169
 t[7171]={n="Legendary Heroes",l=60,m=51,x=99500,t=1,v=69650,r=4294967373,p={7170},g={0,-16,-322},e={0,-16,-322},gn="Lieutenant Haggerdin"}
 t[7172]={n="The Eye of Command",l=60,m=51,x=99500,t=1,v=49750,r=4294967373,p={7171},g={0,-16,-322},e={0,-16,-322},gn="Lieutenant Haggerdin"}
 t[7201]={n="The Last Element",l=54,m=48,x=43500,t=5,v=2842,r=8589934770,p={3906},g={0,-6682,-2151},e={0,-6682,-2151},o={0,-7262,-886},gn="Shadowmage Vivian Lagrave",f=1}
-t[7221]={n="Speak with Prospector Stonehewer",l=60,m=51,x=6500,t=2,v=7283,r=4294967373,e={0,15,-355},en="Prospector Stonehewer",f=32}
+t[7221]={n="Speak with Prospector Stonehewer",l=60,m=51,x=6500,t=2,v=7283,r=4294967373,e={0,15,-355},ea={{0,15,-355,"Prospector Stonehewer"},{30,704,-23,"Prospector Stonehewer"}},en="Prospector Stonehewer",f=32}
 t[7222]={n="Speak with Voggah Deathgrip",l=60,m=51,x=6500,t=2,v=7283,r=8589934770,e={0,371,-1004},en="Voggah Deathgrip",f=32}
 t[7223]={n="Armor Scraps",l=60,m=51,x=66000,t=2,v=10896,r=4294967373,g={30,648,-61},e={30,648,-61},o={30,-912,-175,30,-880,-73,30,-932,-254},gn="Murgot Deepforge"}
 t[7224]={n="Enemy Booty",l=60,m=51,x=66000,t=1,v=25165,r=8589934770,g={30,-1252,-316},e={30,-1252,-316},o={30,-912,-175,30,-880,-73,30,-932,-254},gn="Smith Regzar"}
@@ -2739,9 +2740,9 @@ t[7488]={n="Lethtendris's Web",l=57,m=54,x=75500,t=5,v=46414,r=4294967373,p={749
 t[7489]={n="Lethtendris's Web",l=57,m=54,x=75500,t=5,v=46414,r=8589934770,p={7492},g={1,-4398,147},e={1,-4398,147},gn="Talo Thornhoof",f=1}
 t[7490]={n="Victory for the Horde",l=60,m=60,x=99500,t=2,v=21707,r=8589934770,p={6602},e={1,1920,-4126},en="Thrall",si="Head of Onyxia",f=32}
 t[7491]={n="For All To See",l=60,m=60,x=99500,t=1,v=91014,r=8589934770,p={7490},g={1,1920,-4126},e={1,1568,-4406},gn="Thrall",en="Overlord Runthak"}
-t[7492]={n="Camp Mojache",l=57,m=54,x=15000,t=2,v=9617,r=8589934770,g={0,1570,215},e={1,-4398,147},gn="Harbinger Balthazad",en="Talo Thornhoof"}
+t[7492]={n="Camp Mojache",l=57,m=54,x=15000,t=2,v=9617,r=8589934770,g={0,1570,215},e={1,-4398,147},ga={{0,1570,215,"Harbinger Balthazad"},{1,1569,-4207,"Warcaller Gorlach"},{1,1655,-4356,"Warcaller Gorlach"},{1,-1259,54,"Bluff Runner Windstrider"}},gn="Harbinger Balthazad",en="Talo Thornhoof"}
 t[7493]={n="The Journey Has Just Begun",l=60,m=60,x=11220,t=4,v=1726,r=8589934770,p={7491},g={1,1568,-4406},e={1,1568,-4406},gn="Overlord Runthak",sk={165,300},f=104}
-t[7494]={n="Feathermoon Stronghold",l=57,m=54,x=15000,t=2,v=9617,r=4294967373,g={0,-8854,743},e={1,-4506,3330},gn="Crier Goodman",en="Latronicus Moonspear"}
+t[7494]={n="Feathermoon Stronghold",l=57,m=54,x=15000,t=2,v=9617,r=4294967373,g={0,-8854,743},e={1,-4506,3330},ga={{0,-8854,743,"Crier Goodman"},{0,-4999,-1156,"Courier Hammerfall"},{1,9660,2432,"Herald Moonstalker"}},gn="Crier Goodman",en="Latronicus Moonspear"}
 t[7495]={n="Victory for the Alliance",l=60,m=60,x=99500,t=2,v=21707,r=4294967373,p={6502},e={0,-8440,329},en="Highlord Bolvar Fordragon",si="Head of Onyxia",f=32}
 t[7496]={n="Celebrating Good Times",l=60,m=60,x=99500,t=1,v=77330,r=4294967373,p={7495},g={0,-8440,329},e={0,-8986,556},gn="Highlord Bolvar Fordragon",en="Major Mattingly"}
 t[7497]={n="The Journey Has Just Begun",l=60,m=60,x=11220,t=4,v=1726,r=4294967373,p={7496},g={0,-8986,556},e={0,-8986,556},gn="Major Mattingly",sk={165,300},f=104}
@@ -2759,7 +2760,7 @@ t[7508]={n="The Forging of Quel'Serrar",l=60,m=60,x=7050,t=5,v=7208,p={7507},gn=
 t[7509]={n="The Forging of Quel'Serrar",l=60,m=60,x=99500,t=5,v=42212,p={7508},gn="Lorekeeper Lydros",f=1}
 t[7521]={n="Thunderaan the Windseeker",l=60,m=60,x=100,t=4,v=15,f=32}
 t[7541]={n="Service to the Horde",l=40,m=30,x=1600,t=4,v=246,r=8589934770,p={1262},g={1,1915,-4227},e={1,1915,-4227},gn="Zor Lonetree",f=32}
-t[7562]={n="Mor'zul Bloodbringer",l=58,m=60,x=6250,t=2,v=16884,c=256,g={0,-8975,1036},e={0,-7649,-638},gn="Spackle Thornberry",en="Mor'zul Bloodbringer",f=4}
+t[7562]={n="Mor'zul Bloodbringer",l=58,m=60,x=6250,t=2,v=16884,c=256,g={0,-8975,1036},e={0,-7649,-638},ga={{0,-8975,1036,"Spackle Thornberry"},{1,1837,-4347,"Kurgul"},{0,-4601,-1130,"Jubahl Corpseseeker"},{0,-10466,-3337,"Greshka"},{0,1775,51,"Martha Strain"}},gn="Spackle Thornberry",en="Mor'zul Bloodbringer",f=4}
 t[7563]={n="Rage of Blood",l=58,m=60,x=77500,t=2,v=12589,c=256,p={7562},g={0,-7649,-638},e={0,-7649,-638},o={1,5712,-4506,1,7738,-4734,1,5659,-4969},gn="Mor'zul Bloodbringer",f=4}
 t[7564]={n="Wildeyes",l=58,m=60,x=31000,t=2,v=23777,c=256,p={7563},g={0,-7649,-638},e={0,-7649,-631},gn="Mor'zul Bloodbringer",en="Gorzeeki Wildeyes",f=36}
 t[7581]={n="The Prison's Bindings",l=60,m=60,x=66000,t=5,v=21600,c=256,g={0,-11686,-2385},e={0,-11686,-2385},gn="Daio the Decrepit",f=5}
@@ -2783,7 +2784,7 @@ t[7631]={n="Dreadsteed of Xoroth",l=60,m=60,x=66000,t=2,v=12320,c=256,pg={7629,7
 t[7632]={n="The Ancient Leaf",l=60,m=60,x=99500,t=1,v=34367,c=4,e={1,6209,-1107},gn="Majordomo Executus",en="Vartrus the Ancient",si="Ancient Petrified Leaf",f=36}
 t[7633]={n="An Introduction",l=60,m=60,x=11220,t=4,v=1726,c=4,p={7632},g={1,6209,-1107},e={1,6209,-1107},gn="Vartrus the Ancient",f=44}
 t[7634]={n="Ancient Sinew Wrapped Lamina",l=60,m=60,x=99500,t=3,v=5135,c=4,p={7632},g={1,6209,-1044},e={1,6209,-1044},o={1,2681,-6160,1,2622,-5978},gn="Hastat the Ancient",f=4}
-t[7635]={n="A Proper String",l=60,m=60,x=99500,t=5,v=28429,c=4,p={7632},g={1,6278,-1141},e={1,6278,-1141},gn="Stoma the Ancient",f=5}
+t[7635]={n="A Proper String",l=60,m=60,x=99500,t=5,v=28429,c=4,p={7632},g={1,6278,-1141},e={1,6278,-1141},ga={{1,6278,-1141,"Stoma the Ancient"},{1,6194,-1061,"Stoma the Ancient"}},ea={{1,6278,-1141,"Stoma the Ancient"},{1,6194,-1061,"Stoma the Ancient"}},gn="Stoma the Ancient",f=5}
 t[7636]={n="Stave of the Ancients",l=60,m=60,x=99500,t=2,v=6284,c=4,p={7632},g={1,6209,-1107},e={1,6209,-1107},o={0,-8348,-991,1,-7135,-631,1,-6973,-736},gn="Vartrus the Ancient",f=4}
 t[7637]={n="Emphasis on Sacrifice",l=60,m=60,x=650,t=3,v=2124,r=5,c=2,p={7638},g={0,-8578,881},e={0,-4612,-909},gn="Lord Grayson Shadowbreaker",en="High Priest Rohan",f=132}
 t[7638]={n="Lord Grayson Shadowbreaker",l=60,m=60,x=6500,t=2,v=16254,r=5,c=2,g={0,-8546,846},e={0,-8578,881},gn="Duthorian Rall",en="Lord Grayson Shadowbreaker",f=132}
@@ -2832,8 +2833,8 @@ t[7761]={n="Blackhand's Command",l=60,m=55,x=66000,t=5,v=10154,g={0,-7575,-1290}
 t[7781]={n="The Lord of Blackrock",l=60,m=60,x=99500,t=2,v=21431,r=4294967373,e={0,-8440,329},en="Highlord Bolvar Fordragon",si="Head of Nefarian",f=32}
 t[7782]={n="The Lord of Blackrock",l=60,m=60,x=99500,t=1,v=80883,r=4294967373,p={7781},g={0,-8440,329},e={0,-8928,481},gn="Highlord Bolvar Fordragon",en="Field Marshal Stonebridge"}
 t[7783]={n="The Lord of Blackrock",l=60,m=60,x=99500,t=2,v=21431,r=8589934770,e={1,1920,-4126},en="Thrall",si="Head of Nefarian",f=32}
-t[7784]={n="The Lord of Blackrock",l=60,m=60,x=99500,t=1,v=87653,r=8589934770,p={7783},g={1,1920,-4126},e={1,1566,-4395},gn="Thrall",en="High Overlord Saurfang"}
-t[7790]={n="River Ends",l=57,m=53,x=10282,t=4,v=1582,g={0,2100,-2598},e={0,2102,-2598},gn="Fallen Skyborne",en="Argent Wayfinder",f=40}
+t[7784]={n="The Lord of Blackrock",l=60,m=60,x=99500,t=1,v=87653,r=8589934770,p={7783},g={1,1920,-4126},e={1,1566,-4395},ea={{1,1566,-4395,"High Overlord Saurfang"},{1,-6775,815,"High Overlord Saurfang"},{1,-6983,962,"High Overlord Saurfang"}},gn="Thrall",en="High Overlord Saurfang"}
+t[7790]={n="River Ends",l=57,m=53,x=10282,t=4,v=1582,g={0,2100,-2598},e={0,2102,-2598},ea={{0,2102,-2598,"Argent Wayfinder"},{0,2746,-2428,"Argent Wayfinder"}},gn="Fallen Skyborne",en="Argent Wayfinder",f=40}
 t[7791]={n="A Donation of Wool",l=60,m=12,x=6500,t=3,v=3717,r=4294967373,g={0,-8942,786},e={0,-8942,786},o={0,-10499,-1155,0,-3906,-609,0,-5350,-2981},gn="Clavicus Knavingham"}
 t[7792]={n="A Donation of Wool",l=60,m=12,x=6500,t=3,v=3244,r=4294967373,g={1,10076,2261},e={1,10076,2261},o={0,-10499,-1155,0,-3906,-609,0,-5350,-2981},gn="Raedon Duskstriker"}
 t[7793]={n="A Donation of Silk",l=60,m=26,x=16500,t=3,v=3590,r=4294967373,g={0,-8942,786},e={0,-8942,786},o={0,-8710,-2820,0,-8595,-2932,0,-8797,-2849},gn="Clavicus Knavingham"}
@@ -2894,9 +2895,9 @@ t[7866]={n="Outrider Basic Care Package",l=34,m=25,x=250,t=4,v=38,r=8589934770,e
 t[7867]={n="Outrider Standard Care Package",l=44,m=35,x=350,t=4,v=54,r=8589934770,ex={7866,7868},g={1,1047,-2104},e={1,1047,-2104},gn="Kelm Hargunth",f=32}
 t[7868]={n="Outrider Advanced Care Package",l=60,m=45,x=6500,t=4,v=1000,r=8589934770,ex={7866,7867},g={1,1047,-2104},e={1,1047,-2104},gn="Kelm Hargunth",f=32}
 t[7877]={n="The Treasure of the Shen'dralar",l=60,m=56,x=6500,t=5,v=1000,p={7461},gn="Shen'dralar Ancient",en="Treasure of the Shen'dralar",f=33}
-t[7905]={n="The Darkmoon Faire",l=60,m=6,x=6500,t=4,v=1383,r=4294967373,g={0,-4983,-964},e={1,-1565,131},gn="Melnan Darkstone",en="Gelvas Grimegate"}
+t[7905]={n="The Darkmoon Faire",l=60,m=6,x=6500,t=4,v=1383,r=4294967373,g={0,-4983,-964},e={1,-1565,131},ea={{1,-1565,131,"Gelvas Grimegate"},{0,-9534,95,"Gelvas Grimegate"}},gn="Melnan Darkstone",en="Gelvas Grimegate"}
 t[7908]={n="Arena Master",l=55,m=1,x=5500,t=4,v=846,f=32}
-t[7926]={n="The Darkmoon Faire",l=60,m=6,x=6500,t=4,v=768,r=8589934770,g={1,1651,-4423},e={1,-1565,131},gn="Kruban Darkblade",en="Gelvas Grimegate"}
+t[7926]={n="The Darkmoon Faire",l=60,m=6,x=6500,t=4,v=768,r=8589934770,g={1,1651,-4423},e={1,-1565,131},ea={{1,-1565,131,"Gelvas Grimegate"},{0,-9534,95,"Gelvas Grimegate"}},gn="Kruban Darkblade",en="Gelvas Grimegate"}
 t[7961]={n="Waskily Wabbits!",l=1,m=1,x=0,t=4,v=0,f=32}
 t[7962]={n="Wabbit Pelts",l=1,m=1,x=100,t=4,v=15,f=32}
 t[8001]={n="Zombie Cleansing",l=3,m=1,x=184,t=3,v=28,f=40}
@@ -2977,7 +2978,7 @@ t[8145]={n="The Maelstrom's Tendril",l=60,m=60,x=66000,t=2,v=16490,c=4,g={0,-117
 t[8146]={n="The Maelstrom's Tendril",l=60,m=60,x=66000,t=1,v=51480,c=4,p={8145},g={0,-11752,1322},e={0,-11752,1322},gn="Falthir the Sightless",f=4}
 t[8147]={n="The Maelstrom's Tendril",l=60,m=60,x=66000,t=1,v=46200,c=4,p={8146},g={0,-11752,1322},e={0,-11752,1322},gn="Falthir the Sightless",f=4}
 t[8148]={n="Maelstrom's Wrath",l=60,m=60,x=66000,t=1,v=33000,c=4,p={8147},g={0,-11752,1322},e={0,-11752,1322},gn="Falthir the Sightless",f=4}
-t[8151]={n="The Hunter's Charm",l=52,m=50,x=2000,t=4,v=1334,c=4,g={1,-1475,-81},e={1,3901,-5427},gn="Holt Thunderhorn",en="Ogtinc",f=4}
+t[8151]={n="The Hunter's Charm",l=52,m=50,x=2000,t=4,v=1334,c=4,g={1,-1475,-81},e={1,3901,-5427},ga={{1,-1475,-81,"Holt Thunderhorn"},{1,2101,-4607,"Ormak Grimshot"},{1,10187,2492,"Dorion"},{0,-5010,-1274,"Olmin Burningbeard"},{0,-8410,549,"Ulfir Ironbeard"}},gn="Holt Thunderhorn",en="Ogtinc",f=4}
 t[8153]={n="Courser Antlers",l=52,m=50,x=20500,t=2,v=2987,c=4,p={8151},g={1,3901,-5427},e={1,3901,-5427},o={1,2561,-5596,1,3102,-5107,1,4616,-6173},gn="Ogtinc",f=4}
 t[8154]={n="Arathi Basin Resources!",l=45,m=40,x=3900,t=1,v=1950,r=4294967373,g={0,-1220,-2518},e={0,-1220,-2518},gn="Sergeant Maclear"}
 t[8155]={n="Arathi Basin Resources!",l=25,m=20,x=2000,t=1,v=1000,r=4294967373,g={0,-1220,-2518},e={0,-1220,-2518},gn="Sergeant Maclear"}
@@ -2998,17 +2999,17 @@ t[8201]={n="A Collection of Heads",l=60,m=58,x=99500,t=1,v=49750,g={0,-11828,124
 t[8227]={n="Nat's Measuring Tape",l=60,m=58,x=6500,t=4,v=1000,e={1,-4132,-4049},gn="Battered Tackle Box",en="Nat Pagle",si="Nat's Measuring Tape",f=32}
 t[8231]={n="Wavethrashing",l=52,m=50,x=20500,t=2,v=2789,c=4,p={8153},g={1,3901,-5427},e={1,3901,-5427},o={1,2061,-6516,1,4267,-7870,1,4368,-7768},gn="Ogtinc",f=4}
 t[8232]={n="The Green Drake",l=52,m=50,x=25500,t=5,v=15676,c=4,p={8231},g={1,3901,-5427},e={1,3901,-5427},gn="Ogtinc",f=5}
-t[8233]={n="A Simple Request",l=52,m=50,x=2000,t=4,v=1131,c=8,g={0,-8752,378},e={0,28,-1625},gn="Osborne the Night Man",en="Lord Jorach Ravenholdt",f=4}
+t[8233]={n="A Simple Request",l=52,m=50,x=2000,t=4,v=1131,c=8,g={0,-8752,378},e={0,28,-1625},ga={{0,-8752,378,"Osborne the Night Man"},{1,1763,-4296,"Ormok"},{1,10084,2547,"Syurna"},{0,1420,56,"Miles Dexter"},{0,-4648,-1124,"Hulfdan Blackbeard"}},gn="Osborne the Night Man",en="Lord Jorach Ravenholdt",f=4}
 t[8234]={n="Sealed Azure Bag",l=52,m=50,x=20500,t=3,v=1447,c=8,p={8233},g={0,28,-1625},e={1,3982,-4760},o={1,4596,-5582,1,4298,-5715,1,4642,-5372},gn="Lord Jorach Ravenholdt",en="Archmage Xylem",f=4}
 t[8235]={n="Encoded Fragments",l=52,m=50,x=20500,t=2,v=9496,c=8,p={8234},g={1,3982,-4760},e={1,3982,-4760},o={1,4286,-6925,1,4404,-6777,1,3687,-4870},gn="Archmage Xylem",f=4}
 t[8236]={n="The Azure Key",l=52,m=50,x=25500,t=5,v=4376,c=8,p={8235},g={1,3982,-4760},e={0,28,-1625},gn="Archmage Xylem",en="Lord Jorach Ravenholdt",f=5}
 t[8237]={n="REUSE",l=50,m=50,x=8250,t=2,v=1269,f=40}
 t[8240]={n="A Bijou for Zanza",l=60,m=58,x=66000,t=2,v=10154,g={0,-11842,1296},e={0,-11842,1296},gn="Vinchaxa",f=32}
-t[8250]={n="Magecraft",l=52,m=50,x=2000,t=4,v=426,c=128,g={0,-9013,867},e={1,3648,-4703},gn="Maginor Dumas",en="Sanath Lim-yo",f=4}
+t[8250]={n="Magecraft",l=52,m=50,x=2000,t=4,v=426,c=128,g={0,-9013,867},e={1,3648,-4703},ga={{0,-9013,867,"Maginor Dumas"},{1,-951,279,"Archmage Shymm"},{0,1791,53,"Pierce Shackleton"},{1,1467,-4230,"Uthel'nay"},{0,-4614,-928,"Dink"}},gn="Maginor Dumas",en="Sanath Lim-yo",f=4}
 t[8251]={n="Magic Dust",l=52,m=50,x=20500,t=2,v=5779,c=128,g={1,3982,-4760},e={1,3982,-4760},o={1,4376,-6165,1,4372,-6098,1,4376,-6264},gn="Archmage Xylem",f=4}
 t[8252]={n="The Siren's Coral",l=52,m=50,x=20500,t=2,v=9340,c=128,p={8251},g={1,3982,-4760},e={1,3982,-4760},o={1,3656,-5339,1,3526,-5348,1,3666,-5220},gn="Archmage Xylem",f=4}
 t[8253]={n="Destroy Morphaz",l=52,m=50,x=25500,t=5,v=15676,c=128,p={8252},g={1,3982,-4760},e={1,3982,-4760},gn="Archmage Xylem",f=5}
-t[8254]={n="Cenarion Aid",l=52,m=50,x=2000,t=4,v=1346,c=16,g={1,-1007,260},e={1,3901,-5427},gn="Malakai Cross",en="Ogtinc",f=4}
+t[8254]={n="Cenarion Aid",l=52,m=50,x=2000,t=4,v=1346,c=16,g={1,-1007,260},e={1,3901,-5427},ga={{1,-1007,260,"Malakai Cross"},{0,-8520,863,"Brother Joshua"},{1,1452,-4180,"Ur'kyo"},{0,-4612,-909,"High Priest Rohan"},{1,9667,2533,"Astarii Starseeker"},{0,1761,403,"Aelthalyste"}},gn="Malakai Cross",en="Ogtinc",f=4}
 t[8255]={n="Of Coursers We Know",l=52,m=50,x=20500,t=2,v=7898,c=16,p={8254},g={1,3901,-5427},e={1,3901,-5427},o={1,2561,-5596,1,3102,-5107,1,4616,-6173},gn="Ogtinc",f=4}
 t[8256]={n="The Ichor of Undeath",l=52,m=50,x=20500,t=3,v=1724,c=16,p={8255},g={1,3901,-5427},e={1,3901,-5427},o={1,5207,-1719,1,5108,-1715,1,4888,-1622},gn="Ogtinc",f=4}
 t[8257]={n="Blood of Morphaz",l=52,m=50,x=25500,t=5,v=3391,c=16,p={8256},g={1,3901,-5427},e={1,3986,-1303},gn="Ogtinc",en="Greta Mosshoof",f=5}
@@ -3024,7 +3025,7 @@ t[8266]={n="Ribbons of Sacrifice",l=39,m=10,x=6500,t=1,v=3250,r=8589934770,g={1,
 t[8267]={n="Ribbons of Sacrifice",l=60,m=40,x=11220,t=3,v=5610,r=8589934770,g={1,1044,-2099},e={1,1044,-2099},gn="Captain Shatterskull",f=8}
 t[8268]={n="Ribbons of Sacrifice",l=39,m=10,x=6500,t=1,v=3250,r=4294967373,g={1,1044,-2099},e={1,1044,-2099},gn="Captain Shatterskull"}
 t[8269]={n="Ribbons of Sacrifice",l=60,m=40,x=11220,t=3,v=5610,r=4294967373,g={1,1448,-1867},e={1,1448,-1867},gn="Sentinel Farsong",f=8}
-t[8271]={n="Hero of the Stormpike",l=60,m=51,x=6500,t=4,v=1000,r=4294967373,p={7141},g={0,15,-355},e={0,15,-355},gn="Prospector Stonehewer",f=32}
+t[8271]={n="Hero of the Stormpike",l=60,m=51,x=6500,t=4,v=1000,r=4294967373,p={7141},g={0,15,-355},e={0,15,-355},ga={{0,15,-355,"Prospector Stonehewer"},{30,704,-23,"Prospector Stonehewer"}},ea={{0,15,-355,"Prospector Stonehewer"},{30,704,-23,"Prospector Stonehewer"}},gn="Prospector Stonehewer",f=32}
 t[8272]={n="Hero of the Frostwolf",l=60,m=51,x=6500,t=4,v=1000,r=8589934770,p={7142},g={0,371,-1004},e={0,371,-1004},gn="Voggah Deathgrip",f=32}
 t[8273]={n="Oran's Gratitude",l=47,m=42,x=4200,t=3,v=646,r=8589934770,p={2782},g={0,1668,172},e={0,1668,172},gn="Oran Snakewrithe",f=32}
 t[8274]={n="Test Kill Quest",l=5,m=1,x=330,t=3,v=51,f=40}
@@ -3074,14 +3075,14 @@ t[8352]={n="Scepter of the Council",l=60,m=60,x=99500,t=1,v=37661,p={8341},g={1,
 t[8361]={n="Abyssal Contacts",l=60,m=60,x=66000,t=1,v=25119,g={1,-6836,846},e={1,-6836,846},o={1,-7961,1824,1,-7842,1903,1,-6943,1179},gn="Bor Wildmane"}
 t[8365]={n="Pirate Hats Ahoy!",l=45,m=40,x=3900,t=3,v=684,g={1,-6899,-4811},e={1,-6899,-4811},o={1,-8073,-5345,1,-7965,-5450,1,-8080,-5255},gn="Haughty Modiste"}
 t[8366]={n="Southsea Shakedown",l=45,m=40,x=3900,t=4,v=378,g={1,-6974,-4846},e={1,-6974,-4846},o={1,-8076,-5230,1,-7962,-5458,1,-8075,-5339},gn="Security Chief Bilgewhizzle"}
-t[8367]={n="For Great Honor",l=60,m=51,x=83000,t=2,v=16600,r=8589934770,g={1,-1381,-87},e={1,-1381,-87},gn="Horde Warbringer"}
-t[8368]={n="Battle of Warsong Gulch",l=19,m=10,x=1500,t=1,v=750,r=8589934770,ex={8426,8427,8428,8429,8430},g={1,-1381,-87},e={1,-1381,-87},gn="Horde Warbringer"}
-t[8369]={n="Invaders of Alterac Valley",l=60,m=51,x=83000,t=1,v=41500,r=8589934770,g={1,-1381,-87},e={1,-1381,-87},gn="Horde Warbringer"}
-t[8370]={n="Conquering Arathi Basin",l=29,m=20,x=2400,t=1,v=1200,r=8589934770,ex={8436,8437,8438,8439},g={1,-1381,-87},e={1,-1381,-87},gn="Horde Warbringer"}
-t[8371]={n="Concerted Efforts",l=60,m=51,x=83000,t=2,v=16600,r=4294967373,g={0,-5050,-1270},e={0,-5050,-1270},gn="Alliance Brigadier General"}
-t[8372]={n="Fight for Warsong Gulch",l=19,m=10,x=1500,t=1,v=750,r=4294967373,ex={8399,8400,8401,8402,8403},g={0,-5050,-1270},e={0,-5050,-1270},gn="Alliance Brigadier General"}
-t[8374]={n="Claiming Arathi Basin",l=29,m=20,x=2400,t=1,v=1200,r=4294967373,ex={8393,8394,8395,8396},g={0,-5050,-1270},e={0,-5050,-1270},gn="Alliance Brigadier General"}
-t[8375]={n="Remember Alterac Valley!",l=60,m=51,x=83000,t=1,v=41500,r=4294967373,g={0,-5050,-1270},e={0,-5050,-1270},gn="Alliance Brigadier General"}
+t[8367]={n="For Great Honor",l=60,m=51,x=83000,t=2,v=16600,r=8589934770,g={1,-1381,-87},e={1,-1381,-87},ga={{1,-1381,-87,"Horde Warbringer"},{1,1988,-4812,"Horde Warbringer"},{1,1026,-2111,"Horde Warbringer"},{0,1251,314,"Horde Warbringer"}},ea={{1,-1381,-87,"Horde Warbringer"},{1,1988,-4812,"Horde Warbringer"},{1,1026,-2111,"Horde Warbringer"},{0,1251,314,"Horde Warbringer"}},gn="Horde Warbringer"}
+t[8368]={n="Battle of Warsong Gulch",l=19,m=10,x=1500,t=1,v=750,r=8589934770,ex={8426,8427,8428,8429,8430},g={1,-1381,-87},e={1,-1381,-87},ga={{1,-1381,-87,"Horde Warbringer"},{1,1988,-4812,"Horde Warbringer"},{1,1026,-2111,"Horde Warbringer"},{0,1251,314,"Horde Warbringer"}},ea={{1,-1381,-87,"Horde Warbringer"},{1,1988,-4812,"Horde Warbringer"},{1,1026,-2111,"Horde Warbringer"},{0,1251,314,"Horde Warbringer"}},gn="Horde Warbringer"}
+t[8369]={n="Invaders of Alterac Valley",l=60,m=51,x=83000,t=1,v=41500,r=8589934770,g={1,-1381,-87},e={1,-1381,-87},ga={{1,-1381,-87,"Horde Warbringer"},{1,1988,-4812,"Horde Warbringer"},{1,1026,-2111,"Horde Warbringer"},{0,1251,314,"Horde Warbringer"}},ea={{1,-1381,-87,"Horde Warbringer"},{1,1988,-4812,"Horde Warbringer"},{1,1026,-2111,"Horde Warbringer"},{0,1251,314,"Horde Warbringer"}},gn="Horde Warbringer"}
+t[8370]={n="Conquering Arathi Basin",l=29,m=20,x=2400,t=1,v=1200,r=8589934770,ex={8436,8437,8438,8439},g={1,-1381,-87},e={1,-1381,-87},ga={{1,-1381,-87,"Horde Warbringer"},{1,1988,-4812,"Horde Warbringer"},{1,1026,-2111,"Horde Warbringer"},{0,1251,314,"Horde Warbringer"}},ea={{1,-1381,-87,"Horde Warbringer"},{1,1988,-4812,"Horde Warbringer"},{1,1026,-2111,"Horde Warbringer"},{0,1251,314,"Horde Warbringer"}},gn="Horde Warbringer"}
+t[8371]={n="Concerted Efforts",l=60,m=51,x=83000,t=2,v=16600,r=4294967373,g={0,-5050,-1270},e={0,-5050,-1270},ga={{0,-5050,-1270,"Alliance Brigadier General"},{0,-8442,312,"Alliance Brigadier General"},{0,-1231,-2510,"Alliance Brigadier General"},{0,-37,-317,"Alliance Brigadier General"}},ea={{0,-5050,-1270,"Alliance Brigadier General"},{0,-8442,312,"Alliance Brigadier General"},{0,-1231,-2510,"Alliance Brigadier General"},{0,-37,-317,"Alliance Brigadier General"}},gn="Alliance Brigadier General"}
+t[8372]={n="Fight for Warsong Gulch",l=19,m=10,x=1500,t=1,v=750,r=4294967373,ex={8399,8400,8401,8402,8403},g={0,-5050,-1270},e={0,-5050,-1270},ga={{0,-5050,-1270,"Alliance Brigadier General"},{0,-8442,312,"Alliance Brigadier General"},{0,-1231,-2510,"Alliance Brigadier General"},{0,-37,-317,"Alliance Brigadier General"}},ea={{0,-5050,-1270,"Alliance Brigadier General"},{0,-8442,312,"Alliance Brigadier General"},{0,-1231,-2510,"Alliance Brigadier General"},{0,-37,-317,"Alliance Brigadier General"}},gn="Alliance Brigadier General"}
+t[8374]={n="Claiming Arathi Basin",l=29,m=20,x=2400,t=1,v=1200,r=4294967373,ex={8393,8394,8395,8396},g={0,-5050,-1270},e={0,-5050,-1270},ga={{0,-5050,-1270,"Alliance Brigadier General"},{0,-8442,312,"Alliance Brigadier General"},{0,-1231,-2510,"Alliance Brigadier General"},{0,-37,-317,"Alliance Brigadier General"}},ea={{0,-5050,-1270,"Alliance Brigadier General"},{0,-8442,312,"Alliance Brigadier General"},{0,-1231,-2510,"Alliance Brigadier General"},{0,-37,-317,"Alliance Brigadier General"}},gn="Alliance Brigadier General"}
+t[8375]={n="Remember Alterac Valley!",l=60,m=51,x=83000,t=1,v=41500,r=4294967373,g={0,-5050,-1270},e={0,-5050,-1270},ga={{0,-5050,-1270,"Alliance Brigadier General"},{0,-8442,312,"Alliance Brigadier General"},{0,-1231,-2510,"Alliance Brigadier General"},{0,-37,-317,"Alliance Brigadier General"}},ea={{0,-5050,-1270,"Alliance Brigadier General"},{0,-8442,312,"Alliance Brigadier General"},{0,-1231,-2510,"Alliance Brigadier General"},{0,-37,-317,"Alliance Brigadier General"}},gn="Alliance Brigadier General"}
 t[8376]={n="Armaments of War",l=60,m=58,x=66000,t=2,v=10154,r=4294967373,c=2,p={8315},g={1,-6826,807},e={1,-6826,807},gn="Geologist Larksbane",f=36}
 t[8377]={n="Armaments of War",l=60,m=58,x=66000,t=2,v=10154,c=4,p={8315},g={1,-6826,807},e={1,-6826,807},gn="Geologist Larksbane",f=36}
 t[8378]={n="Armaments of War",l=60,m=58,x=66000,t=2,v=10154,c=8,p={8315},g={1,-6826,807},e={1,-6826,807},gn="Geologist Larksbane",f=36}
@@ -3089,40 +3090,40 @@ t[8379]={n="Armaments of War",l=60,m=58,x=66000,t=2,v=10154,c=16,p={8315},g={1,-
 t[8380]={n="Armaments of War",l=60,m=58,x=6600,t=4,v=1015,r=8589934770,c=64,p={8315},g={1,-6826,807},e={1,-6826,807},gn="Geologist Larksbane",f=36}
 t[8381]={n="Armaments of War",l=60,m=58,x=66000,t=2,v=10154,c=384,p={8315},g={1,-6826,807},e={1,-6826,807},gn="Geologist Larksbane",f=36}
 t[8382]={n="Armaments of War",l=60,m=58,x=66000,t=2,v=10154,c=1024,p={8315},g={1,-6826,807},e={1,-6826,807},gn="Geologist Larksbane",f=36}
-t[8393]={n="Claiming Arathi Basin",l=39,m=30,x=3000,t=1,v=1500,r=4294967373,ex={8374,8394,8395,8396},g={0,-5050,-1270},e={0,-5050,-1270},gn="Alliance Brigadier General"}
-t[8394]={n="Claiming Arathi Basin",l=49,m=40,x=4600,t=2,v=2300,r=4294967373,ex={8374,8393,8395,8396},g={0,-5050,-1270},e={0,-5050,-1270},gn="Alliance Brigadier General"}
-t[8395]={n="Claiming Arathi Basin",l=59,m=50,x=64000,t=1,v=32000,r=4294967373,ex={8374,8393,8394,8396},g={0,-5050,-1270},e={0,-5050,-1270},gn="Alliance Brigadier General"}
-t[8396]={n="Claiming Arathi Basin",l=60,m=60,x=66000,t=1,v=33000,r=4294967373,ex={8374,8393,8394,8395},g={0,-5050,-1270},e={0,-5050,-1270},gn="Alliance Brigadier General"}
-t[8399]={n="Fight for Warsong Gulch",l=29,m=20,x=2400,t=1,v=1200,r=4294967373,ex={8372,8400,8401,8402,8403},g={0,-5050,-1270},e={0,-5050,-1270},gn="Alliance Brigadier General"}
-t[8400]={n="Fight for Warsong Gulch",l=39,m=30,x=3000,t=1,v=1500,r=4294967373,ex={8372,8399,8401,8402,8403},g={0,-5050,-1270},e={0,-5050,-1270},gn="Alliance Brigadier General"}
-t[8401]={n="Fight for Warsong Gulch",l=49,m=40,x=4600,t=2,v=2300,r=4294967373,ex={8372,8399,8400,8402,8403},g={0,-5050,-1270},e={0,-5050,-1270},gn="Alliance Brigadier General"}
-t[8402]={n="Fight for Warsong Gulch",l=59,m=50,x=64000,t=1,v=32000,r=4294967373,ex={8372,8399,8400,8401,8403},g={0,-5050,-1270},e={0,-5050,-1270},gn="Alliance Brigadier General"}
-t[8403]={n="Fight for Warsong Gulch",l=60,m=60,x=66000,t=1,v=33000,r=4294967373,ex={8372,8399,8400,8401,8402},g={0,-5050,-1270},e={0,-5050,-1270},gn="Alliance Brigadier General"}
-t[8410]={n="Elemental Mastery",l=52,m=50,x=3800,t=5,v=576,r=8589934770,c=64,ex={8411},g={1,-981,287},e={0,251,-1471},o={1,1616,-4396},gn="Beram Skychaser",en="Bath'rah the Windwatcher",f=21}
+t[8393]={n="Claiming Arathi Basin",l=39,m=30,x=3000,t=1,v=1500,r=4294967373,ex={8374,8394,8395,8396},g={0,-5050,-1270},e={0,-5050,-1270},ga={{0,-5050,-1270,"Alliance Brigadier General"},{0,-8442,312,"Alliance Brigadier General"},{0,-1231,-2510,"Alliance Brigadier General"},{0,-37,-317,"Alliance Brigadier General"}},ea={{0,-5050,-1270,"Alliance Brigadier General"},{0,-8442,312,"Alliance Brigadier General"},{0,-1231,-2510,"Alliance Brigadier General"},{0,-37,-317,"Alliance Brigadier General"}},gn="Alliance Brigadier General"}
+t[8394]={n="Claiming Arathi Basin",l=49,m=40,x=4600,t=2,v=2300,r=4294967373,ex={8374,8393,8395,8396},g={0,-5050,-1270},e={0,-5050,-1270},ga={{0,-5050,-1270,"Alliance Brigadier General"},{0,-8442,312,"Alliance Brigadier General"},{0,-1231,-2510,"Alliance Brigadier General"},{0,-37,-317,"Alliance Brigadier General"}},ea={{0,-5050,-1270,"Alliance Brigadier General"},{0,-8442,312,"Alliance Brigadier General"},{0,-1231,-2510,"Alliance Brigadier General"},{0,-37,-317,"Alliance Brigadier General"}},gn="Alliance Brigadier General"}
+t[8395]={n="Claiming Arathi Basin",l=59,m=50,x=64000,t=1,v=32000,r=4294967373,ex={8374,8393,8394,8396},g={0,-5050,-1270},e={0,-5050,-1270},ga={{0,-5050,-1270,"Alliance Brigadier General"},{0,-8442,312,"Alliance Brigadier General"},{0,-1231,-2510,"Alliance Brigadier General"},{0,-37,-317,"Alliance Brigadier General"}},ea={{0,-5050,-1270,"Alliance Brigadier General"},{0,-8442,312,"Alliance Brigadier General"},{0,-1231,-2510,"Alliance Brigadier General"},{0,-37,-317,"Alliance Brigadier General"}},gn="Alliance Brigadier General"}
+t[8396]={n="Claiming Arathi Basin",l=60,m=60,x=66000,t=1,v=33000,r=4294967373,ex={8374,8393,8394,8395},g={0,-5050,-1270},e={0,-5050,-1270},ga={{0,-5050,-1270,"Alliance Brigadier General"},{0,-8442,312,"Alliance Brigadier General"},{0,-1231,-2510,"Alliance Brigadier General"},{0,-37,-317,"Alliance Brigadier General"}},ea={{0,-5050,-1270,"Alliance Brigadier General"},{0,-8442,312,"Alliance Brigadier General"},{0,-1231,-2510,"Alliance Brigadier General"},{0,-37,-317,"Alliance Brigadier General"}},gn="Alliance Brigadier General"}
+t[8399]={n="Fight for Warsong Gulch",l=29,m=20,x=2400,t=1,v=1200,r=4294967373,ex={8372,8400,8401,8402,8403},g={0,-5050,-1270},e={0,-5050,-1270},ga={{0,-5050,-1270,"Alliance Brigadier General"},{0,-8442,312,"Alliance Brigadier General"},{0,-1231,-2510,"Alliance Brigadier General"},{0,-37,-317,"Alliance Brigadier General"}},ea={{0,-5050,-1270,"Alliance Brigadier General"},{0,-8442,312,"Alliance Brigadier General"},{0,-1231,-2510,"Alliance Brigadier General"},{0,-37,-317,"Alliance Brigadier General"}},gn="Alliance Brigadier General"}
+t[8400]={n="Fight for Warsong Gulch",l=39,m=30,x=3000,t=1,v=1500,r=4294967373,ex={8372,8399,8401,8402,8403},g={0,-5050,-1270},e={0,-5050,-1270},ga={{0,-5050,-1270,"Alliance Brigadier General"},{0,-8442,312,"Alliance Brigadier General"},{0,-1231,-2510,"Alliance Brigadier General"},{0,-37,-317,"Alliance Brigadier General"}},ea={{0,-5050,-1270,"Alliance Brigadier General"},{0,-8442,312,"Alliance Brigadier General"},{0,-1231,-2510,"Alliance Brigadier General"},{0,-37,-317,"Alliance Brigadier General"}},gn="Alliance Brigadier General"}
+t[8401]={n="Fight for Warsong Gulch",l=49,m=40,x=4600,t=2,v=2300,r=4294967373,ex={8372,8399,8400,8402,8403},g={0,-5050,-1270},e={0,-5050,-1270},ga={{0,-5050,-1270,"Alliance Brigadier General"},{0,-8442,312,"Alliance Brigadier General"},{0,-1231,-2510,"Alliance Brigadier General"},{0,-37,-317,"Alliance Brigadier General"}},ea={{0,-5050,-1270,"Alliance Brigadier General"},{0,-8442,312,"Alliance Brigadier General"},{0,-1231,-2510,"Alliance Brigadier General"},{0,-37,-317,"Alliance Brigadier General"}},gn="Alliance Brigadier General"}
+t[8402]={n="Fight for Warsong Gulch",l=59,m=50,x=64000,t=1,v=32000,r=4294967373,ex={8372,8399,8400,8401,8403},g={0,-5050,-1270},e={0,-5050,-1270},ga={{0,-5050,-1270,"Alliance Brigadier General"},{0,-8442,312,"Alliance Brigadier General"},{0,-1231,-2510,"Alliance Brigadier General"},{0,-37,-317,"Alliance Brigadier General"}},ea={{0,-5050,-1270,"Alliance Brigadier General"},{0,-8442,312,"Alliance Brigadier General"},{0,-1231,-2510,"Alliance Brigadier General"},{0,-37,-317,"Alliance Brigadier General"}},gn="Alliance Brigadier General"}
+t[8403]={n="Fight for Warsong Gulch",l=60,m=60,x=66000,t=1,v=33000,r=4294967373,ex={8372,8399,8400,8401,8402},g={0,-5050,-1270},e={0,-5050,-1270},ga={{0,-5050,-1270,"Alliance Brigadier General"},{0,-8442,312,"Alliance Brigadier General"},{0,-1231,-2510,"Alliance Brigadier General"},{0,-37,-317,"Alliance Brigadier General"}},ea={{0,-5050,-1270,"Alliance Brigadier General"},{0,-8442,312,"Alliance Brigadier General"},{0,-1231,-2510,"Alliance Brigadier General"},{0,-37,-317,"Alliance Brigadier General"}},gn="Alliance Brigadier General"}
+t[8410]={n="Elemental Mastery",l=52,m=50,x=3800,t=5,v=576,r=8589934770,c=64,ex={8411},g={1,-981,287},e={0,251,-1471},ga={{1,-981,287,"Beram Skychaser"},{1,1938,-4223,"Sagorne Creststrider"},{0,-10507,-3328,"Haromm"}},o={1,1616,-4396},gn="Beram Skychaser",en="Bath'rah the Windwatcher",f=21}
 t[8411]={n="Mastering the Elements",l=50,m=50,x=15000,t=5,v=1378,r=8589934770,c=64,ex={8410},g={0,251,-1471},e={0,251,-1471},o={1,-7006,1158,1,-6748,1646,1,-7898,1890},gn="Bath'rah the Windwatcher",f=5}
 t[8412]={n="Spirit Totem",l=52,m=50,x=5100,t=4,v=627,r=8589934770,c=64,p={8410,8411},g={0,251,-1471},e={0,251,-1471},o={0,1605,-1017,0,1500,-1129,0,1758,-839},gn="Bath'rah the Windwatcher",f=20}
 t[8413]={n="Da Voodoo",l=52,m=50,x=12524,t=5,v=7590,r=8589934770,c=64,p={8412},g={0,251,-1471},e={0,251,-1471},gn="Bath'rah the Windwatcher",f=21}
 t[8414]={n="Dispelling Evil",l=52,m=50,x=20500,t=2,v=3012,r=5,c=2,p={8415},g={0,958,-1419},e={0,980,-1822},o={0,1981,-4506,0,2067,-4490,0,2952,-2689},gn="Commander Ashlam Valorfist",en="High Priest Thel'danis",f=132}
-t[8415]={n="Chillwind Point",l=52,m=50,x=2000,t=4,v=925,r=5,c=2,g={0,-8578,881},e={0,958,-1419},gn="Lord Grayson Shadowbreaker",en="Commander Ashlam Valorfist",f=132}
+t[8415]={n="Chillwind Point",l=52,m=50,x=2000,t=4,v=925,r=5,c=2,g={0,-8578,881},e={0,958,-1419},ga={{0,-8578,881,"Lord Grayson Shadowbreaker"},{0,-4602,-896,"Brandur Ironhammer"}},gn="Lord Grayson Shadowbreaker",en="Commander Ashlam Valorfist",f=132}
 t[8416]={n="Inert Scourgestones",l=52,m=50,x=10000,t=1,v=18763,r=5,c=2,p={8414},g={0,980,-1822},e={0,958,-1419},gn="High Priest Thel'danis",en="Commander Ashlam Valorfist",f=132}
-t[8417]={n="A Troubled Spirit",l=50,m=50,x=2000,t=1,v=3215,c=1,g={1,-1458,-81},e={0,-10632,-3009},gn="Torm Ragetotem",en="Fallen Hero of the Horde",f=4}
+t[8417]={n="A Troubled Spirit",l=50,m=50,x=2000,t=1,v=3215,c=1,g={1,-1458,-81},e={0,-10632,-3009},ga={{1,-1458,-81,"Torm Ragetotem"},{1,1971,-4808,"Sorek"},{0,1780,423,"Christoph Walker"},{0,-5048,-1270,"Kelv Sternhammer"},{0,-8689,323,"Wu Shen"},{1,9989,2315,"Darnath Bladesinger"}},gn="Torm Ragetotem",en="Fallen Hero of the Horde",f=4}
 t[8418]={n="Forging the Mightstone",l=52,m=50,x=25500,t=5,v=6572,r=5,c=2,p={8416},g={0,958,-1419},e={0,958,-1419},gn="Commander Ashlam Valorfist",f=133}
-t[8419]={n="An Imp's Request",l=52,m=50,x=15000,t=3,v=1997,c=256,ex={8420},g={0,-8980,1041},e={1,5408,-737},o={0,-12227,-2434,0,-12241,-2432},gn="Demisette Cloyce",en="Impsy",f=4}
+t[8419]={n="An Imp's Request",l=52,m=50,x=15000,t=3,v=1997,c=256,ex={8420},g={0,-8980,1041},e={1,5408,-737},ga={{0,-8980,1041,"Demisette Cloyce"},{1,1849,-4360,"Zevrost"},{0,1776,46,"Kaal Soulreaper"},{0,-4599,-1112,"Briarthorn"},{0,-10472,-3339,"Kartosh"}},o={0,-12227,-2434,0,-12241,-2432},gn="Demisette Cloyce",en="Impsy",f=4}
 t[8420]={n="Hot and Itchy",l=52,m=50,x=15000,t=2,v=2464,c=256,ex={8419},g={1,5408,-737},e={1,5408,-737},o={0,-12227,-2434,0,-12241,-2432},gn="Impsy",f=4}
 t[8421]={n="The Wrong Stuff",l=52,m=50,x=20500,t=2,v=3893,c=256,p={8419,8420},g={1,5408,-737},e={1,5408,-737},o={1,6191,-1356,1,5012,-663,1,4863,-694},gn="Impsy",f=4}
 t[8422]={n="Trolls of a Feather",l=52,m=50,x=25500,t=5,v=6572,c=256,p={8421},g={1,5408,-737},e={1,5408,-737},gn="Impsy",f=5}
 t[8423]={n="Warrior Kinship",l=52,m=50,x=20500,t=2,v=7396,c=1,p={8417},g={0,-10632,-3009},e={0,-10632,-3009},o={0,-11820,-2968,0,-11473,-3052,0,-11416,-2818},gn="Fallen Hero of the Horde",f=4}
 t[8424]={n="War on the Shadowsworn",l=52,m=50,x=20500,t=2,v=4013,c=1,p={8423},g={0,-10632,-3009},e={0,-10632,-3009},o={0,-11318,-3414,0,-11245,-3519,0,-11484,-3336},gn="Fallen Hero of the Horde",f=4}
 t[8425]={n="Voodoo Feathers",l=52,m=50,x=25500,t=5,v=6572,c=1,p={8424},g={0,-10632,-3009},e={0,-10632,-3009},gn="Fallen Hero of the Horde",f=5}
-t[8426]={n="Battle of Warsong Gulch",l=29,m=20,x=2400,t=1,v=1200,r=8589934770,ex={8368,8427,8428,8429,8430},g={1,-1381,-87},e={1,-1381,-87},gn="Horde Warbringer"}
-t[8427]={n="Battle of Warsong Gulch",l=39,m=30,x=3000,t=1,v=1500,r=8589934770,ex={8368,8426,8428,8429,8430},g={1,-1381,-87},e={1,-1381,-87},gn="Horde Warbringer"}
-t[8428]={n="Battle of Warsong Gulch",l=49,m=40,x=4600,t=2,v=2300,r=8589934770,ex={8368,8426,8427,8429,8430},g={1,-1381,-87},e={1,-1381,-87},gn="Horde Warbringer"}
-t[8429]={n="Battle of Warsong Gulch",l=59,m=50,x=64000,t=1,v=32000,r=8589934770,ex={8368,8426,8427,8428,8430},g={1,-1381,-87},e={1,-1381,-87},gn="Horde Warbringer"}
-t[8430]={n="Battle of Warsong Gulch",l=60,m=60,x=66000,t=1,v=33000,r=8589934770,ex={8368,8426,8427,8428,8429},g={1,-1381,-87},e={1,-1381,-87},gn="Horde Warbringer"}
-t[8436]={n="Conquering Arathi Basin",l=39,m=30,x=3000,t=1,v=1500,r=8589934770,ex={8370,8437,8438,8439},g={1,-1381,-87},e={1,-1381,-87},gn="Horde Warbringer"}
-t[8437]={n="Conquering Arathi Basin",l=49,m=40,x=4600,t=1,v=2300,r=8589934770,ex={8370,8436,8438,8439},g={1,-1381,-87},e={1,-1381,-87},gn="Horde Warbringer"}
-t[8438]={n="Conquering Arathi Basin",l=59,m=50,x=64000,t=1,v=32000,r=8589934770,ex={8370,8436,8437,8439},g={1,-1381,-87},e={1,-1381,-87},gn="Horde Warbringer"}
-t[8439]={n="Conquering Arathi Basin",l=60,m=60,x=66000,t=1,v=33000,r=8589934770,ex={8370,8436,8437,8438},g={1,-1381,-87},e={1,-1381,-87},gn="Horde Warbringer"}
+t[8426]={n="Battle of Warsong Gulch",l=29,m=20,x=2400,t=1,v=1200,r=8589934770,ex={8368,8427,8428,8429,8430},g={1,-1381,-87},e={1,-1381,-87},ga={{1,-1381,-87,"Horde Warbringer"},{1,1988,-4812,"Horde Warbringer"},{1,1026,-2111,"Horde Warbringer"},{0,1251,314,"Horde Warbringer"}},ea={{1,-1381,-87,"Horde Warbringer"},{1,1988,-4812,"Horde Warbringer"},{1,1026,-2111,"Horde Warbringer"},{0,1251,314,"Horde Warbringer"}},gn="Horde Warbringer"}
+t[8427]={n="Battle of Warsong Gulch",l=39,m=30,x=3000,t=1,v=1500,r=8589934770,ex={8368,8426,8428,8429,8430},g={1,-1381,-87},e={1,-1381,-87},ga={{1,-1381,-87,"Horde Warbringer"},{1,1988,-4812,"Horde Warbringer"},{1,1026,-2111,"Horde Warbringer"},{0,1251,314,"Horde Warbringer"}},ea={{1,-1381,-87,"Horde Warbringer"},{1,1988,-4812,"Horde Warbringer"},{1,1026,-2111,"Horde Warbringer"},{0,1251,314,"Horde Warbringer"}},gn="Horde Warbringer"}
+t[8428]={n="Battle of Warsong Gulch",l=49,m=40,x=4600,t=2,v=2300,r=8589934770,ex={8368,8426,8427,8429,8430},g={1,-1381,-87},e={1,-1381,-87},ga={{1,-1381,-87,"Horde Warbringer"},{1,1988,-4812,"Horde Warbringer"},{1,1026,-2111,"Horde Warbringer"},{0,1251,314,"Horde Warbringer"}},ea={{1,-1381,-87,"Horde Warbringer"},{1,1988,-4812,"Horde Warbringer"},{1,1026,-2111,"Horde Warbringer"},{0,1251,314,"Horde Warbringer"}},gn="Horde Warbringer"}
+t[8429]={n="Battle of Warsong Gulch",l=59,m=50,x=64000,t=1,v=32000,r=8589934770,ex={8368,8426,8427,8428,8430},g={1,-1381,-87},e={1,-1381,-87},ga={{1,-1381,-87,"Horde Warbringer"},{1,1988,-4812,"Horde Warbringer"},{1,1026,-2111,"Horde Warbringer"},{0,1251,314,"Horde Warbringer"}},ea={{1,-1381,-87,"Horde Warbringer"},{1,1988,-4812,"Horde Warbringer"},{1,1026,-2111,"Horde Warbringer"},{0,1251,314,"Horde Warbringer"}},gn="Horde Warbringer"}
+t[8430]={n="Battle of Warsong Gulch",l=60,m=60,x=66000,t=1,v=33000,r=8589934770,ex={8368,8426,8427,8428,8429},g={1,-1381,-87},e={1,-1381,-87},ga={{1,-1381,-87,"Horde Warbringer"},{1,1988,-4812,"Horde Warbringer"},{1,1026,-2111,"Horde Warbringer"},{0,1251,314,"Horde Warbringer"}},ea={{1,-1381,-87,"Horde Warbringer"},{1,1988,-4812,"Horde Warbringer"},{1,1026,-2111,"Horde Warbringer"},{0,1251,314,"Horde Warbringer"}},gn="Horde Warbringer"}
+t[8436]={n="Conquering Arathi Basin",l=39,m=30,x=3000,t=1,v=1500,r=8589934770,ex={8370,8437,8438,8439},g={1,-1381,-87},e={1,-1381,-87},ga={{1,-1381,-87,"Horde Warbringer"},{1,1988,-4812,"Horde Warbringer"},{1,1026,-2111,"Horde Warbringer"},{0,1251,314,"Horde Warbringer"}},ea={{1,-1381,-87,"Horde Warbringer"},{1,1988,-4812,"Horde Warbringer"},{1,1026,-2111,"Horde Warbringer"},{0,1251,314,"Horde Warbringer"}},gn="Horde Warbringer"}
+t[8437]={n="Conquering Arathi Basin",l=49,m=40,x=4600,t=1,v=2300,r=8589934770,ex={8370,8436,8438,8439},g={1,-1381,-87},e={1,-1381,-87},ga={{1,-1381,-87,"Horde Warbringer"},{1,1988,-4812,"Horde Warbringer"},{1,1026,-2111,"Horde Warbringer"},{0,1251,314,"Horde Warbringer"}},ea={{1,-1381,-87,"Horde Warbringer"},{1,1988,-4812,"Horde Warbringer"},{1,1026,-2111,"Horde Warbringer"},{0,1251,314,"Horde Warbringer"}},gn="Horde Warbringer"}
+t[8438]={n="Conquering Arathi Basin",l=59,m=50,x=64000,t=1,v=32000,r=8589934770,ex={8370,8436,8437,8439},g={1,-1381,-87},e={1,-1381,-87},ga={{1,-1381,-87,"Horde Warbringer"},{1,1988,-4812,"Horde Warbringer"},{1,1026,-2111,"Horde Warbringer"},{0,1251,314,"Horde Warbringer"}},ea={{1,-1381,-87,"Horde Warbringer"},{1,1988,-4812,"Horde Warbringer"},{1,1026,-2111,"Horde Warbringer"},{0,1251,314,"Horde Warbringer"}},gn="Horde Warbringer"}
+t[8439]={n="Conquering Arathi Basin",l=60,m=60,x=66000,t=1,v=33000,r=8589934770,ex={8370,8436,8437,8438},g={1,-1381,-87},e={1,-1381,-87},ga={{1,-1381,-87,"Horde Warbringer"},{1,1988,-4812,"Horde Warbringer"},{1,1026,-2111,"Horde Warbringer"},{0,1251,314,"Horde Warbringer"}},ea={{1,-1381,-87,"Horde Warbringer"},{1,1988,-4812,"Horde Warbringer"},{1,1026,-2111,"Horde Warbringer"},{0,1251,314,"Horde Warbringer"}},gn="Horde Warbringer"}
 t[8460]={n="Timbermaw Ally",l=48,m=45,x=4400,t=3,v=756,g={1,3875,-1287},e={1,3875,-1287},o={1,3653,-1157,1,3564,-1127,1,3672,-1021},gn="Grazle"}
 t[8461]={n="Deadwood of the North",l=55,m=45,x=56500,t=2,v=10319,g={1,6822,-2083},e={1,6822,-2083},o={1,6789,-1978,1,6674,-1976,1,6891,-1848},gn="Nafien"}
 t[8462]={n="Speak to Nafien",l=55,m=45,x=5500,t=4,v=1131,p={8460},g={1,3875,-1287},e={1,6822,-2083},gn="Grazle",en="Nafien"}
@@ -3143,13 +3144,13 @@ t[8555]={n="The Charge of the Dragonflights",l=60,m=60,x=650,t=2,v=17013,p={8519
 t[8556]={n="Signet of Unyielding Strength",l=60,m=60,x=66000,t=5,v=1957,c=1,g={1,-6845,724},e={1,-6845,724},o={1,-8132,1525},gn="Windcaller Yessendra",f=5}
 t[8557]={n="Drape of Unyielding Strength",l=60,m=60,x=66000,t=5,v=2007,c=1,g={1,-6877,735},e={1,-6877,735},o={1,-8132,1525},gn="Keyl Swiftclaw",f=5}
 t[8558]={n="Sickle of Unyielding Strength",l=60,m=60,x=66000,t=5,v=2346,c=1,g={1,-6863,756},e={1,-6863,756},gn="Warden Haro",f=5}
-t[8565]={n="Past Victories in Arathi",l=1,m=1,x=0,t=4,v=0,r=4294967373,g={0,-5050,-1270},e={0,-5050,-1270},gn="Alliance Brigadier General"}
-t[8566]={n="Past Victories in Arathi",l=1,m=1,x=0,t=4,v=0,r=8589934770,g={1,-1381,-87},e={1,-1381,-87},gn="Horde Warbringer"}
-t[8567]={n="Past Victories in Warsong Gulch",l=1,m=1,x=0,t=4,v=0,r=4294967373,g={0,-5050,-1270},e={0,-5050,-1270},gn="Alliance Brigadier General"}
-t[8568]={n="Past Victories in Warsong Gulch",l=1,m=1,x=0,t=4,v=0,r=8589934770,g={1,-1381,-87},e={1,-1381,-87},gn="Horde Warbringer"}
-t[8569]={n="Past Efforts in Warsong Gulch",l=1,m=1,x=0,t=4,v=0,r=4294967373,g={0,-5050,-1270},e={0,-5050,-1270},gn="Alliance Brigadier General"}
-t[8570]={n="Past Efforts in Warsong Gulch",l=1,m=1,x=0,t=4,v=0,r=8589934770,g={1,-1381,-87},e={1,-1381,-87},gn="Horde Warbringer"}
-t[8575]={n="Azuregos's Magical Ledger",l=60,m=60,x=66000,t=2,v=6791,p={8555},g={1,2531,-6260},e={1,-6730,-4720},gn="Spirit of Azuregos",en="Narain Soothfancy"}
+t[8565]={n="Past Victories in Arathi",l=1,m=1,x=0,t=4,v=0,r=4294967373,g={0,-5050,-1270},e={0,-5050,-1270},ga={{0,-5050,-1270,"Alliance Brigadier General"},{0,-8442,312,"Alliance Brigadier General"},{0,-1231,-2510,"Alliance Brigadier General"},{0,-37,-317,"Alliance Brigadier General"}},ea={{0,-5050,-1270,"Alliance Brigadier General"},{0,-8442,312,"Alliance Brigadier General"},{0,-1231,-2510,"Alliance Brigadier General"},{0,-37,-317,"Alliance Brigadier General"}},gn="Alliance Brigadier General"}
+t[8566]={n="Past Victories in Arathi",l=1,m=1,x=0,t=4,v=0,r=8589934770,g={1,-1381,-87},e={1,-1381,-87},ga={{1,-1381,-87,"Horde Warbringer"},{1,1988,-4812,"Horde Warbringer"},{1,1026,-2111,"Horde Warbringer"},{0,1251,314,"Horde Warbringer"}},ea={{1,-1381,-87,"Horde Warbringer"},{1,1988,-4812,"Horde Warbringer"},{1,1026,-2111,"Horde Warbringer"},{0,1251,314,"Horde Warbringer"}},gn="Horde Warbringer"}
+t[8567]={n="Past Victories in Warsong Gulch",l=1,m=1,x=0,t=4,v=0,r=4294967373,g={0,-5050,-1270},e={0,-5050,-1270},ga={{0,-5050,-1270,"Alliance Brigadier General"},{0,-8442,312,"Alliance Brigadier General"},{0,-1231,-2510,"Alliance Brigadier General"},{0,-37,-317,"Alliance Brigadier General"}},ea={{0,-5050,-1270,"Alliance Brigadier General"},{0,-8442,312,"Alliance Brigadier General"},{0,-1231,-2510,"Alliance Brigadier General"},{0,-37,-317,"Alliance Brigadier General"}},gn="Alliance Brigadier General"}
+t[8568]={n="Past Victories in Warsong Gulch",l=1,m=1,x=0,t=4,v=0,r=8589934770,g={1,-1381,-87},e={1,-1381,-87},ga={{1,-1381,-87,"Horde Warbringer"},{1,1988,-4812,"Horde Warbringer"},{1,1026,-2111,"Horde Warbringer"},{0,1251,314,"Horde Warbringer"}},ea={{1,-1381,-87,"Horde Warbringer"},{1,1988,-4812,"Horde Warbringer"},{1,1026,-2111,"Horde Warbringer"},{0,1251,314,"Horde Warbringer"}},gn="Horde Warbringer"}
+t[8569]={n="Past Efforts in Warsong Gulch",l=1,m=1,x=0,t=4,v=0,r=4294967373,g={0,-5050,-1270},e={0,-5050,-1270},ga={{0,-5050,-1270,"Alliance Brigadier General"},{0,-8442,312,"Alliance Brigadier General"},{0,-1231,-2510,"Alliance Brigadier General"},{0,-37,-317,"Alliance Brigadier General"}},ea={{0,-5050,-1270,"Alliance Brigadier General"},{0,-8442,312,"Alliance Brigadier General"},{0,-1231,-2510,"Alliance Brigadier General"},{0,-37,-317,"Alliance Brigadier General"}},gn="Alliance Brigadier General"}
+t[8570]={n="Past Efforts in Warsong Gulch",l=1,m=1,x=0,t=4,v=0,r=8589934770,g={1,-1381,-87},e={1,-1381,-87},ga={{1,-1381,-87,"Horde Warbringer"},{1,1988,-4812,"Horde Warbringer"},{1,1026,-2111,"Horde Warbringer"},{0,1251,314,"Horde Warbringer"}},ea={{1,-1381,-87,"Horde Warbringer"},{1,1988,-4812,"Horde Warbringer"},{1,1026,-2111,"Horde Warbringer"},{0,1251,314,"Horde Warbringer"}},gn="Horde Warbringer"}
+t[8575]={n="Azuregos's Magical Ledger",l=60,m=60,x=66000,t=2,v=6791,p={8555},g={1,2531,-6260},e={1,-6730,-4720},ga={{1,2531,-6260,"Spirit of Azuregos"},{1,2578,-5964,"Spirit of Azuregos"}},gn="Spirit of Azuregos",en="Narain Soothfancy"}
 t[8576]={n="Translating the Ledger",l=60,m=60,x=650,t=2,v=11278,p={8575},g={1,-6730,-4720},e={1,-6730,-4720},gn="Narain Soothfancy",f=32}
 t[8577]={n="Stewvul, Ex-B.F.F.",l=60,m=60,x=66000,t=2,v=17185,p={8576},g={1,-6730,-4720},e={0,-760,1510},gn="Narain Soothfancy",en="Inconspicuous Crate"}
 t[8578]={n="Scrying Goggles? No Problem!",l=60,m=60,x=8300,t=5,v=2388,p={8577},g={0,-760,1510},e={1,-6730,-4720},gn="Inconspicuous Crate",en="Narain Soothfancy",f=1}
@@ -3280,7 +3281,7 @@ t[8956]={n="Anthion's Parting Words",l=60,m=58,x=99500,t=5,v=5956,r=4294967373,c
 t[8957]={n="Anthion's Parting Words",l=60,m=58,x=9950,t=5,v=4092,r=8589934770,c=64,p={9015},g={0,3357,-3380},e={1,1916,-4171},gn="Anthion Harmon",en="Mokvar",f=5}
 t[8958]={n="Anthion's Parting Words",l=60,m=58,x=9950,t=5,v=2816,r=4294967373,c=256,p={9015},g={0,3357,-3380},e={0,-4847,-1058},gn="Anthion Harmon",en="Deliana",f=5}
 t[8959]={n="Anthion's Parting Words",l=60,m=58,x=99500,t=5,v=5874,r=4294967373,c=1,p={9015},g={0,3357,-3380},e={0,-4847,-1058},gn="Anthion Harmon",en="Deliana",f=5}
-t[8960]={n="Bodley's Unfortunate Fate",l=60,m=58,x=16500,t=1,v=43164,r=4294967373,p={8951,8952,8953,8954,8955,8956,8958,8959},g={0,-4847,-1058},e={0,-7536,-1211},gn="Deliana",en="Bodley"}
+t[8960]={n="Bodley's Unfortunate Fate",l=60,m=58,x=16500,t=1,v=43164,r=4294967373,p={8951,8952,8953,8954,8955,8956,8958,8959},g={0,-4847,-1058},e={0,-7536,-1211},ga={{0,-4847,-1058,"Deliana"},{1,1916,-4172,"Mokvar"}},gn="Deliana",en="Bodley"}
 t[8961]={n="Three Kings of Flame",l=60,m=58,x=66000,t=5,v=36769,p={8960,9032},g={0,-7536,-1211},e={0,-7536,-1211},o={1,-6999,1228,1,-6716,1677,1,-7928,1938},gn="Bodley",f=1}
 t[8962]={n="Components of Importance",l=60,m=58,x=66000,t=1,v=30962,p={8961},ex={8963,8964,8965},g={0,-7536,-1211},e={0,-7536,-1211},o={1,-7752,417,1,-8198,666,1,-7979,420},gn="Bodley"}
 t[8963]={n="Components of Importance",l=60,m=58,x=6600,t=1,v=35385,p={8961},ex={8962,8964,8965},g={0,-7536,-1211},e={0,-7536,-1211},o={1,5121,-4854,1,5333,-4630,1,5259,-4837},gn="Bodley"}
@@ -3343,7 +3344,7 @@ t[9033]={n="Echoes of War",l=60,m=60,x=66000,t=5,v=5565,p={9121,9122,9123},g={0,
 t[9051]={n="Toxic Test",l=52,m=50,x=20500,t=3,v=1713,c=1024,p={9052},g={1,-7840,-2117},e={1,-7840,-2117},o={1,-6544,-750,1,-6574,-1591,1,-6878,-646},gn="Torwa Pathfinder",f=6}
 t[9052]={n="Bloodpetal Poison",l=52,m=50,x=20500,t=2,v=7801,c=1024,p={9063},g={1,-7840,-2117},e={1,-7840,-2117},o={1,-7524,-2194,1,-7973,-1089,1,-6378,-1547},gn="Torwa Pathfinder",f=4}
 t[9053]={n="A Better Ingredient",l=52,m=50,x=25500,t=5,v=15676,c=1024,p={9051},g={1,-7840,-2117},e={1,-7840,-2117},gn="Torwa Pathfinder",f=5}
-t[9063]={n="Torwa Pathfinder",l=52,m=50,x=2000,t=3,v=1431,c=1024,g={1,-1039,-282},e={1,-7840,-2117},gn="Turak Runetotem",en="Torwa Pathfinder",f=4}
+t[9063]={n="Torwa Pathfinder",l=52,m=50,x=2000,t=3,v=1431,c=1024,g={1,-1039,-282},e={1,-7840,-2117},ga={{1,-1039,-282,"Turak Runetotem"},{1,10179,2564,"Mathrengyl Bearwalker"},{0,-8742,1096,"Theridran"},{1,7867,-2594,"Loganaar"},{1,-4326,161,"Jannos Lighthoof"},{1,6193,-1919,"Golhine the Hooded"}},gn="Turak Runetotem",en="Torwa Pathfinder",f=4}
 t[9120]={n="The Fall of Kel'Thuzad",l=60,m=60,x=99500,t=2,v=15308,p={9121,9122,9123},e={0,2299,-5339},en="Father Inigo Montoy",si="The Phylactery of Kel'Thuzad",f=32}
 t[9121]={n="The Dread Citadel - Naxxramas",l=60,m=60,x=11220,t=5,v=3945,ex={9122,9123},g={0,2296,-5341},e={0,2296,-5341},o={1,-8316,690,1,-7600,1750,1,-7507,1394},gn="Archmage Angela Dosantos",f=9}
 t[9122]={n="The Dread Citadel - Naxxramas",l=60,m=60,x=11220,t=5,v=4669,ex={9121,9123},g={0,2296,-5341},e={0,2296,-5341},o={1,-8316,690,1,-7600,1750,1,-7507,1394},gn="Archmage Angela Dosantos",f=9}
@@ -3392,7 +3393,7 @@ t[9665]={n="Bolstering Our Defenses",l=60,m=55,x=66000,t=2,v=7710,r=8589934770,g
 t[65593]={n="Hearts of the Lovers",l=20,m=20,x=1980,t=3,v=177,r=8589934770,p={1472},ex={1507},g={0,1783,60},e={0,1712,57},o={0,-178,866,0,-138,811,1,-962,-3589},gn="Godrick Farsan",en="Carendin Halgar",f=8}
 t[65597]={n="The Binding",l=20,m=20,x=1980,t=1,v=921,r=8589934770,c=256,p={65593},ex={1507},g={0,1712,57},e={0,1712,57},o={0,1720,55,1,1804,-4389,0,-8973,1042},gn="Carendin Halgar",f=12}
 t[65601]={n="Love Hurts",l=20,m=20,x=1980,t=2,v=543,r=8589934770,p={1507},ex={1472},g={1,1840,-4341},e={1,1807,-4573},gn="Cazul",en="Magar",f=40}
-t[65602]={n="What Is Love?",l=20,m=20,x=1980,t=4,v=148,r=4294967373,p={1716},g={1,-2245,-2374},e={0,-8983,1042},o={1,3816,163},gn="Takar the Seer",en="Gakin the Darkbinder",f=8}
+t[65602]={n="What Is Love?",l=20,m=20,x=1980,t=4,v=148,r=4294967373,p={1716},g={1,-2245,-2374},e={0,-8983,1042},ga={{1,-2245,-2374,"Takar the Seer"},{0,-8983,1042,"Gakin the Darkbinder"}},o={1,3816,163},gn="Takar the Seer",en="Gakin the Darkbinder",f=8}
 t[65603]={n="The Binding",l=20,m=20,x=1980,t=1,v=920,r=4294967373,c=256,p={65602},g={0,-8983,1042},e={0,-8983,1042},o={0,1724,58,0,-8973,1042,1,1804,-4389},gn="Gakin the Darkbinder",f=12}
 t[65604]={n="The Binding",l=20,m=20,x=1980,t=1,v=870,r=8589934770,c=256,p={65610},ex={1472},g={1,1850,-4357},e={1,1850,-4357},o={0,1724,58,1,1805,-4384,0,-8973,1042},gn="Gan'rul Bloodeye",f=12}
 t[65610]={n="Wish You Were Here",l=27,m=20,x=3088,t=3,v=378,r=8589934770,p={65601},ex={1472},g={1,1807,-4573},e={1,1850,-4357},o={1,1642,-1729,1,1597,-2118,1,1494,-2131},gn="Magar",en="Gan'rul Bloodeye",f=8}
@@ -3417,23 +3418,23 @@ t[78823]={n="Terror of the Desert Skies",l=40,m=26,x=5720,t=3,v=670,e={0,-11629,
 t[78830]={n="Terror of the Desert Skies",l=40,m=26,x=5720,t=4,v=282,p={78823},g={0,-11629,-55},e={0,-11629,-55},o={0,-7021,-2631,0,-6987,-2670},gn="Hemet Nesingwary",f=8}
 t[78916]={n="The Heart of the Void",l=25,m=25,x=2750,t=2,v=423,r=4294967373,e={1,10066,2344},en="Dawnwatcher Selgorm",f=40}
 t[78917]={n="The Heart of the Void",l=25,m=25,x=2750,t=2,v=423,r=8589934770,e={1,-1088,-225},en="Bashana Runetotem",f=40}
-t[79007]={n="... and that note you found",l=22,m=14,x=2274,t=2,v=628,r=8589934770,g={1,-3380,-2079},e={0,-10583,1708},gn="Burned-Out Remains",f=40}
-t[79008]={n="... and that note you found",l=22,m=14,x=2274,t=2,v=628,r=4294967373,g={0,-10583,1708},e={1,-3380,-2079},gn="Burned-Out Remains",f=40}
-t[79090]={n="Repelling Invaders",l=60,m=18,x=11220,t=4,v=1726,r=4294967373,e={1,1967,-1760},en="Felore Moonray",si="Warsong Outrider Mark",f=40}
-t[79098]={n="Clear the Forest!",l=60,m=18,x=11220,t=4,v=1726,r=8589934770,e={1,2121,-480},en="Kazragore",f=40}
-t[79192]={n="Stepping Stones",l=24,m=14,x=2587,t=2,v=538,p={79007,79008},g={1,-3374,-2079},e={1,1204,1253},gn="Nailed Plank",en="Pocket Litter",f=40}
+t[79007]={n="... and that note you found",l=22,m=14,x=2274,t=2,v=628,r=8589934770,g={1,-3380,-2079},e={0,-10583,1708},ga={{1,-3380,-2079,"Burned-Out Remains"},{0,-10585,1708,"Nailed Plank"}},gn="Burned-Out Remains",f=40}
+t[79008]={n="... and that note you found",l=22,m=14,x=2274,t=2,v=628,r=4294967373,g={0,-10583,1708},e={1,-3380,-2079},ga={{0,-10583,1708,"Burned-Out Remains"},{1,-3374,-2079,"Nailed Plank"}},gn="Burned-Out Remains",f=40}
+t[79090]={n="Repelling Invaders",l=60,m=18,x=11220,t=4,v=1726,r=4294967373,e={1,1967,-1760},ea={{1,1948,-1760,"Felore Moonray"},{1,2766,-422,"Felore Moonray"}},en="Felore Moonray",si="Warsong Outrider Mark",f=40}
+t[79098]={n="Clear the Forest!",l=60,m=18,x=11220,t=4,v=1726,r=8589934770,e={1,2121,-480},ea={{1,2090,-561,"Kazragore"},{1,2351,-2567,"Kazragore"}},en="Kazragore",f=40}
+t[79192]={n="Stepping Stones",l=24,m=14,x=2587,t=2,v=538,p={79007,79008},g={1,-3374,-2079},e={1,1204,1253},ga={{1,-3374,-2079,"Nailed Plank"},{0,-10585,1708,"Nailed Plank"}},gn="Nailed Plank",en="Pocket Litter",f=40}
 t[79229]={n="Highway Robbery",l=40,m=30,x=5720,t=2,v=1429,g={1,-1185,2098},e={1,-717,1431},gn="Extinguished Campfire",en="Bibbly F'utzbuckle",f=40}
 t[79235]={n="On the Lam",l=40,m=30,x=5720,t=2,v=1373,p={79229},g={1,-717,1431},e={0,-14457,498},gn="Bibbly F'utzbuckle",en="Tokal",f=40}
 t[79236]={n="Cherry for Your Thoughts?",l=40,m=30,x=5720,t=1,v=4004,p={79235},g={0,-14457,498},e={0,-14457,498},gn="Tokal",f=8}
 t[79242]={n="No Honor Among Thieves",l=40,m=30,x=5720,t=4,v=324,p={79236},g={0,-14457,498},e={0,-1797,-4258},gn="Tokal",en="Illari's Loot Cache",f=40}
-t[79358]={n="Storm, Earth, and Fire",l=43,m=30,x=6432,t=4,v=490,r=4294967373,p={96264},g={0,-796,-3019},e={1,-5484,-2463},o={1,-2585,-4018,1,-2679,-4268,0,-9937,-3662},gn="Veyric Thunderhame",en="Rau Cliffrunner",f=8}
-t[79360]={n="Elemental Aid",l=33,m=30,x=4210,t=5,v=2622,r=8589934770,p={1531,1532,96136},g={1,-5484,-2463},e={1,-5484,-2463},gn="Rau Cliffrunner",f=9}
-t[79361]={n="Storm, Earth, and Fire",l=43,m=30,x=6432,t=3,v=504,r=8589934770,p={79364},g={1,-5218,-2789},e={1,-5218,-2789},o={1,-2585,-4018,1,-2679,-4268,0,-9937,-3662},gn="Prate Cloudseer",f=8}
-t[79362]={n="Grant's Shield",l=25,m=18,x=2750,t=4,v=133,r=162,g={0,251,-1471},e={0,-10574,-1127},o={0,-10488,208,0,-10495,414,0,-10374,408},gn="Bath'rah the Windwatcher",en="Sirra Von'Indi",f=136}
-t[79363]={n="Silvia's Sword",l=27,m=18,x=3088,t=4,v=136,r=162,g={0,251,-1471},e={0,-10574,-1127},o={0,-11017,264,0,-11014,199,0,-11108,-509},gn="Bath'rah the Windwatcher",en="Sirra Von'Indi",f=136}
-t[79364]={n="Eyes on the Sky",l=33,m=30,x=4210,t=2,v=1297,r=8589934770,p={79360},ex={98338},g={1,-5484,-2463},e={1,-5218,-2789},gn="Rau Cliffrunner",en="Prate Cloudseer",f=40}
+t[79358]={n="Storm, Earth, and Fire",l=43,m=30,x=6432,t=4,v=490,r=4294967373,p={96264},g={0,-796,-3019},e={1,-5484,-2463},ea={{1,-5484,-2463,"Rau Cliffrunner"},{0,-796,-3019,"Veyric Thunderhame"}},o={1,-2585,-4018,1,-2679,-4268,0,-9937,-3662},gn="Veyric Thunderhame",en="Rau Cliffrunner",f=8}
+t[79360]={n="Elemental Aid",l=33,m=30,x=4210,t=5,v=2622,r=8589934770,p={1531,1532,96136},g={1,-5484,-2463},e={1,-5484,-2463},ga={{1,-5484,-2463,"Rau Cliffrunner"},{1,-5218,-2789,"Prate Cloudseer"}},ea={{1,-5484,-2463,"Rau Cliffrunner"},{0,251,-1471,"Bath'rah the Windwatcher"}},gn="Rau Cliffrunner",f=9}
+t[79361]={n="Storm, Earth, and Fire",l=43,m=30,x=6432,t=3,v=504,r=8589934770,p={79364},g={1,-5218,-2789},e={1,-5218,-2789},ga={{1,-5218,-2789,"Prate Cloudseer"},{0,251,-1471,"Bath'rah the Windwatcher"}},ea={{1,-5218,-2789,"Prate Cloudseer"},{0,251,-1471,"Bath'rah the Windwatcher"}},o={1,-2585,-4018,1,-2679,-4268,0,-9937,-3662},gn="Prate Cloudseer",f=8}
+t[79362]={n="Grant's Shield",l=25,m=18,x=2750,t=4,v=133,r=162,g={0,251,-1471},e={0,-10574,-1127},ga={{0,251,-1471,"Bath'rah the Windwatcher"},{0,-10574,-1127,"Sirra Von'Indi"}},ea={{0,-10574,-1127,"Sirra Von'Indi"},{0,251,-1471,"Bath'rah the Windwatcher"}},o={0,-10488,208,0,-10495,414,0,-10374,408},gn="Bath'rah the Windwatcher",en="Sirra Von'Indi",f=136}
+t[79363]={n="Silvia's Sword",l=27,m=18,x=3088,t=4,v=136,r=162,g={0,251,-1471},e={0,-10574,-1127},ga={{0,251,-1471,"Bath'rah the Windwatcher"},{0,-10574,-1127,"Sirra Von'Indi"}},ea={{0,-10574,-1127,"Sirra Von'Indi"},{0,251,-1471,"Bath'rah the Windwatcher"}},o={0,-11017,264,0,-11014,199,0,-11108,-509},gn="Bath'rah the Windwatcher",en="Sirra Von'Indi",f=136}
+t[79364]={n="Eyes on the Sky",l=33,m=30,x=4210,t=2,v=1297,r=8589934770,p={79360},ex={98338},g={1,-5484,-2463},e={1,-5218,-2789},ga={{1,-5484,-2463,"Rau Cliffrunner"},{0,251,-1471,"Bath'rah the Windwatcher"}},ea={{1,-5218,-2789,"Prate Cloudseer"},{0,251,-1471,"Bath'rah the Windwatcher"}},gn="Rau Cliffrunner",en="Prate Cloudseer",f=40}
 t[79365]={n="With Wind Beneath Your Wings",l=40,m=30,x=5720,t=2,v=880,r=34,g={0,251,-1471},e={1,-5484,-2463},gn="Bath'rah the Windwatcher",en="Rau Cliffrunner",f=168}
-t[79366]={n="Heed My Call",l=40,m=30,x=5720,t=1,v=2032,r=8589934770,p={79361},ex={96135},g={1,-5484,-2463},e={1,-5484,-2463},o={1,-5220,-1996,1,-5095,-2082,1,-4991,-1994},gn="Rau Cliffrunner",f=8}
+t[79366]={n="Heed My Call",l=40,m=30,x=5720,t=1,v=2032,r=8589934770,p={79361},ex={96135},g={1,-5484,-2463},e={1,-5484,-2463},ga={{1,-5484,-2463,"Rau Cliffrunner"},{1,-5218,-2789,"Prate Cloudseer"}},o={1,-5220,-1996,1,-5095,-2082,1,-4991,-1994},gn="Rau Cliffrunner",f=8}
 t[79442]={n="The Tempest's Weapons",l=40,m=30,x=5720,t=2,v=880,r=8589934770,p={79366,96135},ex={96016},g={1,-5484,-2463},e={0,251,-1471},gn="Rau Cliffrunner",en="Bath'rah the Windwatcher",f=40}
 t[79624]={n="Anyone Can Cook",l=40,m=32,x=5720,t=1,v=1571,e={0,-1924,-2944},o={0,-1748,-1611,0,-1764,-1527,0,-1726,-1706},en="Skonk",si="Illegible Recipe",f=8}
 t[79677]={n="A Quick Grocery Run",l=40,m=26,x=5720,t=3,v=507,p={79624},g={0,-1924,-2944},e={0,-1924,-2944},o={0,-301,-1630,0,-315,-1485,0,-270,-1409},gn="Skonk",f=8}
@@ -3443,9 +3444,9 @@ t[79939]={n="The Broken Hammer",l=40,m=35,x=5720,t=2,v=1232,r=4294967373,g={1,-2
 t[79940]={n="A Lost Brother",l=40,m=35,x=5720,t=2,v=880,r=5,p={79939},g={0,-8564,881},e={0,-8564,881},gn="Katherine the Pure",f=168}
 t[79945]={n="Orders from the Grand Crusader",l=40,m=35,x=5720,t=2,v=1232,r=4294967373,e={0,-8564,881},en="Katherine the Pure",f=40}
 t[79946]={n="A Brother In Need",l=40,m=35,x=5720,t=2,v=880,r=5,p={79945},g={0,-8564,881},gn="Katherine the Pure",en="Aeonas",f=168}
-t[79953]={n="A Ludite's Guide to Caring for Your Demonic Pet",l=35,m=1,x=4620,t=1,v=2706,g={0,1667,169},e={0,1667,169},gn="Owen Thadd",f=8}
+t[79953]={n="A Ludite's Guide to Caring for Your Demonic Pet",l=35,m=1,x=4620,t=1,v=2706,g={0,1667,169},e={0,1667,169},ga={{0,1667,169,"Owen Thadd"},{0,-8998,873,"Garion Wendell"},{0,-9965,-3634,"Book"}},ea={{0,1667,169,"Owen Thadd"},{0,-8998,873,"Garion Wendell"}},gn="Owen Thadd",f=8}
 t[79963]={n="By The Light's Grace",l=40,m=35,x=5720,t=2,v=880,r=5,gn="Aeonas",f=168}
-t[79970]={n="Aeonas the Vindicated",l=40,m=35,x=5720,t=2,v=880,r=4294967373,e={0,-8565,878},gn="Aeonas",en="Aeonas the Vindicated",f=40}
+t[79970]={n="Aeonas the Vindicated",l=40,m=35,x=5720,t=2,v=880,r=4294967373,e={0,-8565,878},ea={{0,-8565,878,"Aeonas the Vindicated"},{0,-8362,1070,"Aeonas the Vindicated"}},gn="Aeonas",en="Aeonas the Vindicated",f=40}
 t[79974]={n="Wet Job",l=32,m=14,x=4012,t=2,v=963,p={79980},g={1,1295,1312},e={0,-4725,-3356},gn="Mound of Dirt",en="Carved Figurine",f=40}
 t[79975]={n="Eagle's Fist",l=32,m=14,x=4012,t=2,v=836,p={79974},g={0,-4725,-3356},e={0,-712,-1677},gn="Carved Figurine",en="Messenger Bag",f=40}
 t[79976]={n="This Must Be The Place",l=32,m=14,x=4012,t=3,v=617,p={79975},g={0,-712,-1677},e={0,-714,-1677},gn="Messenger Bag",en="Hastily Rolled-Up Satchel",f=40}
@@ -3478,7 +3479,7 @@ t[81744]={n="Duskwood Mission XV: Defeat Amokarok",l=27,m=23,x=3088,t=2,v=616,g=
 t[81745]={n="Duskwood Mission XVI: Rescue Kroll Mountainshade",l=27,m=23,x=3088,t=2,v=475,g={0,-10638,-392},e={0,-10638,-392},gn="Field Captain Palandar",f=40}
 t[81746]={n="Duskwood Mission XVII: Rescue Alara Grovemender",l=27,m=23,x=3088,t=2,v=475,g={0,-10638,-392},e={0,-10638,-392},gn="Field Captain Palandar",f=40}
 t[81747]={n="Duskwood Mission XVIII: Rescue Elenora Marshwalker",l=27,m=23,x=3088,t=2,v=475,g={0,-10638,-392},e={0,-10638,-392},gn="Field Captain Palandar",f=40}
-t[81762]={n="Some Good News",l=50,m=45,x=8250,t=2,v=1269,r=4294967373,g={0,-8565,878},e={0,-8564,881},gn="Aeonas the Vindicated",en="Katherine the Pure",f=40}
+t[81762]={n="Some Good News",l=50,m=45,x=8250,t=2,v=1269,r=4294967373,g={0,-8565,878},e={0,-8564,881},ga={{0,-8565,878,"Aeonas the Vindicated"},{0,-8362,1070,"Aeonas the Vindicated"}},gn="Aeonas the Vindicated",en="Katherine the Pure",f=40}
 t[81764]={n="The Mysterious Merchant",l=50,m=45,x=8250,t=2,v=1269,r=4294967373,g={0,-8564,881},e={1,-3622,-4466},gn="Katherine the Pure",en="Elrick",f=40}
 t[81765]={n="Elrick, Paladin of the Silver Hand",l=50,m=45,x=8250,t=2,v=1269,r=4294967373,g={1,-3622,-4466},e={1,-3616,-4471},gn="Elrick",en="Innkeeper Janene",f=40}
 t[81766]={n="The Bloody Missive",l=50,m=45,x=8250,t=2,v=1269,r=4294967373,e={0,-8564,881},en="Katherine the Pure",f=40}
@@ -3525,10 +3526,10 @@ t[81917]={n="Chains That Bind",l=54,m=45,x=9385,t=3,v=1853,p={81900},g={0,-10886
 t[81919]={n="Brought to Heel",l=54,m=45,x=9385,t=3,v=1431,g={0,-10886,-2938},e={0,-10886,-2938},o={0,-11345,-2732,0,-11590,-2778,0,-11348,-2784},gn="Bloodmage Lynnore",f=8}
 t[81924]={n="Wisdom of the Guardians",l=50,m=40,x=8250,t=2,v=1269,r=40,g={1,-5559,1466},e={1,-5559,1466},gn="Tyrisius",f=168}
 t[81944]={n="A Newly Discovered Purpose...",l=53,m=45,x=9094,t=3,v=1399,r=4294967373,g={0,84,-1093},e={0,84,-1093},gn="Brave Stonetorch",f=40}
-t[81951]={n="The Liminal and the Arcane",l=45,m=1,x=6930,t=3,v=569,g={0,1667,169},e={0,1667,169},o={1,-3094,1925},gn="Owen Thadd",f=8}
+t[81951]={n="The Liminal and the Arcane",l=45,m=1,x=6930,t=3,v=569,g={0,1667,169},e={0,1667,169},ga={{0,1667,169,"Owen Thadd"},{0,-8998,873,"Garion Wendell"},{1,-3094,1925,"Book"}},ea={{0,1667,169,"Owen Thadd"},{0,-8998,873,"Garion Wendell"}},o={1,-3094,1925},gn="Owen Thadd",f=8}
 t[82062]={n="Ever After",l=56,m=48,x=9979,t=4,v=1535,e={0,-7418,-1315},en="Rugged Traveler",f=40}
-t[82068]={n="Fight the Nightmare Incursions",l=52,m=47,x=8808,t=4,v=1355,g={0,584,-3939},e={0,584,-3939},gn="Field Captain Korlian",f=40}
-t[82084]={n="A Lesson in Literacy",l=45,m=42,x=6930,t=5,v=385,g={0,1667,169},e={0,1667,169},o={1,-5240,308,1,-5344,295,1,-5340,45},gn="Owen Thadd",f=9}
+t[82068]={n="Fight the Nightmare Incursions",l=52,m=47,x=8808,t=4,v=1355,g={0,584,-3939},e={0,584,-3939},ga={{0,584,-3939,"Field Captain Korlian"},{1,-2941,2078,"Field Captain Arunnel"}},ea={{0,584,-3939,"Field Captain Korlian"},{1,-2941,2078,"Field Captain Arunnel"}},gn="Field Captain Korlian",f=40}
+t[82084]={n="A Lesson in Literacy",l=45,m=42,x=6930,t=5,v=385,g={0,1667,169},e={0,1667,169},ga={{0,1667,169,"Owen Thadd"},{0,-8998,873,"Garion Wendell"}},ea={{0,1667,169,"Owen Thadd"},{0,-8998,873,"Garion Wendell"}},o={1,-5240,308,1,-5344,295,1,-5340,45},gn="Owen Thadd",f=9}
 t[82135]={n="The Price of Hope",l=53,m=44,x=9094,t=3,v=1399,g={1,5136,-952},e={0,-8564,881},gn="Aeonas the Vindicated",en="Katherine the Pure",f=40}
 t[82656]={n="Wild Leather Vest",l=45,m=30,x=6930,t=2,v=1066,r=8589934770,ex={2856},g={1,-4355,269},e={1,-4355,269},gn="Jangdor Swiftstrider",sk={165,1},f=104}
 t[82657]={n="Wild Leather Vest",l=45,m=30,x=6930,t=2,v=1066,r=4294967373,ex={2849},g={1,-4345,3313},e={1,-4345,3313},gn="Pratt McGrubben",sk={165,1},f=104}
@@ -3536,9 +3537,9 @@ t[82662]={n="The Way of the Weaponsmith",l=40,m=40,x=5720,t=2,v=880,r=13,g={0,-4
 t[83934]={n="Show Me the Money!",l=60,m=55,x=11220,t=4,v=1726,g={0,-14398,402},e={0,-14398,402},gn="Pix Xizzix",f=40}
 t[84124]={n="Legacy of Valor",l=60,m=55,x=11220,t=4,v=1726,e={0,-7574,-1424},en="Altar of Reverence",f=40}
 t[84135]={n="Beach Bot",l=60,m=55,x=11220,t=4,v=1726,g={1,-10084,-4304},e={1,-10089,-4310},gn="Half-Buried Mech",en="Access Hatch",f=40}
-t[84137]={n="Mechanical Romance",l=60,m=55,x=11220,t=4,v=1726,g={1,-10084,-4304},e={1,-11635,-4719},gn="Half-Buried Mech",en="Sebastian Jurgens",f=40}
-t[84138]={n="Frosty Favors",l=60,m=55,x=11220,t=4,v=636,g={1,-11635,-4719},e={1,6787,-4669},gn="Sebastian Jurgens",en="Nami",f=40}
-t[84146]={n="Red Bag Blues",l=60,m=55,x=11220,t=4,v=1726,g={1,6787,-4669},e={0,-7508,-1819},gn="Nami",en="Red Bag",f=40}
+t[84137]={n="Mechanical Romance",l=60,m=55,x=11220,t=4,v=1726,g={1,-10084,-4304},e={1,-11635,-4719},ea={{1,-11635,-4719,"Sebastian Jurgens"},{1,-10268,-4034,"Sebastian Jurgens"}},gn="Half-Buried Mech",en="Sebastian Jurgens",f=40}
+t[84138]={n="Frosty Favors",l=60,m=55,x=11220,t=4,v=636,g={1,-11635,-4719},e={1,6787,-4669},ga={{1,-11635,-4719,"Sebastian Jurgens"},{1,-10268,-4034,"Sebastian Jurgens"}},ea={{1,6787,-4669,"Nami"},{1,4888,-3010,"Nami"}},gn="Sebastian Jurgens",en="Nami",f=40}
+t[84146]={n="Red Bag Blues",l=60,m=55,x=11220,t=4,v=1726,g={1,6787,-4669},e={0,-7508,-1819},ga={{1,6787,-4669,"Nami"},{1,4888,-3010,"Nami"}},gn="Nami",en="Red Bag",f=40}
 t[84147]={n="An Earnest Proposition",l=60,m=58,x=11220,t=5,v=536,r=8,c=1024,g={0,-4846,-1059},e={0,-4846,-1059},o={1,7854,-4502,1,5209,-4370,1,5128,-4502},gn="Deliana",f=141}
 t[84148]={n="An Earnest Proposition",l=60,m=58,x=11220,t=5,v=536,r=4294967373,c=1024,g={0,-4846,-1059},e={0,-4846,-1059},o={1,7854,-4502,1,5209,-4370,1,5128,-4502},gn="Deliana",f=13}
 t[84149]={n="An Earnest Proposition",l=60,m=58,x=11220,t=5,v=536,r=4294967373,c=1024,g={0,-4846,-1059},e={0,-4846,-1059},o={1,7854,-4502,1,5209,-4370,1,5128,-4502},gn="Deliana",f=13}
@@ -3595,14 +3596,14 @@ t[84203]={n="Saving the Best for Last",l=60,m=58,x=11220,t=5,v=913,r=8589934770,
 t[84204]={n="Saving the Best for Last",l=60,m=58,x=11220,t=5,v=887,r=8589934770,c=1024,f=13}
 t[84208]={n="Saving the Best for Last",l=60,m=58,x=11220,t=5,v=913,r=8589934770,c=1024,g={1,1916,-4172},e={1,1916,-4172},gn="Mokvar",f=13}
 t[84210]={n="Saving the Best for Last",l=60,m=58,x=11220,t=5,v=913,r=8589934770,c=1024,g={1,1916,-4172},e={1,1916,-4172},gn="Mokvar",f=13}
-t[84211]={n="Poacher's Den",l=60,m=58,x=11220,t=4,v=798,g={0,-7508,-1819},e={1,6787,-4669},o={0,-7528,-1816},gn="Red Bag",en="Nami",f=8}
-t[84212]={n="Bookin' it Back",l=60,m=58,x=11220,t=4,v=636,g={1,6787,-4669},e={1,-11635,-4719},gn="Nami",en="Sebastian Jurgens",f=40}
-t[84213]={n="Rift Away",l=62,m=58,x=11866,t=2,v=1826,g={1,-11635,-4719},e={0,2114,611},gn="Sebastian Jurgens",en="Mech Arm",f=40}
+t[84211]={n="Poacher's Den",l=60,m=58,x=11220,t=4,v=798,g={0,-7508,-1819},e={1,6787,-4669},ea={{1,6787,-4669,"Nami"},{1,4888,-3010,"Nami"}},o={0,-7528,-1816},gn="Red Bag",en="Nami",f=8}
+t[84212]={n="Bookin' it Back",l=60,m=58,x=11220,t=4,v=636,g={1,6787,-4669},e={1,-11635,-4719},ga={{1,6787,-4669,"Nami"},{1,4888,-3010,"Nami"}},ea={{1,-11635,-4719,"Sebastian Jurgens"},{1,-10268,-4034,"Sebastian Jurgens"}},gn="Nami",en="Sebastian Jurgens",f=40}
+t[84213]={n="Rift Away",l=62,m=58,x=11866,t=2,v=1826,g={1,-11635,-4719},e={0,2114,611},ga={{1,-11635,-4719,"Sebastian Jurgens"},{1,-10268,-4034,"Sebastian Jurgens"}},gn="Sebastian Jurgens",en="Mech Arm",f=40}
 t[84318]={n="Oi!",l=57,m=54,x=10282,t=3,v=2802,g={0,2015,-4554},e={0,2015,-4554},o={0,2012,-4558},gn="Orthas",f=8}
 t[84319]={n="Oh No Ye Don't!",l=58,m=54,x=10590,t=4,v=1332,p={84318},g={0,2015,-4554},e={0,2015,-4554},o={0,2347,-3637,0,2459,-3669,0,2124,-3513},gn="Orthas",f=8}
 t[84330]={n="A Wee Bit O' Necromancy",l=59,m=54,x=10903,t=5,v=1982,g={0,2015,-4554},e={0,1585,-3246},gn="Orthas",en="Rotting Dwarf Corpse",f=9}
 t[84332]={n="A Thane's Gratitude",l=59,m=54,x=10903,t=4,v=1677,g={0,1585,-3250},e={0,1585,-3250},gn="Mysterious Chest",f=40}
-t[84377]={n="End of the Dark Horde",l=60,m=60,x=11220,t=4,v=1726,e={0,-8815,362},en="Master Mathias Shaw",si="Head of Rend Blackhand",f=40}
+t[84377]={n="End of the Dark Horde",l=60,m=60,x=11220,t=4,v=1726,e={0,-8815,362},ea={{0,-8815,362,"Master Mathias Shaw"},{0,-8954,521,"General Marcus Jonathan"}},en="Master Mathias Shaw",si="Head of Rend Blackhand",f=40}
 t[84414]={n="Send Me On Me Way",l=59,m=54,x=10903,t=4,v=1677,g={0,1585,-3246},e={0,1585,-3250},gn="Rotting Dwarf Corpse",en="Mysterious Chest",f=40}
 t[84555]={n="Nostro's Compendium",l=60,m=60,x=11220,t=5,v=1726,en="Lorekeeper Lydros",f=41}
 t[85712]={n="The Art of the Armorsmith",l=40,m=40,x=5720,t=2,v=1144,r=8589934770,g={1,2049,-4800},e={1,2049,-4800},gn="Okothos Ironrager",sk={164,1},f=72}
@@ -3613,7 +3614,7 @@ t[86577]={n="A Sampling of Putrescence",l=55,m=48,x=9680,t=4,v=1348,g={1,3999,-1
 t[86585]={n="Banner of the Fallen",l=17,m=10,x=1570,t=2,v=452,r=4294967373,g={0,-6075,-2871},e={0,-5843,-2635},o={0,-6048,-2831,0,-6092,-2944},gn="Mountaineer Ylva",en="Captain Rugelfuss",f=8}
 t[86611]={n="Stag Lord's Bauble",l=55,m=48,x=9680,t=3,v=1489,r=4294967373,ex={86612},g={1,5320,-779},e={1,6193,-1919},gn="Statue of Malorne",en="Golhine the Hooded",f=40}
 t[86612]={n="Stag Lord's Bauble",l=55,m=48,x=9680,t=3,v=1489,r=8589934770,ex={86611},g={1,5320,-779},e={1,5127,-325},gn="Statue of Malorne",en="Winna Hazzard",f=40}
-t[86613]={n="Excavation Tools",l=18,m=13,x=1702,t=2,v=325,r=4294967373,g={0,-5713,-3820},e={0,-5695,-3812},o={0,-5695,-3918,0,-5594,-3878,0,-5721,-3829},gn="Excavation Tools",en="Prospector Ironband",f=8}
+t[86613]={n="Excavation Tools",l=18,m=13,x=1702,t=2,v=325,r=4294967373,g={0,-5713,-3820},e={0,-5695,-3812},ga={{0,-5695,-3918,"Excavation Tools"},{0,-5594,-3878,"Excavation Tools"},{0,-5623,-3991,"Excavation Tools"}},o={0,-5695,-3918,0,-5594,-3878,0,-5721,-3829},gn="Excavation Tools",en="Prospector Ironband",f=8}
 t[86614]={n="Silver of the Waves",l=20,m=13,x=1980,t=2,v=305,r=4294967373,g={0,-5284,-3254},e={0,-5210,-3105},gn="Discarded Fishing Toolbox",en="Khara Deepwater",f=40}
 t[86615]={n="Treaty Obligations",l=51,m=40,x=8527,t=3,v=1545,r=4294967373,g={0,268,-2029},e={0,268,-2029},o={0,373,-2095},gn="Tove Redstone",f=8}
 t[86616]={n="Repurposed Totems",l=48,m=45,x=7708,t=2,v=1022,r=4294967373,c=64,g={0,373,-2129},e={0,373,-2129},o={0,-207,-3406,0,-276,-3430,0,223,-4307},gn="Farseer Maret Firetend",f=12}
@@ -3727,12 +3728,12 @@ t[91772]={n="Shhh! We're Hunting Kobolds",l=4,m=1,x=255,t=2,v=184,r=4294967373,c
 t[91775]={n="Book Return",l=6,m=1,x=409,t=4,v=81,r=4294967373,p={91772},g={0,-9466,74},e={0,-9466,74},o={0,-9787,160,0,-9781,101,0,-9876,190},gn="Marshal Dughan",f=8}
 t[91777]={n="Rare Books",l=7,m=1,x=492,t=4,v=59,r=4294967373,p={91775},g={0,-9466,74},e={0,-8875,-186},o={0,-9265,-695,0,-9082,-584,0,-9230,-623},gn="Marshal Dughan",en="Brother Paxton",f=8}
 t[91794]={n="Flags of Our Forebears",l=59,m=54,x=10903,t=4,v=1068,r=8589934770,g={1,5075,-1402},e={1,5075,-1402},o={1,5579,-3059,1,5595,-2951,1,5563,-2578},gn="Kal'tinzan",f=8}
-t[91858]={n="Diplomatic Incident",l=22,m=18,x=2274,t=2,v=577,r=16,g={0,2491,2035},e={0,516,1627},gn="Danitha Morr",en="Trevan Rol",f=168}
-t[91859]={n="A Curious Pair",l=22,m=18,x=2274,t=2,v=577,r=8589934770,p={91858},g={0,516,1627},e={0,493,1526},gn="Trevan Rol",en="Deathguard Baldren",f=40}
+t[91858]={n="Diplomatic Incident",l=22,m=18,x=2274,t=2,v=577,r=16,g={0,2491,2035},e={0,516,1627},ea={{0,516,1627,"Trevan Rol"},{0,-161,-866,"Trevan Rol"}},gn="Danitha Morr",en="Trevan Rol",f=168}
+t[91859]={n="A Curious Pair",l=22,m=18,x=2274,t=2,v=577,r=8589934770,p={91858},g={0,516,1627},e={0,493,1526},ga={{0,516,1627,"Trevan Rol"},{0,-161,-866,"Trevan Rol"}},gn="Trevan Rol",en="Deathguard Baldren",f=40}
 t[91860]={n="A Grim Fate",l=22,m=18,x=2274,t=1,v=1277,r=8589934770,p={91859},g={0,493,1526},e={0,712,720},o={0,712,720},gn="Deathguard Baldren",en="Charred Remains",f=8}
-t[91861]={n="Into Fenris Keep",l=22,m=18,x=2274,t=2,v=582,r=16,p={91860},g={0,712,720},e={0,1014,695},gn="Charred Remains",en="Lumina Windsinger",f=168}
-t[91862]={n="Lumina Windsinger",l=22,m=18,x=2274,t=2,v=733,r=8589934770,p={91861},g={0,1014,695},e={0,1014,695},o={0,988,686,0,1021,734},gn="Lumina Windsinger",f=8}
-t[91877]={n="Demon Hunter's Hunter",l=55,m=55,x=9680,t=3,v=1489,g={1,3098,-6361},e={1,5700,-3125},gn="Loramus Thalipedes",en="Maerion Thaelemaches",f=40}
+t[91861]={n="Into Fenris Keep",l=22,m=18,x=2274,t=2,v=582,r=16,p={91860},g={0,712,720},e={0,1014,695},ea={{0,1014,695,"Lumina Windsinger"},{0,715,762,"Lumina Windsinger"}},gn="Charred Remains",en="Lumina Windsinger",f=168}
+t[91862]={n="Lumina Windsinger",l=22,m=18,x=2274,t=2,v=733,r=8589934770,p={91861},g={0,1014,695},e={0,1014,695},ga={{0,1014,695,"Lumina Windsinger"},{0,715,762,"Lumina Windsinger"}},ea={{0,1014,695,"Lumina Windsinger"},{0,715,762,"Lumina Windsinger"}},o={0,988,686,0,1021,734},gn="Lumina Windsinger",f=8}
+t[91877]={n="Demon Hunter's Hunter",l=55,m=55,x=9680,t=3,v=1489,g={1,3098,-6361},e={1,5700,-3125},ea={{1,5700,-3125,"Maerion Thaelemaches"},{1,5531,-2777,"Maerion Thaelemaches"}},gn="Loramus Thalipedes",en="Maerion Thaelemaches",f=40}
 t[91881]={n="The Western Post",l=57,m=54,x=10282,t=4,v=1582,r=4294967373,p={95316},ex={94782},g={1,4321,-2600},e={1,5038,-1468},gn="Curious Crow",en="Sefira Everbright",f=40}
 t[91882]={n="The Grand Alliance",l=55,m=55,x=9680,t=3,v=1489,r=4294967373,g={0,-10998,-3505},e={1,5038,-1468},gn="Ambassador Ardalan",en="Sefira Everbright",f=40}
 t[91883]={n="Spear of the Skylord",l=59,m=55,x=10903,t=3,v=2783,g={1,4823,-2809},e={1,4823,-2809},o={1,4981,-2582,1,4973,-2693,1,4956,-2789},gn="Skylord Omnuron",f=8}
@@ -3740,8 +3741,8 @@ t[91920]={n="Wild Eyes",l=11,m=10,x=871,t=2,v=324,r=8589934770,p={430},g={0,1314
 t[91921]={n="Return to Quinn (Again)",l=11,m=10,x=871,t=3,v=177,r=8589934770,p={91920},g={0,522,1652},e={0,1314,1206},gn="Apothecary Renferrel",en="Quinn Yorick",f=40}
 t[91923]={n="Celastrus the Bitter",l=57,m=54,x=10282,t=4,v=1636,g={1,4346,-2826},e={1,4346,-2826},o={1,4621,-3193,1,4484,-3193,1,4711,-3175},gn="Thylaen",f=8}
 t[91952]={n="The Source of the Corruption",l=55,m=55,x=9680,t=3,v=1489,g={1,3986,-1303},e={1,4409,-3469},gn="Greta Mosshoof",en="Ketharas",f=40}
-t[92008]={n="Premiere Parts",l=56,m=54,x=9979,t=3,v=2552,g={1,4888,-3010},e={1,6787,-4669},gn="Kaylaena Springwhisper",en="Nami",f=40}
-t[92009]={n="Crate Expectations",l=56,m=54,x=9979,t=3,v=3429,p={92008},g={1,6787,-4669},e={1,4888,-3010},o={1,4864,-3021},gn="Nami",en="Kaylaena Springwhisper",f=8}
+t[92008]={n="Premiere Parts",l=56,m=54,x=9979,t=3,v=2552,g={1,4888,-3010},e={1,6787,-4669},ea={{1,6787,-4669,"Nami"},{1,4888,-3010,"Nami"}},gn="Kaylaena Springwhisper",en="Nami",f=40}
+t[92009]={n="Crate Expectations",l=56,m=54,x=9979,t=3,v=3429,p={92008},g={1,6787,-4669},e={1,4888,-3010},ga={{1,6787,-4669,"Nami"},{1,4888,-3010,"Nami"}},o={1,4864,-3021},gn="Nami",en="Kaylaena Springwhisper",f=8}
 t[92011]={n="Rubble Rummage",l=58,m=54,x=10590,t=4,v=1077,p={92009},g={1,4888,-3010},e={1,4888,-3010},o={1,5471,-2606,1,5583,-2687,1,5367,-3055},gn="Kaylaena Springwhisper",f=8}
 t[92014]={n="Fox Hole",l=57,m=54,x=10282,t=3,v=2643,r=4294967373,p={92015},g={1,5429,-2448},e={1,5429,-2448},o={1,5314,-2004,1,4700,-1628,1,4648,-1650},gn="Johun \"Punchy\" Dillas",f=8}
 t[92015]={n="Area Denial Skunks",l=56,m=54,x=9979,t=3,v=2571,r=4294967373,g={1,5429,-2448},e={1,5429,-2448},gn="Johun \"Punchy\" Dillas",f=40}
@@ -3758,8 +3759,8 @@ t[92094]={n="Rocket Gnomes",l=57,m=52,x=10282,t=4,v=1582,f=40}
 t[92100]={n="Anywhere But Here",l=58,m=54,x=10590,t=3,v=2802,g={1,4932,-1631},e={1,5228,-1229},gn="Veteran of the Third War",en="Embroidered Scabbard",f=40}
 t[92101]={n="Lifted by Legacy",l=58,m=54,x=10590,t=4,v=687,p={96550},g={1,5228,-1229},e={1,-4674,-1837},o={1,-4671,-1837},gn="Veteran of the Third War",en="Carving",f=8}
 t[92102]={n="Praise",l=58,m=54,x=10590,t=4,v=1145,g={1,-4685,-1837},e={1,5126,-1878},gn="Veteran of the Third War",f=40}
-t[92109]={n="My First Alchemy Set",l=10,m=10,x=770,t=4,v=78,r=4294967373,g={0,-11099,1519},e={0,-11099,1519},o={1,3509,-91,0,1116,1280,0,1401,1019},gn="Odd Child",sk={171,1},f=72}
-t[92110]={n="My First Real Potion",l=10,m=10,x=770,t=4,v=40,r=4294967373,p={92109},g={0,-11099,1519},e={0,-11099,1519},o={0,-3928,-900,0,1257,893,0,-4107,-781},gn="Odd Child",sk={171,1},f=72}
+t[92109]={n="My First Alchemy Set",l=10,m=10,x=770,t=4,v=78,r=4294967373,g={0,-11099,1519},e={0,-11099,1519},ga={{0,-11099,1519,"Odd Child"},{0,-11243,1575,"Odd Child"}},ea={{0,-11099,1519,"Odd Child"},{0,-11243,1575,"Odd Child"}},o={1,3509,-91,0,1116,1280,0,1401,1019},gn="Odd Child",sk={171,1},f=72}
+t[92110]={n="My First Real Potion",l=10,m=10,x=770,t=4,v=40,r=4294967373,p={92109},g={0,-11099,1519},e={0,-11099,1519},ga={{0,-11099,1519,"Odd Child"},{0,-11243,1575,"Odd Child"}},ea={{0,-11099,1519,"Odd Child"},{0,-11243,1575,"Odd Child"}},o={0,-3928,-900,0,1257,893,0,-4107,-781},gn="Odd Child",sk={171,1},f=72}
 t[92111]={n="Of Friend and Fur",l=57,m=54,x=10282,t=3,v=2774,p={93952},g={1,4645,-1638},e={1,4448,-1656},gn="Brerufa",en="Osi Mistpaw",f=40}
 t[92124]={n="Book Inventory",l=2,m=1,x=118,t=3,v=33,r=4294967373,p={91741},g={0,-8875,-186},e={0,-8882,-183},gn="Brother Paxton",en="Daniel",f=40}
 t[92147]={n="Highfeather Helper",l=58,m=55,x=10590,t=3,v=2704,g={1,4825,-2816},e={1,4825,-2816},o={1,4974,-2702,1,4981,-2585,1,4959,-2808},gn="Phoebe Highfeather",f=8}
@@ -3823,7 +3824,7 @@ t[92544]={n="Al'Aketh Thugs",l=5,m=2,x=330,t=3,v=40,g={2991,3836,2101},e={2991,3
 t[92550]={n="Havoc in the Highlands",l=8,m=5,x=580,t=2,v=183,p={92528},g={2991,3269,1689},e={2991,3269,1689},o={2991,2954,1617,2991,2954,1394,2991,2818,1506},gn="Constable Aonda",f=8}
 t[92551]={n="Stolen Supplies",l=8,m=5,x=580,t=4,v=86,r=4294967296,p={92528},g={2991,3280,1717},e={2991,3280,1717},o={2991,2698,770,2991,2581,653,2991,2950,570},gn="Danarii Bellowveil",f=8}
 t[92553]={n="Restocking the Larders",l=6,m=4,x=409,t=4,v=75,p={92514,93461},g={2991,3332,1795},e={2991,3332,1795},o={0,-5839,-4114,2991,2817,2208,2991,3319,2122},gn="Zerril Softbreeze",f=8}
-t[92579]={n="To Valanaar",l=8,m=6,x=580,t=2,v=197,r=8589934770,pg={92550,93927},g={2991,3269,1689},e={2991,2112,554},gn="Constable Aonda",en="Valennia Stormfist",f=40}
+t[92579]={n="To Valanaar",l=8,m=6,x=580,t=2,v=197,r=8589934770,pg={92550,93927},g={2991,3269,1689},e={2991,2112,554},ea={{2991,2112,554,"Valennia Stormfist"},{2991,3087,604,"Valennia Stormfist"},{2991,2323,827,"Valennia Stormfist"}},gn="Constable Aonda",en="Valennia Stormfist",f=40}
 t[92591]={n="Final Death",l=59,m=57,x=10903,t=3,v=3485,r=4294967373,g={1,5038,-1468},e={1,5038,-1468},o={1,4980,-1844,1,5085,-1846,1,5185,-1725},gn="Sefira Everbright",f=8}
 t[92592]={n="Final Death",l=59,m=57,x=10903,t=3,v=3354,r=8589934770,g={1,5036,-1402},e={1,5036,-1402},o={1,4980,-1844,1,5085,-1846,1,5185,-1725},gn="Zet'gan",f=8}
 t[92593]={n="Avalanche of Corruption",l=59,m=54,x=10903,t=2,v=7817,r=4294967373,p={96992},g={1,5429,-2448},e={1,5429,-2448},o={1,5531,-2788},gn="Johun \"Punchy\" Dillas",f=8}
@@ -3834,12 +3835,12 @@ t[92597]={n="Reading the Leylines",l=4,m=2,x=255,t=2,v=97,r=4294967296,p={92461}
 t[92598]={n="The Gift of Skysight",l=4,m=2,x=180,t=3,v=66,r=8589934592,g={2991,4051,1862},e={2991,4051,1862},o={2991,4192,1545},gn="Ventaari Brightwish"}
 t[92609]={n="Feathers in Flight",l=57,m=54,x=10282,t=4,v=1542,r=8589934770,ex={95027},g={1,5036,-1402},e={1,5036,-1402},o={1,4492,-3449,1,4402,-3422,1,4508,-3525},gn="Zet'gan",f=8}
 t[92612]={n="Aid from Moonglade",l=58,m=54,x=10590,t=3,v=2729,p={96131},g={1,4409,-3469},e={1,8020,-2679},gn="Ketharas",en="Dendrite Starblaze",f=40}
-t[92640]={n="Desperate Times",l=11,m=6,x=871,t=3,v=165,p={94568},g={2991,2119,549},e={2991,2112,554},o={2991,1997,938,2991,2112,554,2991,3087,604},gn="Talaanis Shadowsong",en="Valennia Stormfist",f=10}
+t[92640]={n="Desperate Times",l=11,m=6,x=871,t=3,v=165,p={94568},g={2991,2119,549},e={2991,2112,554},ea={{2991,2112,554,"Valennia Stormfist"},{2991,3087,604,"Valennia Stormfist"},{2991,2323,827,"Valennia Stormfist"}},o={2991,1997,938,2991,2112,554,2991,3087,604},gn="Talaanis Shadowsong",en="Valennia Stormfist",f=10}
 t[92642]={n="Disrupting Logistics",l=11,m=6,x=871,t=2,v=361,p={93320},g={2991,2468,360},e={2991,2468,360},o={2991,2481,557,2991,2463,649,2991,2447,439},gn="Yorana Windyreed",f=8}
 t[92643]={n="The Turncoat",l=11,m=6,x=871,t=3,v=215,p={92881},g={2991,2119,549},e={2991,2761,1100},o={2991,2761,1100,2991,2709,1105},gn="Talaanis Shadowsong",en="Dead Cultist",f=8}
 t[92644]={n="Unfortunate News",l=11,m=6,x=871,t=3,v=222,p={92643},g={2991,2761,1100},e={2991,2119,549},gn="Dead Cultist",en="Talaanis Shadowsong",f=40}
 t[92645]={n="Breaking the Breaker",l=11,m=6,x=871,t=2,v=393,p={93320},g={2991,2468,360},e={2991,2468,360},o={2991,2524,582},gn="Yorana Windyreed",f=8}
-t[92646]={n="Confront Lorthuna",l=12,m=7,x=976,t=1,v=550,r=32,p={93958},ex={93835},g={2991,3087,604},e={2991,1997,938},o={2991,3091,582,2991,3006,115,2991,2991,65},gn="Valennia Stormfist",en="Ayessa Dawnsinger",f=136}
+t[92646]={n="Confront Lorthuna",l=12,m=7,x=976,t=1,v=550,r=32,p={93958},ex={93835},g={2991,3087,604},e={2991,1997,938},ga={{2991,3087,604,"Valennia Stormfist"},{2991,2112,554,"Valennia Stormfist"},{2991,2323,827,"Valennia Stormfist"}},o={2991,3091,582,2991,3006,115,2991,2991,65},gn="Valennia Stormfist",en="Ayessa Dawnsinger",f=136}
 t[92679]={n="Blood Tithe",l=9,m=5,x=673,t=1,v=446,g={2991,2238,777},e={2991,1915,1634},o={2991,2238,777,2991,1915,1634},gn="Alvarion Windfield",en="Aamelia Windfield",f=8}
 t[92682]={n="Make Yourself Useful",l=9,m=5,x=673,t=2,v=139,p={92679},g={2991,1915,1634},e={2991,1915,1634},o={2991,1980,1622,2991,1854,1516,2991,2074,1621},gn="Aamelia Windfield",f=8}
 t[92683]={n="Flutterfly Dust",l=9,m=5,x=673,t=2,v=192,p={92679},g={2991,1915,1634},e={2991,1915,1634},o={2991,2098,1501,2991,2207,1504,2991,2093,1606},gn="Aamelia Windfield",f=8}
@@ -3847,9 +3848,9 @@ t[92684]={n="Ornery Ornery Galestriders",l=9,m=5,x=673,t=2,v=276,p={92679},g={29
 t[92685]={n="The Hills Have Eyes",l=9,m=5,x=673,t=2,v=182,pg={92682,92683,92684},g={2991,1915,1634},e={2991,1915,1634},o={2991,2105,1729,2991,2225,1743,2991,2213,1604},gn="Aamelia Windfield",f=8}
 t[92693]={n="Standing Our Ground",l=9,m=5,x=673,t=2,v=251,p={92685},g={2991,1915,1634},e={2991,1915,1634},o={2991,1915,1634,2991,2071,1572},gn="Aamelia Windfield",f=8}
 t[92698]={n="What Is My Purpose?",l=9,m=5,x=673,t=3,v=104,p={92679},g={2991,2056,1511},e={2991,1915,1634},gn="Malfunctioning Cyclone Construct",en="Aamelia Windfield",f=40}
-t[92699]={n="The Supreme Magister",l=9,m=4,x=673,t=2,v=307,r=4294967373,p={92701},g={2991,2112,554},e={2991,1993,527},gn="Valennia Stormfist",en="Elaadrin Evengale",f=40}
-t[92700]={n="The Grand Skyseer",l=9,m=4,x=673,t=2,v=272,r=32,p={92579},g={2991,2112,554},e={2991,1997,938},gn="Valennia Stormfist",en="Ayessa Dawnsinger",f=168}
-t[92701]={n="To Valanaar",l=9,m=6,x=673,t=2,v=225,r=4294967373,pg={92550,93927},g={2991,3269,1689},e={2991,2112,554},gn="Constable Aonda",en="Valennia Stormfist",f=40}
+t[92699]={n="The Supreme Magister",l=9,m=4,x=673,t=2,v=307,r=4294967373,p={92701},g={2991,2112,554},e={2991,1993,527},ga={{2991,2112,554,"Valennia Stormfist"},{2991,3087,604,"Valennia Stormfist"},{2991,2323,827,"Valennia Stormfist"}},gn="Valennia Stormfist",en="Elaadrin Evengale",f=40}
+t[92700]={n="The Grand Skyseer",l=9,m=4,x=673,t=2,v=272,r=32,p={92579},g={2991,2112,554},e={2991,1997,938},ga={{2991,2112,554,"Valennia Stormfist"},{2991,3087,604,"Valennia Stormfist"},{2991,2323,827,"Valennia Stormfist"}},gn="Valennia Stormfist",en="Ayessa Dawnsinger",f=168}
+t[92701]={n="To Valanaar",l=9,m=6,x=673,t=2,v=225,r=4294967373,pg={92550,93927},g={2991,3269,1689},e={2991,2112,554},ea={{2991,2112,554,"Valennia Stormfist"},{2991,3087,604,"Valennia Stormfist"},{2991,2323,827,"Valennia Stormfist"}},gn="Constable Aonda",en="Valennia Stormfist",f=40}
 t[92702]={n="Branch Out",l=56,m=54,x=9979,t=3,v=3073,r=4294967373,g={1,4547,-1802},e={1,4547,-1802},o={1,4506,-1784},gn="Fenwick Togglespring",f=8}
 t[92703]={n="Deliver the News",l=9,m=5,x=673,t=3,v=104,p={92693},g={2991,1915,1634},e={2991,2238,777},gn="Aamelia Windfield",en="Alvarion Windfield",f=40}
 t[92706]={n="WANTED: Bruuz",l=20,m=15,x=1980,t=2,v=354,g={1,-919,-3720},e={1,-836,-3729},o={1,-1036,-3994,1,-1022,-3761},gn="WANTED",en="Gazlowe",f=8}
@@ -3868,13 +3869,13 @@ t[92749]={n="A Dynamite Plan",l=16,m=9,x=1443,t=1,v=1201,r=4294967373,p={92748},
 t[92750]={n="Detonation at a Distance",l=16,m=9,x=1443,t=2,v=370,r=4294967373,p={92748},g={0,-8350,648},e={0,-8808,328},gn="Sprite Jumpsprocket",en="Jasper Fel",f=40}
 t[92751]={n="Detonation at a Distance",l=16,m=9,x=1443,t=2,v=369,r=4294967373,p={92750},g={0,-8808,328},e={0,-8350,648},gn="Jasper Fel",en="Sprite Jumpsprocket",f=40}
 t[92752]={n="Explosive Consultation",l=16,m=9,x=1443,t=2,v=369,r=4294967373,pg={92749,92751},g={0,-8350,648},e={0,-10637,1179},gn="Sprite Jumpsprocket",en="Alba Fairmoon",f=40}
-t[92753]={n="Destruction in Deadmines",l=18,m=9,x=1702,t=2,v=563,r=4294967373,p={92752},g={0,-10637,1179},e={0,-11353,1662},gn="Alba Fairmoon",f=8}
+t[92753]={n="Destruction in Deadmines",l=18,m=9,x=1702,t=2,v=563,r=4294967373,p={92752},g={0,-10637,1179},e={0,-11353,1662},ea={{0,-11353,1662,"Alba Fairmoon"},{0,-10637,1179,"Alba Fairmoon"}},gn="Alba Fairmoon",f=8}
 t[92754]={n="A New Need for Shadow Protection",l=35,m=30,x=4620,t=1,v=2310,p={1369},g={1,-1658,1064},e={1,-1658,1064},gn="Mirda",f=8}
-t[92755]={n="Mysterious Mysticism",l=35,m=30,x=4620,t=1,v=2310,p={1370},g={1,-1886,1095},e={1,-1886,1095},gn="Halea",f=8}
+t[92755]={n="Mysterious Mysticism",l=35,m=30,x=4620,t=1,v=2310,p={1370},g={1,-1886,1095},e={1,-1886,1095},ga={{1,-1886,1095,"Halea"},{1,-2312,2637,"Halea"}},ea={{1,-1886,1095,"Halea"},{1,-2312,2637,"Halea"}},gn="Halea",f=8}
 t[92814]={n="I Need a Tailor",l=35,m=30,x=4620,t=1,v=2310,p={1370},g={1,-2312,2628},e={1,-2312,2628},gn="Molkar",f=8}
 t[92817]={n="Leather Technique",l=35,m=30,x=4620,t=1,v=2310,p={1370},g={1,-2153,2682},e={1,-2153,2682},gn="Talra",f=8}
 t[92818]={n="Big, No, MASSIVE Iron Axes",l=35,m=30,x=4620,t=1,v=2310,p={1369},g={1,-1883,1095},e={1,-1883,1095},gn="Grolkar",f=8}
-t[92819]={n="Destruction in Deadmines",l=18,m=9,x=1702,t=1,v=969,r=4294967373,p={92753},g={0,-11353,1662},e={0,-11353,1662},o={0,-11351,1662},gn="Alba Fairmoon",f=8}
+t[92819]={n="Destruction in Deadmines",l=18,m=9,x=1702,t=1,v=969,r=4294967373,p={92753},g={0,-11353,1662},e={0,-11353,1662},ga={{0,-11353,1662,"Alba Fairmoon"},{0,-10637,1179,"Alba Fairmoon"}},ea={{0,-11353,1662,"Alba Fairmoon"},{0,-10637,1179,"Alba Fairmoon"}},o={0,-11351,1662},gn="Alba Fairmoon",f=8}
 t[92833]={n="Ve'han's Fall",l=60,m=54,x=11220,t=3,v=2543,p={92169},g={1,5133,-3312},e={1,5133,-3312},o={1,5470,-3549,1,5539,-3533,1,5572,-3613},gn="Tiala Whitemane",f=10}
 t[92834]={n="Avenged Tenfold",l=11,m=6,x=871,t=3,v=165,r=4294967373,p={92840},g={2991,1993,527},e={2991,1993,527},o={2991,2572,784,2991,2587,670,2991,2690,784},gn="Elaadrin Evengale",f=8}
 t[92840]={n="Catching Wind",l=11,m=5,x=871,t=2,v=392,r=4294967373,p={99260},g={2991,1993,527},e={2991,1993,527},o={2991,2385,1609,2991,2438,1584,2991,2416,1528},gn="Elaadrin Evengale",f=8}
@@ -3887,21 +3888,21 @@ t[92849]={n="The Missing Scholar",l=10,m=4,x=770,t=2,v=295,r=4294967296,p={92727
 t[92850]={n="The Missing Scholar",l=10,m=4,x=770,t=2,v=205,r=4294967296,p={92849},g={2991,2383,1333},e={2991,1993,549},o={2991,2501,1367,2991,2490,1316,2991,2527,1311},gn="Fillion Flamebreeze",f=8}
 t[92858]={n="WANTED: Ohk'zi",l=43,m=39,x=6432,t=4,v=454,r=4294967373,g={1,-4396,3280},e={1,-4506,3330},o={1,-3618,264,1,-3520,243,1,-3557,236},gn="WANTED!",en="Latronicus Moonspear",f=8}
 t[92859]={n="Shroud of the Winter Wilds",l=60,m=55,x=11220,t=3,v=1791,g={1,6745,-4630},e={1,6745,-4630},o={1,7517,-4613,1,5940,-4738,1,5698,-4618},gn="Evie Whirlbrew",f=8}
-t[92860]={n="In Service of Zephras",l=12,m=6,x=976,t=2,v=271,r=4294967373,p={92840},g={2991,1993,527},e={2991,2112,554},gn="Elaadrin Evengale",en="Valennia Stormfist",f=40}
+t[92860]={n="In Service of Zephras",l=12,m=6,x=976,t=2,v=271,r=4294967373,p={92840},g={2991,1993,527},e={2991,2112,554},ea={{2991,2112,554,"Valennia Stormfist"},{2991,3087,604,"Valennia Stormfist"},{2991,2323,827,"Valennia Stormfist"}},gn="Elaadrin Evengale",en="Valennia Stormfist",f=40}
 t[92867]={n="Ground to Keep",l=39,m=32,x=5491,t=3,v=437,r=4294967373,g={0,-1506,-1839},e={0,-1506,-1839},o={0,-1628,-1867,0,-1705,-1748,0,-1708,-1880},gn="Groundskeeper Lomar",f=10}
-t[92871]={n="In Service of Zephras",l=11,m=6,x=871,t=2,v=254,r=8589934770,p={93746},g={2991,1997,938},e={2991,2112,554},gn="Ayessa Dawnsinger",en="Valennia Stormfist",f=40}
+t[92871]={n="In Service of Zephras",l=11,m=6,x=871,t=2,v=254,r=8589934770,p={93746},g={2991,1997,938},e={2991,2112,554},ea={{2991,2112,554,"Valennia Stormfist"},{2991,3087,604,"Valennia Stormfist"},{2991,2323,827,"Valennia Stormfist"}},gn="Ayessa Dawnsinger",en="Valennia Stormfist",f=40}
 t[92872]={n="Dutiful Steps",l=38,m=32,x=5266,t=2,v=810,r=4294967373,g={0,-1564,-1909},e={0,-1564,-1909},gn="Caretaker Alaric",f=40}
 t[92873]={n="Proof of Concept",l=41,m=35,x=5953,t=5,v=2767,p={92847},g={1,-2072,1293},e={1,-2072,1293},o={1,-2069,1178,1,-2009,1217,1,-1988,1185},gn="Orgrul",f=9}
 t[92878]={n="Lost for Words",l=43,m=36,x=6432,t=2,v=968,r=8589934770,g={1,-4406,236},e={1,-4406,236},o={1,-4157,823,1,-4183,702},gn="Blaise Montgomery",f=8}
-t[92880]={n="Return to Valanaar",l=11,m=6,x=871,t=3,v=221,pg={92642,92645},g={2991,2468,360},e={2991,2112,554},gn="Yorana Windyreed",en="Valennia Stormfist",f=40}
-t[92881]={n="The High Elder's Request",l=11,m=6,x=871,t=3,v=221,p={92880},g={2991,2112,554},e={2991,2119,549},gn="Valennia Stormfist",en="Talaanis Shadowsong",f=40}
+t[92880]={n="Return to Valanaar",l=11,m=6,x=871,t=3,v=221,pg={92642,92645},g={2991,2468,360},e={2991,2112,554},ea={{2991,2112,554,"Valennia Stormfist"},{2991,3087,604,"Valennia Stormfist"},{2991,2323,827,"Valennia Stormfist"}},gn="Yorana Windyreed",en="Valennia Stormfist",f=40}
+t[92881]={n="The High Elder's Request",l=11,m=6,x=871,t=3,v=221,p={92880},g={2991,2112,554},e={2991,2119,549},ga={{2991,2112,554,"Valennia Stormfist"},{2991,3087,604,"Valennia Stormfist"},{2991,2323,827,"Valennia Stormfist"}},gn="Valennia Stormfist",en="Talaanis Shadowsong",f=40}
 t[92893]={n="No Mercy for the Weak",l=42,m=35,x=6190,t=5,v=5629,r=8589934770,p={92873},g={1,-2072,1293},e={1,-2072,1293},gn="Orgrul",f=9}
 t[92894]={n="Bone Raising",l=40,m=35,x=5720,t=5,v=1768,r=8589934770,p={92873},g={1,-2072,1293},e={1,-2072,1293},gn="Orgrul",f=41}
 t[92909]={n="Harvesting the Harvesters",l=15,m=8,x=1320,t=3,v=222,r=4294967373,g={0,-10154,1214},e={0,-10154,1214},o={0,-10968,1375,0,-10231,1029,0,-10505,1744},gn="Ozwin Ironsprocket",f=8}
 t[92910]={n="Harvesting the Harvesters",l=15,m=8,x=1320,t=2,v=284,r=4294967373,e={0,-10154,1214},en="Ozwin Ironsprocket",si="Precessive Autocognition Assembly",sk={202,1},f=104}
 t[92911]={n="Harvesting the Harvesters",l=15,m=8,x=1320,t=4,v=124,r=4294967373,p={92910},g={0,-10154,1214},e={0,-10154,1214},o={1,-4158,-2196,0,-9983,1118,0,-10514,1734},gn="Ozwin Ironsprocket",sk={202,1},f=72}
 t[92914]={n="Strange Pylons",l=43,m=35,x=3583,t=5,v=2056,g={1,-2380,1127},e={1,-2536,1308},o={1,-2224,522,1,-2948,1049},gn="Shen'dralar Pylon",en="Mordent Evenshade",f=17}
-t[92947]={n="Making Our Move",l=12,m=7,x=976,t=3,v=159,p={93065},g={2991,2327,827},e={2991,3084,682},o={2991,3054,903,2991,3172,778,2991,3058,776},gn="Valennia Stormfist",en="Hyusaa Quickbreeze",f=8}
+t[92947]={n="Making Our Move",l=12,m=7,x=976,t=3,v=159,p={93065},g={2991,2327,827},e={2991,3084,682},ga={{2991,2327,827,"Valennia Stormfist"},{2991,2112,554,"Valennia Stormfist"},{2991,3087,604,"Valennia Stormfist"}},o={2991,3054,903,2991,3172,778,2991,3058,776},gn="Valennia Stormfist",en="Hyusaa Quickbreeze",f=8}
 t[92959]={n="The Dying Ancients",l=56,m=55,x=9979,t=4,v=1535,p={91770},g={1,4353,-2774},e={1,4353,-2774},gn="Fraxinus",f=40}
 t[92960]={n="Siphoned Ephemeral Essence",l=59,m=54,x=10903,t=3,v=3409,g={1,5559,-2444},e={1,5559,-2444},o={1,5448,-2955,1,5702,-3076,1,5332,-2937},gn="Elaena Moonwhisper",f=8}
 t[93016]={n="A Brief History Lesson",l=43,m=35,x=6432,t=5,v=2161,p={96018},g={1,-2536,1308},e={1,-2536,1308},gn="Mordent Evenshade",f=41}
@@ -3915,7 +3916,7 @@ t[93044]={n="A Cleansing Cry",l=38,m=35,x=5266,t=1,v=1614,r=4294967373,p={93041}
 t[93045]={n="Test Your Theory",l=38,m=35,x=5266,t=5,v=2011,r=8589934770,p={93044},g={1,-1924,2605},e={1,-2204,1608},gn="Uthek the Wise",en="Nerlokh",f=41}
 t[93058]={n="Saving Our Own",l=42,m=35,x=6190,t=5,v=4590,p={93045},g={1,-2204,1608},e={1,-2204,1608},gn="Nerlokh",f=9}
 t[93062]={n="Bone Burying",l=42,m=35,x=6190,t=5,v=1500,r=8589934770,p={93045},g={1,-2204,1608},e={1,-2204,1608},gn="Nerlokh",f=41}
-t[93065]={n="Prepare for Battle",l=12,m=7,x=976,t=1,v=486,p={92640},g={2991,2112,554},e={2991,2327,827},o={2991,2327,827},gn="Valennia Stormfist",f=8}
+t[93065]={n="Prepare for Battle",l=12,m=7,x=976,t=1,v=486,p={92640},g={2991,2112,554},e={2991,2327,827},ga={{2991,2112,554,"Valennia Stormfist"},{2991,3087,604,"Valennia Stormfist"},{2991,2323,827,"Valennia Stormfist"}},o={2991,2327,827},gn="Valennia Stormfist",f=8}
 t[93066]={n="Bristleback Retreat",l=43,m=35,x=6432,t=5,v=1534,r=8589934770,pg={92893,92894},g={1,-2072,1293},e={1,-2638,811},o={1,-2228,636,1,-2228,556,1,-2433,658},gn="Orgrul",en="Hagiak",f=9}
 t[93072]={n="Long-Term Solutions",l=43,m=30,x=6432,t=5,v=1394,p={93066},g={1,-2638,811},e={1,-2638,811},o={1,-2244,1371,1,-2256,1311,1,-2242,1541},gn="Hagiak",f=9}
 t[93089]={n="What Comes Next",l=13,m=7,x=1086,t=2,v=234,r=4294967373,p={94369},g={2991,2119,549},e={2991,1993,527},gn="Talaanis Shadowsong",en="Elaadrin Evengale",f=40}
@@ -3935,13 +3936,13 @@ t[93196]={n="Khan Jehn",l=42,m=35,x=6190,t=1,v=1674,r=8589934770,p={93188},g={1,
 t[93197]={n="Mending Communications",l=58,m=56,x=10590,t=3,v=2504,g={1,5110,-3385},e={1,6695,-4673},gn="Sebelia",en="Innkeeper Vizzie",f=40}
 t[93224]={n="Carved Centaur Totems",l=40,m=30,x=5720,t=1,v=1568,r=4294967373,ex={93225},g={1,124,1236},e={1,124,1236},o={1,-1864,1123,1,-1961,1241,1,-1871,1265},gn="Captain Pentigast",f=8}
 t[93225]={n="Carved Centaur Totems",l=40,m=30,x=5720,t=1,v=2660,r=8589934770,ex={93224},g={1,-1337,1703},e={1,-1337,1703},o={1,-1864,1123,1,-1961,1241,1,-1871,1265},gn="Gurda Wildmane",f=8}
-t[93226]={n="Buying Friendship: Magram",l=45,m=30,x=6930,t=2,v=1066,r=4294967373,p={93224,93225},ex={93227,94872,94873},g={1,124,1236},e={1,-1928,1257},gn="Captain Pentigast",en="Gorhak",f=40}
-t[93227]={n="Buying Friendship: Gelkis",l=45,m=30,x=6930,t=2,v=1066,r=4294967373,p={93224,93225},ex={93226,94872,94873},g={1,124,1236},e={1,-2312,2628},gn="Captain Pentigast",en="Molkar",f=40}
+t[93226]={n="Buying Friendship: Magram",l=45,m=30,x=6930,t=2,v=1066,r=4294967373,p={93224,93225},ex={93227,94872,94873},g={1,124,1236},e={1,-1928,1257},ga={{1,124,1236,"Captain Pentigast"},{1,-1928,1257,"Gorhak"}},gn="Captain Pentigast",en="Gorhak",f=40}
+t[93227]={n="Buying Friendship: Gelkis",l=45,m=30,x=6930,t=2,v=1066,r=4294967373,p={93224,93225},ex={93226,94872,94873},g={1,124,1236},e={1,-2312,2628},ga={{1,124,1236,"Captain Pentigast"},{1,-2312,2628,"Molkar"}},gn="Captain Pentigast",en="Molkar",f=40}
 t[93269]={n="Top of the Post",l=58,m=56,x=10590,t=4,v=1629,p={93406},g={1,6695,-4673},e={1,5110,-3385},gn="Innkeeper Vizzie",en="Sebelia",f=40}
 t[93317]={n="Crab Season",l=9,m=4,x=673,t=3,v=109,g={2991,2260,860},e={2991,2260,860},o={2991,3192,1528,2991,2482,1852,2991,2501,1758},gn="Nyalah Brightfire",f=8}
 t[93318]={n="WANTED: Vulgara the Insatiable",l=9,m=4,x=673,t=3,v=116,p={92514,93461},g={2991,3258,1817},e={2991,3280,1717},o={2991,2998,1856,2991,3065,1839},gn="Bounty Available: Vulgara the Insatiable!",en="Danarii Bellowveil",f=8}
 t[93319]={n="Pilfered Windstones",l=7,m=4,x=492,t=3,v=112,p={92514,93461},g={2991,3288,1756},e={2991,3288,1756},o={2991,3547,1602,2991,3534,1509,2991,3677,1424},gn="Teeri Wellwind",f=8}
-t[93320]={n="Tower Defense",l=11,m=6,x=871,t=2,v=308,p={92860,92871},g={2991,2112,554},e={2991,2468,360},gn="Valennia Stormfist",en="Yorana Windyreed",f=40}
+t[93320]={n="Tower Defense",l=11,m=6,x=871,t=2,v=308,p={92860,92871},g={2991,2112,554},e={2991,2468,360},ga={{2991,2112,554,"Valennia Stormfist"},{2991,3087,604,"Valennia Stormfist"},{2991,2323,827,"Valennia Stormfist"}},gn="Valennia Stormfist",en="Yorana Windyreed",f=40}
 t[93341]={n="Forlorn Gardens",l=43,m=35,x=6432,t=5,v=2073,p={93394},g={1,-2936,938},e={1,-2936,938},gn="Mithera",f=41}
 t[93362]={n="What They've Done to My Peonies",l=43,m=35,x=6432,t=5,v=749,p={93341},g={1,-2936,938},e={1,-2936,938},o={1,-2925,660,1,-2952,734,1,-2870,610},gn="Mithera",f=9}
 t[93383]={n="Contents Under Pressure",l=57,m=54,x=10282,t=4,v=1582,r=4294967373,p={96559},g={1,4577,-1809},e={1,4577,-1809},gn="Personal Survival Pack",f=40}
@@ -3998,7 +3999,7 @@ t[93773]={n="The Pact",l=58,m=54,x=10590,t=3,v=4121,p={95006},g={1,8020,-2679},e
 t[93786]={n="A Message in Blood",l=36,m=35,x=0,t=3,v=710,r=8589934770,g={0,-7941,-4773},e={0,-7941,-4773},o={0,-9071,-4074,0,-9134,-4234,0,-9173,-4157},gn="Krom'rosh",f=16}
 t[93787]={n="Food for the Taking",l=36,m=36,x=0,t=2,v=784,r=8589934770,g={0,-7941,-4773},e={0,-7941,-4773},o={0,-9167,-4147,0,-9076,-4161,0,-9066,-4069},gn="Krom'rosh",f=16}
 t[93788]={n="Borrowed Blades",l=38,m=36,x=3625,t=2,v=941,r=8589934770,g={0,-7954,-4797},e={0,-7954,-4797},o={0,-8368,-3919,0,-8423,-3914,0,-8504,-3837},gn="Kreza Darkthorn",f=16}
-t[93791]={n="Speak with Belann",l=10,m=10,x=770,t=2,v=166,r=4294967373,c=128,g={2991,1967,566},e={2991,2086,732},gn="Anathamaas Aetherwind",en="Belann Windwood",f=44}
+t[93791]={n="Speak with Belann",l=10,m=10,x=770,t=2,v=166,r=4294967373,c=128,g={2991,1967,566},e={2991,2086,732},ga={{2991,1967,566,"Anathamaas Aetherwind"},{2991,2086,732,"Belann Windwood"}},gn="Anathamaas Aetherwind",en="Belann Windwood",f=44}
 t[93797]={n="Boughs in the Wind",l=10,m=10,x=770,t=3,v=100,r=4294967373,p={93791},g={2991,2086,732},e={2991,2086,732},o={2991,2449,1528},gn="Belann Windwood",f=8}
 t[93825]={n="Barkbound Blessings",l=57,m=54,x=10282,t=3,v=1739,p={91697},g={1,4457,-1645},e={1,4457,-1645},o={1,4738,-2105,1,4489,-2122,1,4713,-1593},gn="Suma Mossmane",f=8}
 t[93826]={n="Deal Dread to Deadwood",l=57,m=54,x=10282,t=4,v=1549,p={91697},g={1,4476,-1680},e={1,4466,-1680},o={1,4715,-2113,1,4735,-2250,1,4383,-2069},gn="Elder Mistpaw",en="Elder Pinespeaker",f=8}
@@ -4009,18 +4010,18 @@ t[93831]={n="Sweetpaw Jam",l=57,m=54,x=10282,t=3,v=3435,p={92111},g={1,4448,-165
 t[93832]={n="Shatter the Stonewatchers",l=58,m=54,x=10590,t=3,v=2838,g={1,4476,-1680},e={1,4476,-1680},o={1,5008,-1861,1,5239,-1718,1,5077,-1861},gn="Elder Mistpaw",f=8}
 t[93833]={n="Wicked Wisdom",l=57,m=54,x=10282,t=3,v=2177,g={1,4466,-1680},e={1,4466,-1680},o={1,4615,-2069,1,4707,-2243,1,4638,-2208},gn="Elder Pinespeaker",f=8}
 t[93834]={n="Burrow Beetles",l=57,m=54,x=10282,t=3,v=1978,g={1,4487,-1656},e={1,4487,-1656},o={1,4480,-1647,1,4501,-1705},gn="Dala Fairmaw",f=8}
-t[93835]={n="Confront Lorthuna",l=12,m=7,x=976,t=1,v=564,r=4294967373,p={93958},ex={92646},g={2991,3087,604},e={2991,1993,527},o={2991,3091,582,2991,3006,104,2991,2991,65},gn="Valennia Stormfist",en="Elaadrin Evengale",f=8}
+t[93835]={n="Confront Lorthuna",l=12,m=7,x=976,t=1,v=564,r=4294967373,p={93958},ex={92646},g={2991,3087,604},e={2991,1993,527},ga={{2991,3087,604,"Valennia Stormfist"},{2991,2112,554,"Valennia Stormfist"},{2991,2323,827,"Valennia Stormfist"}},o={2991,3091,582,2991,3006,104,2991,2991,65},gn="Valennia Stormfist",en="Elaadrin Evengale",f=8}
 t[93836]={n="The Fate of Zephras",l=12,m=7,x=976,t=1,v=585,r=8589934770,p={92646},g={2991,1997,938},e={2991,2119,549},o={2991,2119,549},gn="Ayessa Dawnsinger",en="Talaanis Shadowsong",f=8}
 t[93848]={n="Work Well Done",l=60,m=54,x=11220,t=4,v=1726,p={92833},g={1,5133,-3312},e={1,4409,-3469},gn="Tiala Whitemane",en="Ketharas",f=40}
-t[93862]={n="Crate Return",l=60,m=1,x=11220,t=3,v=2106,g={1,-374,-2454},e={1,-374,-2454},o={0,-9686,-1879,1,-421,-2423},gn="Dokimi",f=8}
+t[93862]={n="Crate Return",l=60,m=1,x=11220,t=3,v=2106,g={1,-374,-2454},e={1,-374,-2454},ga={{1,-374,-2454,"Dokimi"},{0,-9602,-1892,"Marcy Baker"}},ea={{1,-374,-2454,"Dokimi"},{0,-9602,-1892,"Marcy Baker"}},o={0,-9686,-1879,1,-421,-2423},gn="Dokimi",f=8}
 t[93926]={n="The Western Watch",l=8,m=5,x=580,t=1,v=351,p={92528},g={2991,3269,1689},e={2991,2657,1878},o={2991,2657,1878},gn="Constable Aonda",en="Peacekeeper Vaaniel",f=8}
 t[93927]={n="A Last Request",l=8,m=5,x=580,t=2,v=167,p={93926},g={2991,2657,1878},e={2991,3269,1689},o={2991,2579,1949,2991,2653,1873},gn="Peacekeeper Vaaniel",en="Constable Aonda",f=8}
-t[93928]={n="Of Mice and Milk",l=15,m=15,x=1320,t=3,v=203,r=4294967373,g={0,-11187,1760},e={0,-11629,-55},gn="Mouse",en="Hemet Nesingwary",f=40}
+t[93928]={n="Of Mice and Milk",l=15,m=15,x=1320,t=3,v=203,r=4294967373,g={0,-11187,1760},e={0,-11629,-55},ga={{0,-11187,1760,"Mouse"},{0,-10411,910,"Mouse"},{0,-11075,1879,"Mouse"},{0,-10658,1203,"Mouse"}},gn="Mouse",en="Hemet Nesingwary",f=40}
 t[93948]={n="Deliver the Signet",l=9,m=6,x=673,t=2,v=139,pg={92550,93927},g={2991,3269,1689},e={2991,2119,549},gn="Constable Aonda",en="Talaanis Shadowsong",f=40}
 end)()
 ;(function() local t = ns.Lib
-t[93949]={n="Bugged",l=8,m=6,x=580,t=2,v=174,p={93948},g={2991,2112,554},e={2991,2112,554},o={2991,2224,899,2991,2093,670,2991,2220,1008},gn="Valennia Stormfist",f=8}
-t[93951]={n="A Little Beauty",l=7,m=4,x=492,t=4,v=73,p={92514,93461},g={2991,3317,1734},e={2991,3317,1734},o={2991,2941,2223,2991,3042,2194,2991,2922,2362},gn="Taleen Shimmerthread",f=8}
+t[93949]={n="Bugged",l=8,m=6,x=580,t=2,v=174,p={93948},g={2991,2112,554},e={2991,2112,554},ga={{2991,2112,554,"Valennia Stormfist"},{2991,3087,604,"Valennia Stormfist"},{2991,2323,827,"Valennia Stormfist"}},ea={{2991,2112,554,"Valennia Stormfist"},{2991,3087,604,"Valennia Stormfist"},{2991,2323,827,"Valennia Stormfist"}},o={2991,2224,899,2991,2093,670,2991,2220,1008},gn="Valennia Stormfist",f=8}
+t[93951]={n="A Little Beauty",l=7,m=4,x=492,t=4,v=73,p={92514,93461},g={2991,3317,1734},e={2991,3317,1734},ga={{2991,3317,1734,"Taleen Shimmerthread"},{2991,3054,-69,"Taleen Shimmerthread"}},ea={{2991,3317,1734,"Taleen Shimmerthread"},{2991,3054,-69,"Taleen Shimmerthread"}},o={2991,2941,2223,2991,3042,2194,2991,2922,2362},gn="Taleen Shimmerthread",f=8}
 t[93952]={n="Balance Through Strength",l=57,m=54,x=10282,t=3,v=4112,g={1,4645,-1638},e={1,4645,-1638},o={1,4661,-2243,1,4730,-2069,1,4661,-2104},gn="Brerufa",f=8}
 t[93958]={n="The Inner Sanctum",l=12,m=7,x=976,t=2,v=348,p={92947},g={2991,3084,682},e={2991,3087,604},gn="Hyusaa Quickbreeze",en="Valennia Stormfist",f=40}
 t[93963]={n="Exploring the Alliance",l=13,m=7,x=1086,t=4,v=40,r=4294967296,p={94947},g={0,-8440,329},e={0,-8440,329},o={0,-4866,-1023,0,-4828,-1257,1,9663,2525},gn="Highlord Bolvar Fordragon",f=10}
@@ -4033,8 +4034,8 @@ t[94013]={n="Taming the Beast",l=10,m=10,x=770,t=2,v=239,r=12884901888,c=4,p={94
 t[94050]={n="Training the Beast",l=10,m=10,x=770,t=3,v=118,r=12884901888,c=4,p={94013},g={2991,2264,916},e={2991,2253,899},gn="Quel'ana Quickgale",en="Quel'dora Quickgale",f=44}
 t[94369]={n="The Fate of Zephras",l=12,m=7,x=976,t=1,v=686,r=4294967373,p={93835},g={2991,1993,527},e={2991,2119,549},o={2991,2119,549},gn="Elaadrin Evengale",en="Talaanis Shadowsong",f=8}
 t[94373]={n="Call of Earth",l=4,m=4,x=255,t=2,v=205,r=4,c=64,ex={1516,1519,92466},g={0,-6051,384},e={0,-6051,384},o={0,-6535,415,0,-6390,773,0,-6502,672},gn="Teo Hammerstorm",f=140}
-t[94374]={n="Call of Earth",l=4,m=4,x=255,t=2,v=110,r=4294967373,c=64,p={94373},ex={1517,1520,92467},g={0,-6051,384},e={1,-3031,-721},gn="Teo Hammerstorm",en="Minor Manifestation of Earth",f=44}
-t[94375]={n="Call of Earth",l=4,m=4,x=255,t=3,v=39,r=4294967373,c=64,p={94374},ex={1518,1521,92468},g={1,-3031,-721},e={0,-6051,384},gn="Minor Manifestation of Earth",en="Teo Hammerstorm",f=44}
+t[94374]={n="Call of Earth",l=4,m=4,x=255,t=2,v=110,r=4294967373,c=64,p={94373},ex={1517,1520,92467},g={0,-6051,384},e={1,-3031,-721},ea={{1,-3031,-721,"Minor Manifestation of Earth"},{1,-878,-4290,"Minor Manifestation of Earth"}},gn="Teo Hammerstorm",en="Minor Manifestation of Earth",f=44}
+t[94375]={n="Call of Earth",l=4,m=4,x=255,t=3,v=39,r=4294967373,c=64,p={94374},ex={1518,1521,92468},g={1,-3031,-721},e={0,-6051,384},ga={{1,-3031,-721,"Minor Manifestation of Earth"},{1,-878,-4290,"Minor Manifestation of Earth"},{0,-6051,384,"Teo Hammerstorm"}},gn="Minor Manifestation of Earth",en="Teo Hammerstorm",f=44}
 t[94399]={n="Ravasaur Provisions",l=60,m=58,x=11220,t=4,v=952,r=8589934770,g={1,-7789,-2117},e={1,-7789,-2117},o={1,-6883,-652,1,-7508,-1492,1,-7484,-1249},gn="Mor'vek",f=8}
 t[94411]={n="Meddlesome Mages",l=6,m=4,x=409,t=3,v=120,r=8589934770,p={92595},g={2991,3295,1812},e={2991,3295,1812},o={2991,3537,1616,2991,3512,1726,2991,3414,1728},gn="Illaya Amberwind",f=8}
 t[94413]={n="A Magical Affront",l=6,m=4,x=409,t=3,v=107,r=4294967373,p={92596},g={2991,3236,1728},e={2991,3236,1728},o={2991,3181,2108,2991,3185,2013,2991,3202,2199},gn="Rathiril Sunlance",f=8}
@@ -4046,7 +4047,7 @@ t[94436]={n="A Lesson in Divinity",l=12,m=12,x=976,t=2,v=244,r=16,p={94435},g={0
 t[94438]={n="A Lesson in Divinity",l=12,m=12,x=976,t=2,v=234,r=16,p={94436},g={0,2497,2044},e={0,2401,-884},gn="Deathguard Billmuth",en="Deathguard Falgan",f=168}
 t[94440]={n="A Lesson in Divinity",l=12,m=12,x=976,t=3,v=172,r=8589934770,p={94438},g={0,2401,-884},e={0,2497,2044},o={0,2552,-900,0,1855,2457,0,1986,2550},gn="Deathguard Falgan",en="Deathguard Billmuth",f=8}
 t[94441]={n="A Lesson in Divinity",l=12,m=12,x=976,t=3,v=150,r=16,p={94440},g={0,2497,2044},e={0,2491,2035},gn="Deathguard Billmuth",en="Danitha Morr",f=168}
-t[94449]={n="Call of Fire",l=10,m=10,x=770,t=3,v=118,r=4,c=64,g={0,-6051,384},e={0,-5348,-2527},gn="Teo Hammerstorm",en="Bruegs Kindleborn",f=172}
+t[94449]={n="Call of Fire",l=10,m=10,x=770,t=3,v=118,r=4,c=64,g={0,-6051,384},e={0,-5348,-2527},ga={{0,-6051,384,"Teo Hammerstorm"},{0,-4638,-1086,"Eldrun Stormbreaker"},{0,-5584,-532,"Eldrun Stormbreaker"}},gn="Teo Hammerstorm",en="Bruegs Kindleborn",f=172}
 t[94465]={n="Call of Fire",l=11,m=10,x=871,t=2,v=249,r=4294967373,c=64,g={0,-5348,-2527},e={0,-5702,-2882},gn="Bruegs Kindleborn",en="Braldir Ashmantle",f=44}
 t[94466]={n="Call of Fire",l=14,m=10,x=1201,t=4,v=128,r=4294967373,c=64,p={94465},g={0,-5702,-2882},e={0,-5702,-2882},o={1,-78,-3158,1,-3906,-1613,1,908,-4732},gn="Braldir Ashmantle",f=12}
 t[94467]={n="Call of Fire",l=14,m=10,x=1201,t=2,v=288,r=4294967373,c=64,p={94466},g={0,-5702,-2882},e={1,-244,-4022},o={1,-247,-4018},gn="Braldir Ashmantle",en="Brazier of the Dormant Flame",f=12}
@@ -4064,7 +4065,7 @@ t[94489]={n="The Wounds of Betrayal",l=12,m=8,x=976,t=4,v=46,pg={94485,94486,944
 t[94490]={n="Ripped Missive",l=12,m=9,x=976,t=3,v=210,pg={94485,94486,94487},e={2991,3506,794},en="Elegael Thornpaw",si="Ripped Missive",f=40}
 t[94491]={n="The Fate of the Den",l=12,m=8,x=976,t=3,v=150,p={94490},g={2991,3506,794},e={2991,2171,671},gn="Elegael Thornpaw",en="Lotheluum Starbreeze",f=40}
 t[94493]={n="A Sacrifice in Vain",l=11,m=8,x=871,t=1,v=605,ex={94484},g={2991,3506,794},e={2991,3506,794},gn="Elegael Thornpaw",f=40}
-t[94494]={n="Call of Water",l=20,m=20,x=1980,t=2,v=532,r=4294967373,c=64,g={0,-5584,-532},e={0,-4837,-3147},gn="Eldrun Stormbreaker",en="Norric Lochthane",f=44}
+t[94494]={n="Call of Water",l=20,m=20,x=1980,t=2,v=532,r=4294967373,c=64,g={0,-5584,-532},e={0,-4837,-3147},ga={{0,-4638,-1086,"Eldrun Stormbreaker"},{0,-5584,-532,"Eldrun Stormbreaker"}},gn="Eldrun Stormbreaker",en="Norric Lochthane",f=44}
 t[94495]={n="Call of Water",l=22,m=20,x=2274,t=2,v=579,r=4294967373,c=64,p={94494},g={0,-4837,-3147},e={0,-4256,-3111},gn="Norric Lochthane",en="Hervdana Saegrund",f=44}
 t[94497]={n="Call of Water",l=22,m=20,x=2274,t=1,v=1895,r=4294967373,c=64,p={94495},g={0,-4256,-3111},e={0,-4256,-3111},gn="Hervdana Saegrund",f=12}
 t[94499]={n="Call of Water",l=22,m=20,x=2274,t=1,v=1926,r=4294967373,c=64,p={94497},g={0,-4256,-3111},e={0,-4256,-3111},gn="Hervdana Saegrund",f=12}
@@ -4083,7 +4084,7 @@ t[94613]={n="My Kingdom for a Horse",l=38,m=36,x=5266,t=1,v=1445,r=4294967373,g=
 t[94614]={n="Freshwater Fiends",l=38,m=36,x=5266,t=2,v=1197,r=4294967373,g={0,-8827,-4554},e={0,-8827,-4554},o={0,-8332,-4022,0,-8949,-4362,0,-9077,-4363},gn="Benjy Wheeler",f=8}
 t[94615]={n="Foal Play",l=38,m=36,x=5266,t=1,v=1830,r=4294967373,p={94613},g={0,-8827,-4554},e={0,-8827,-4554},o={0,-8992,-4535},gn="Benjy Wheeler",f=8}
 t[94617]={n="Coyote Huntin'",l=38,m=36,x=5266,t=2,v=850,r=4294967373,p={94615},g={0,-8827,-4554},e={0,-8827,-4554},o={0,-9184,-4509,0,-9271,-4535,0,-9189,-4574},gn="Benjy Wheeler",f=8}
-t[94618]={n="Wheeler's Fleeing Steeds",l=38,m=36,x=5266,t=2,v=1134,r=4294967373,p={94615},g={0,-8827,-4554},e={0,-8827,-4554},gn="Benjy Wheeler",en="Lost Horse",f=40}
+t[94618]={n="Wheeler's Fleeing Steeds",l=38,m=36,x=5266,t=2,v=1134,r=4294967373,p={94615},g={0,-8827,-4554},e={0,-8827,-4554},ea={{0,-8827,-4554,"Lost Horse"},{0,-8614,-4482,"Lost Horse"}},gn="Benjy Wheeler",en="Lost Horse",f=40}
 t[94638]={n="Strength and Mercy",l=10,m=10,x=770,t=2,v=140,r=12884901888,p={94006},g={2991,2668,349},e={2991,2668,349},o={2991,2566,1237,2991,2516,1211},gn="Urs'endris",f=8}
 t[94668]={n="Bloodmaster's Ring",l=41,m=36,x=333,t=4,v=232,r=8589934770,pg={95424,95425},g={0,-6942,-5020},e={0,-7155,-5073},gn="Clugfist",en="Jezap Jinglesprocket",f=32}
 t[94669]={n="Pay to Play",l=41,m=36,x=333,t=4,v=469,r=8589934770,p={94668},g={0,-7155,-5073},e={0,-7155,-5073},gn="Jezap Jinglesprocket",f=32}
@@ -4109,7 +4110,7 @@ t[94777]={n="Divine Grace",l=10,m=10,x=770,t=3,v=118,r=1,c=16,ex={94773,94774,94
 t[94778]={n="Divine Grace",l=10,m=10,x=770,t=3,v=118,r=1,c=16,ex={94773,94774,94775,94776,94777,94779},g={0,-4612,-909},gn="High Priest Rohan",f=172}
 t[94779]={n="Divine Grace",l=10,m=10,x=770,t=3,v=118,r=1,c=16,ex={94773,94774,94775,94776,94777,94778},e={0,-8512,862},en="High Priestess Laurena",f=172}
 t[94782]={n="The Western Post",l=57,m=54,x=10282,t=3,v=2253,r=8589934770,p={95316},ex={91881},g={1,4321,-2600},e={1,5036,-1402},gn="Curious Crow",en="Zet'gan",f=40}
-t[94789]={n="Call of Air",l=30,m=30,x=3630,t=1,v=853,r=4294967373,c=64,g={0,-5584,-532},e={0,-796,-3019},gn="Eldrun Stormbreaker",en="Veyric Thunderhame",f=44}
+t[94789]={n="Call of Air",l=30,m=30,x=3630,t=1,v=853,r=4294967373,c=64,g={0,-5584,-532},e={0,-796,-3019},ga={{0,-4638,-1086,"Eldrun Stormbreaker"},{0,-5584,-532,"Eldrun Stormbreaker"}},gn="Eldrun Stormbreaker",en="Veyric Thunderhame",f=44}
 t[94792]={n="Taming the Beast",l=10,m=10,x=770,t=2,v=311,r=4294967373,c=4,g={0,-9472,105},e={0,-9472,105},o={0,-9773,-570,0,-9671,-515,0,-9784,-70},gn="Josephine Carson",f=12}
 t[94793]={n="Training the Beast",l=10,m=10,x=770,t=3,v=118,r=4294967373,c=4,p={94864},g={0,-9472,105},e={0,-9476,85},gn="Josephine Carson",en="Isaac Chan",f=44}
 t[94817]={n="Confounding Flash",l=10,m=10,x=770,t=3,v=118,r=64,c=16,ex={94821,94822,94823,94824,94825,94826},g={0,-4613,-907},e={0,-4613,-907},gn="High Priestess Mims",f=172}
@@ -4153,7 +4154,7 @@ t[94896]={n="Aid For The Refugees",l=11,m=8,x=871,t=4,v=91,g={2991,2201,560},e={
 t[94897]={n="The Fate of a Loved One",l=11,m=8,x=871,t=4,v=86,g={2991,2201,560},e={2991,2201,560},o={2991,3866,1061},gn="Ealaane Nimbuswalker",f=8}
 t[94907]={n="A Small Favor",l=44,m=36,x=6679,t=2,v=999,r=4294967373,p={94881},g={0,-9089,-5131},e={0,-9089,-5131},o={0,-8012,-3182},gn="Ashe Amberhall",f=8}
 t[94911]={n="Child of Nature",l=10,m=10,x=770,t=3,v=118,r=8589934592,g={1,-660,424},e={1,-1039,-282},gn="Muln Earthfury",en="Turak Runetotem",f=40}
-t[94912]={n="Child of Nature",l=10,m=10,x=770,t=4,v=59,r=4294967296,g={0,35,256},e={0,-8776,1100},gn="Archmage Ansirem Runeweaver",en="Sheldras Moontree",f=40}
+t[94912]={n="Child of Nature",l=10,m=10,x=770,t=4,v=59,r=4294967296,g={0,35,256},e={0,-8776,1100},ga={{0,35,256,"Archmage Ansirem Runeweaver"},{0,443,453,"Alfina Nightgaze"}},gn="Archmage Ansirem Runeweaver",en="Sheldras Moontree",f=40}
 t[94913]={n="Moonglade",l=10,m=10,x=770,t=4,v=55,r=8589934592,c=1024,g={1,-1039,-282},e={1,8020,-2679},gn="Turak Runetotem",en="Dendrite Starblaze",f=44}
 t[94914]={n="Moonglade",l=10,m=10,x=770,t=3,v=118,r=4294967296,c=1024,g={0,-8776,1100},e={1,8020,-2679},gn="Sheldras Moontree",en="Dendrite Starblaze",f=44}
 t[94923]={n="Hats Off",l=38,m=36,x=5266,t=2,v=866,r=4294967373,g={0,-9141,-3992},e={0,-9141,-3992},o={0,-9008,-4283},gn="Robbie Holmsby",f=8}
@@ -4167,9 +4168,9 @@ t[94930]={n="Lost Shipping Crate",l=38,m=36,x=5266,t=2,v=810,r=8589934770,ex={93
 t[94931]={n="Stolen Saws",l=38,m=36,x=5266,t=3,v=667,r=4294967373,g={0,-8500,-3890},e={0,-8500,-3890},o={0,-8742,-2815,0,-8555,-2936,0,-8588,-2867},gn="Halligan Turner",f=8}
 t[94946]={n="The Magical City of Dalaran",l=13,m=7,x=1086,t=3,v=167,r=4294967373,p={93089},g={2991,1993,527},e={0,449,439},gn="Elaadrin Evengale",en="Denaaris Stargale",f=40}
 t[94947]={n="Welcome to Azeroth",l=13,m=7,x=1086,t=4,v=135,r=4294967296,g={0,449,439},e={0,-8440,329},o={0,451,447},gn="Denaaris Stargale",en="Highlord Bolvar Fordragon",f=8}
-t[94961]={n="Biting the Hand",l=40,m=36,x=2375,t=2,v=975,g={0,-8129,-4186},e={0,-8129,-4186},o={0,-8072,-4154,0,-8035,-4200},gn="Fuzzle"}
+t[94961]={n="Biting the Hand",l=40,m=36,x=2375,t=2,v=975,g={0,-8129,-4186},e={0,-8129,-4186},ga={{0,-8129,-4186,"Fuzzle"},{0,-7986,-3880,"Fuzzle"}},ea={{0,-8129,-4186,"Fuzzle"},{0,-7986,-3880,"Fuzzle"}},o={0,-8072,-4154,0,-8035,-4200},gn="Fuzzle"}
 t[94962]={n="Bloodmaster's Ring",l=42,m=36,x=4312,t=1,v=5456,r=8589934770,p={94739},g={0,-7155,-5073},e={0,-7155,-5073},o={0,-7104,-5064},gn="Jezap Jinglesprocket",f=18}
-t[94963]={n="Biting the Hand",l=40,m=36,x=3125,t=1,v=1860,p={94961},g={0,-8129,-4186},e={0,-8009,-3909},o={0,-8009,-3909},gn="Fuzzle",en="Fuzzle's Treasure"}
+t[94963]={n="Biting the Hand",l=40,m=36,x=3125,t=1,v=1860,p={94961},g={0,-8129,-4186},e={0,-8009,-3909},ga={{0,-8129,-4186,"Fuzzle"},{0,-7986,-3880,"Fuzzle"}},o={0,-8009,-3909},gn="Fuzzle",en="Fuzzle's Treasure"}
 t[94964]={n="Bloodmaster's Ring",l=43,m=36,x=4450,t=1,v=4441,r=8589934770,p={94962},g={0,-7155,-5073},e={0,-7155,-5073},o={0,-7104,-5064},gn="Jezap Jinglesprocket",f=18}
 t[94965]={n="Bloodmaster's Ring",l=44,m=36,x=4650,t=1,v=4161,r=8589934770,p={94737},g={0,-7155,-5073},e={0,-7155,-5073},o={0,-7104,-5064},gn="Jezap Jinglesprocket",f=18}
 t[94968]={n="Eye of Mugg",l=45,m=40,x=11845,t=5,v=15793,r=8589934770,p={95278},g={0,-7941,-4773},e={0,-7941,-4773},gn="Krom'rosh",f=17}
@@ -4186,7 +4187,7 @@ t[94981]={n="Key Ingredients",l=41,m=38,x=5953,t=5,v=499,r=4294967373,p={94980},
 t[94982]={n="Eye of Mugg",l=45,m=40,x=6930,t=5,v=1961,r=4294967373,g={0,-9086,-5127},e={0,-9086,-5127},gn="Demar Brant",f=9}
 t[94983]={n="Twilight Mementos",l=42,m=38,x=6190,t=5,v=2733,r=4294967373,p={94890},g={0,-8054,-3381},e={0,-8054,-3381},gn="Sergeant Riftan",f=9}
 t[94984]={n="Tome of Twilight",l=44,m=39,x=6679,t=5,v=1890,r=4294967373,p={94907},g={0,-9089,-5131},e={0,-9089,-5131},gn="Ashe Amberhall",f=9}
-t[94992]={n="Rescue Roundup",l=38,m=36,x=5266,t=2,v=810,r=4294967373,p={94618},g={0,-8827,-4554},e={0,-8827,-4554},gn="Lost Horse",en="Benjy Wheeler",f=40}
+t[94992]={n="Rescue Roundup",l=38,m=36,x=5266,t=2,v=810,r=4294967373,p={94618},g={0,-8827,-4554},e={0,-8827,-4554},ga={{0,-8827,-4554,"Lost Horse"},{0,-8614,-4482,"Lost Horse"}},gn="Lost Horse",en="Benjy Wheeler",f=40}
 t[94997]={n="Lingering Essence",l=42,m=38,x=6190,t=2,v=1333,r=4294967373,p={94983},g={0,-8054,-3381},e={0,-9089,-5131},gn="Sergeant Riftan",en="Ashe Amberhall",f=40}
 t[94998]={n="Curios of Curiosity",l=42,m=38,x=6190,t=2,v=952,r=4294967373,p={94997},g={0,-9089,-5131},e={0,-9163,-5102},gn="Ashe Amberhall",en="Melanie Sable",f=40}
 t[94999]={n="Eyes for the Watchman",l=36,m=36,x=4831,t=3,v=743,r=4294967373,g={0,-9131,-3997},e={0,-8918,-3657},gn="Eleanor Holmsby",en="Watcher Fredericks",f=40}
@@ -4195,7 +4196,7 @@ t[95026]={n="Blight No More",l=58,m=54,x=10590,t=3,v=5415,r=8589934770,ex={92449
 t[95027]={n="Feathers in Flight",l=57,m=54,x=10282,t=4,v=1082,r=4294967373,ex={92609},g={1,5147,-1465},e={1,5147,-1465},o={1,4492,-3449,1,4402,-3422,1,4508,-3525},gn="Hnaz Blunderflame",f=8}
 t[95033]={n="On the Other Side",l=41,m=40,x=325,t=4,v=50,r=8589934770,g={0,-7931,-4710},e={1,-4376,270},gn="Tan'jani",en="Witch Doctor Uzer'i",f=32}
 t[95034]={n="The Debt",l=24,m=18,x=2587,t=1,v=1458,r=16,p={96204},g={0,519,1627},e={0,519,1627},o={0,519,1627},gn="Lumina Windsinger",f=136}
-t[95036]={n="A Moon-Kissed Blade",l=25,m=20,x=2750,t=5,v=687,r=16,p={95034},g={0,519,1627},e={0,516,1627},gn="Lumina Windsinger",en="Trevan Rol",f=137}
+t[95036]={n="A Moon-Kissed Blade",l=25,m=20,x=2750,t=5,v=687,r=16,p={95034},g={0,519,1627},e={0,516,1627},ea={{0,516,1627,"Trevan Rol"},{0,-161,-866,"Trevan Rol"}},gn="Lumina Windsinger",en="Trevan Rol",f=137}
 t[95041]={n="Data Hoarders",l=10,m=7,x=770,t=4,v=76,r=4294967373,g={0,-4802,-1248},e={0,-4802,-1248},o={0,-5224,530,0,-5315,546,0,-5212,455},gn="Jemma Quikswitch",f=8}
 t[95056]={n="Krol'dok No More!",l=42,m=40,x=6190,t=2,v=952,r=8589934770,f=40}
 t[95059]={n="Frazzlespark's Crate",l=36,m=36,x=4831,t=2,v=743,r=4294967373,g={0,-8177,-5631},e={0,-9086,-5127},gn="Friz Frazzlespark",en="Demar Brant",f=40}
@@ -4206,7 +4207,7 @@ t[95065]={n="Fishin' Time",l=12,m=7,x=976,t=5,v=61,r=4294967373,g={0,-8541,1269}
 t[95066]={n="The Rog'mar Situation",l=39,m=36,x=5491,t=2,v=845,r=4294967373,pg={95064,95426},g={0,-8536,-4777},e={0,-9086,-5127},gn="Watcher Cornelius",en="Demar Brant",f=40}
 t[95107]={n="Deeproar Down",l=58,m=54,x=10590,t=4,v=1179,g={1,4476,-1680},e={1,4466,-1680},o={1,4928,-1880,1,4885,-1880,1,4957,-1961},gn="Elder Mistpaw",en="Elder Pinespeaker",f=8}
 t[95108]={n="Mystic Mix",l=58,m=54,x=10590,t=4,v=1629,g={1,4466,-1680},e={1,4476,-1680},gn="Elder Pinespeaker",en="Elder Mistpaw",f=40}
-t[95111]={n="An Underrated Talent",l=25,m=20,x=2750,t=2,v=689,r=8589934770,p={95036},g={0,516,1627},e={0,-159,-867},gn="Trevan Rol",en="Ott",f=40}
+t[95111]={n="An Underrated Talent",l=25,m=20,x=2750,t=2,v=689,r=8589934770,p={95036},g={0,516,1627},e={0,-159,-867},ga={{0,516,1627,"Trevan Rol"},{0,-161,-866,"Trevan Rol"}},gn="Trevan Rol",en="Ott",f=40}
 t[95118]={n="Saltwater Savages",l=41,m=36,x=5953,t=2,v=1121,g={0,-8171,-5743},e={0,-8171,-5743},o={0,-8714,-5318,0,-8546,-5345},gn="Wharfmaster Whizzbuzz",f=8}
 t[95119]={n="Unfriendly Competition",l=43,m=38,x=3600,t=1,v=2175,g={0,-8171,-5743},e={0,-8171,-5743},o={0,-7852,-5917,0,-7728,-6060,0,-7944,-5922},gn="Wharfmaster Whizzbuzz"}
 t[95120]={n="WANTED: Old Rot-Chum",l=42,m=36,x=6190,t=2,v=891,g={0,-8209,-5699},e={0,-8171,-5743},o={0,-8811,-5660},gn="WANTED!",en="Wharfmaster Whizzbuzz",f=8}
@@ -4215,7 +4216,7 @@ t[95122]={n="Unchecked Expansion",l=44,m=38,x=3750,t=3,v=521,p={95119},g={0,-817
 t[95123]={n="A Blast Ye Scurvy Dogs!",l=44,m=38,x=6679,t=1,v=1817,p={95119},g={0,-8171,-5743},e={0,-8171,-5743},o={0,-7644,-5715,0,-7503,-5695,0,-7534,-5777},gn="Wharfmaster Whizzbuzz",f=8}
 t[95124]={n="Admiral Lamora",l=45,m=38,x=6930,t=3,v=676,p={95123},g={0,-8171,-5743},e={0,-8171,-5743},o={0,-7446,-6286,0,-7414,-6281},gn="Wharfmaster Whizzbuzz",f=8}
 t[95125]={n="Ott's Masterwork",l=25,m=20,x=2750,t=1,v=1439,r=8589934770,p={95111},g={0,-159,-867},e={0,-159,-867},o={0,-159,-867},gn="Ott",f=8}
-t[95126]={n="The Moonsilver Blade",l=25,m=20,x=2750,t=2,v=603,r=8589934770,p={95125},g={0,-159,-867},e={0,516,1627},gn="Ott",en="Trevan Rol",f=40}
+t[95126]={n="The Moonsilver Blade",l=25,m=20,x=2750,t=2,v=603,r=8589934770,p={95125},g={0,-159,-867},e={0,516,1627},ea={{0,516,1627,"Trevan Rol"},{0,-161,-866,"Trevan Rol"}},gn="Ott",en="Trevan Rol",f=40}
 t[95140]={n="Old Fire-Eye",l=26,m=20,x=2917,t=4,v=259,r=16,p={95126},g={0,519,1627},e={0,519,1627},o={0,-771,1370,0,-697,1386,0,-755,1270},gn="Lumina Windsinger",f=138}
 t[95141]={n="Report to Rog'mar",l=38,m=36,x=5266,t=3,v=526,r=8589934770,g={0,-12398,168},e={0,-7941,-4773},gn="Commander Aggro'gosh",en="Krom'rosh",f=40}
 t[95143]={n="Finding Tan'jani",l=38,m=36,x=5266,t=3,v=500,r=8589934770,g={0,-1004,-3556},e={0,-7931,-4710},gn="Tor'gan",en="Tan'jani",f=40}
@@ -4228,7 +4229,7 @@ t[95162]={n="Paletusk Harvesting",l=41,m=38,x=3300,t=3,v=544,r=8589934770,g={0,-
 t[95163]={n="Drive Them Back",l=40,m=38,x=3125,t=4,v=268,r=8589934770,g={0,-7375,-5321},e={0,-7375,-5321},o={0,-8466,-3082,0,-8454,-3189,0,-8801,-3579},gn="Na'zok",f=16}
 t[95165]={n="See Ya, Scallywags!",l=44,m=38,x=6679,t=2,v=1067,p={95123},g={0,-8171,-5743},e={0,-8171,-5743},o={0,-7301,-6174,0,-7417,-6286,0,-7741,-6300},gn="Wharfmaster Whizzbuzz",f=8}
 t[95181]={n="Twilight Scouting Report",l=42,m=36,x=6190,t=2,v=952,r=8589934770,f=40}
-t[95183]={n="Step One: Rock",l=41,m=38,x=1667,t=3,v=843,r=8589934770,p={95420},pg={95424,95425},g={0,-7304,-5267},e={0,-7172,-5151},o={0,-7291,-5112,0,-7401,-5141,0,-7453,-5098},gn="Gorgegut",en="Hamur",f=16}
+t[95183]={n="Step One: Rock",l=41,m=38,x=1667,t=3,v=843,r=8589934770,p={95420},pg={95424,95425},g={0,-7304,-5267},e={0,-7172,-5151},ga={{0,-7304,-5267,"Gorgegut"},{0,-7172,-5151,"Hamur"}},o={0,-7291,-5112,0,-7401,-5141,0,-7453,-5098},gn="Gorgegut",en="Hamur",f=16}
 t[95184]={n="The Sharpest of Blades",l=38,m=36,x=5266,t=1,v=2633,r=4294967373,p={95156},g={0,-9040,-5102},e={0,-9040,-5102},gn="Ember Bladewhisper",f=8}
 t[95189]={n="Crest of Lordaeron",l=22,m=15,x=2274,t=3,v=350,r=4294967373,ex={95204},e={0,-8322,531},en="Lady Dena Kennedy",si="Crest of Lordaeron",f=40}
 t[95194]={n="Our Man in Theramore",l=53,m=48,x=9094,t=2,v=2397,r=4294967373,g={0,-8815,362},e={1,-3612,-4450},gn="Master Mathias Shaw",en="Sully McCleary",f=40}
@@ -4287,7 +4288,7 @@ t[95380]={n="A Prolific Source",l=57,m=54,x=10282,t=3,v=3438,p={95317},g={1,4321
 t[95383]={n="Shipping and Handling",l=40,m=36,x=5720,t=2,v=1429,p={95296},g={1,-6942,-4883},e={1,-6979,-4869},gn="Wharfmaster Steamfizzle",en="Tazzik",f=40}
 t[95384]={n="Partial Mystical Notes",l=40,m=32,x=5720,t=3,v=479,e={0,-14419,415},o={0,-12667,-536,0,-12541,-758,0,-12704,-465},en="Dudd Fizzlescroll",f=8}
 t[95385]={n="Torn Mystical Scroll",l=43,m=35,x=6432,t=2,v=990,e={0,-14419,415},en="Dudd Fizzlescroll",f=40}
-t[95417]={n="The Purple Ones",l=40,m=36,x=400,t=3,v=395,r=8589934770,p={94727},g={0,-7986,-4317},e={0,-8019,-4220},gn="Clubtoe",en="Twilight Brute",f=32}
+t[95417]={n="The Purple Ones",l=40,m=36,x=400,t=3,v=395,r=8589934770,p={94727},g={0,-7986,-4317},e={0,-8019,-4220},ea={{0,-8112,-4138,"Twilight Brute"},{0,-7998,-4237,"Twilight Brute"}},gn="Clubtoe",en="Twilight Brute",f=32}
 t[95418]={n="Spread the Word",l=40,m=36,x=400,t=3,v=451,r=8589934770,p={95427},g={0,-7986,-4317},e={0,-7889,-4777},gn="Clubtoe",en="Tran'gul",f=32}
 t[95420]={n="Land of Giants",l=40,m=36,x=400,t=2,v=1067,r=8589934770,p={95418},g={0,-7889,-4777},e={0,-6942,-5020},gn="Tran'gul",en="Clugfist",f=32}
 t[95424]={n="Might Makes Right",l=41,m=36,x=3333,t=3,v=658,r=8589934770,p={95420},g={0,-6942,-5020},e={0,-6942,-5020},o={0,-7353,-5597,0,-7521,-5447},gn="Clugfist",f=16}
@@ -4306,13 +4307,13 @@ t[95495]={n="The Hermit Tanner",l=18,m=14,x=1702,t=2,v=408,r=8589934770,pg={9549
 t[95507]={n="Vrang's Game",l=18,m=14,x=1702,t=2,v=496,r=8589934770,g={1,787,-1815},e={1,787,-1815},o={1,532,-1719,1,656,-1755,1,758,-2109},gn="Vrang Wildgore",f=8}
 t[95508]={n="Unwelcome Guests",l=18,m=14,x=1702,t=2,v=562,r=8589934770,p={95621},g={1,842,-1633},e={1,842,-1633},o={1,842,-1623},gn="Walton",f=8}
 t[95511]={n="Your First Feline Friend",l=40,m=40,x=5720,t=3,v=544,r=8,p={97074},ex={96982,96989,96994,96996,96997,97017,97045,97046,97171,97446,98166,99326},g={1,10130,2533},e={1,10130,2533},o={1,10128,2528},gn="Lelanai",f=136}
-t[95534]={n="Strahnbrad Mystery",l=36,m=25,x=4831,t=2,v=762,e={0,-859,-490},o={0,649,-899},en="Kundric Zanden",si="Singed Note",f=8}
+t[95534]={n="Strahnbrad Mystery",l=36,m=25,x=4831,t=2,v=762,e={0,-859,-490},ea={{0,-859,-490,"Kundric Zanden"},{0,-51,-970,"Shara Blazen"}},o={0,649,-899},en="Kundric Zanden",si="Singed Note",f=8}
 t[95561]={n="Apple of My Eye",l=38,m=36,x=5266,t=1,v=1643,r=4294967373,p={94877},g={0,-9124,-4986},e={0,-9124,-4986},o={0,-9252,-4874,0,-9167,-4988,0,-9157,-4855},gn="Tessa Dawnbright",f=8}
 t[95562]={n="Cut Off the Heads",l=41,m=36,x=5953,t=2,v=1173,r=4294967373,pg={95642,95643},g={0,-7996,-4205},e={0,-7996,-4205},o={0,-8122,-4064},gn="Apprentice Claire",f=8}
 t[95568]={n="Seeds for a New Season",l=56,m=54,x=9979,t=3,v=4031,g={1,4409,-3469},e={1,4409,-3469},o={1,4638,-3666,1,4698,-3640,1,4492,-3458},gn="Ketharas",f=8}
 t[95569]={n="Hope for Hatchlings",l=56,m=54,x=9979,t=3,v=3044,g={1,4409,-3469},e={1,4409,-3469},o={1,4506,-3540,1,4614,-3665,1,4397,-3415},gn="Ketharas",f=8}
 t[95599]={n="The Old Key",l=42,m=35,x=6190,t=2,v=952,e={1,-4656,-63},en="Old Chest",f=40}
-t[95601]={n="The Purple Ones",l=40,m=36,x=4000,t=2,v=1227,r=8589934770,p={95417},g={0,-8019,-4220},e={0,-7986,-4317},o={0,-7977,-4263,0,-8070,-4249},gn="Twilight Brute",en="Clubtoe",f=16}
+t[95601]={n="The Purple Ones",l=40,m=36,x=4000,t=2,v=1227,r=8589934770,p={95417},g={0,-8019,-4220},e={0,-7986,-4317},ga={{0,-8112,-4138,"Twilight Brute"},{0,-7998,-4237,"Twilight Brute"}},o={0,-7977,-4263,0,-8070,-4249},gn="Twilight Brute",en="Clubtoe",f=16}
 t[95602]={n="Sickening Lights",l=40,m=36,x=4000,t=1,v=1521,r=8589934770,p={94727},g={0,-7986,-4317},e={0,-7986,-4317},o={0,-8057,-4331,0,-8080,-4176},gn="Clubtoe",f=16}
 t[95603]={n="Bats in the Belfry",l=38,m=36,x=5266,t=1,v=2596,r=4294967373,g={0,-9154,-4889},e={0,-9154,-4889},o={0,-9204,-4862,0,-9254,-4807},gn="Sister Rowland",f=8}
 t[95611]={n="Rites of Respect",l=56,m=54,x=9979,t=3,v=2149,p={93759},g={1,4409,-3469},e={1,4409,-3469},gn="Ketharas",f=40}
@@ -4398,7 +4399,7 @@ t[96027]={n="Might Over Magic",l=41,m=38,x=5953,t=2,v=1401,r=8589934770,o={0,-72
 t[96028]={n="Magic Over Might",l=40,m=38,x=5720,t=1,v=2015,r=8589934770,o={0,-7736,-5461,0,-7740,-5341,0,-7638,-5214},f=8}
 t[96031]={n="Camping 101: Leatherworking",l=6,m=4,x=409,t=3,v=91,r=4294967373,p={95998,96101,96604,96605,96606,96607,96608},ex={97906,97922,97934,97946,97958,97969},g={0,-5647,-498},e={0,-4743,-1020},o={0,-4743,-1020},gn="Eric Brighthammer",en="Gretta Finespindle",sk={165,1},f=72}
 t[96044]={n="Camping 101: Blacksmithing",l=6,m=4,x=409,t=3,v=131,r=4294967373,p={95998,96101,96604,96605,96606,96607,96608},ex={97900,97916,97928,97939,97952,97964},g={0,-5647,-498},e={0,-5582,-431},o={0,-5582,-431},gn="Eric Brighthammer",en="Tognus Flintfire",sk={164,1},f=72}
-t[96045]={n="Camping 101: Alchemy",l=6,m=4,x=409,t=2,v=136,r=4294967373,p={95998,96101,96604,96605,96606,96607,96608},ex={97899,97915,97927,97938,97951,97963},g={0,-4863,-1238},e={0,-4863,-1238},o={0,-4863,-1238},gn="Vosur Brakthel",sk={171,1},f=72}
+t[96045]={n="Camping 101: Alchemy",l=6,m=4,x=409,t=2,v=136,r=4294967373,p={95998,96101,96604,96605,96606,96607,96608},ex={97899,97915,97927,97938,97951,97963},g={0,-4863,-1238},e={0,-4863,-1238},ga={{0,-4863,-1238,"Vosur Brakthel"},{0,-5647,-498,"Eric Brighthammer"}},o={0,-4863,-1238},gn="Vosur Brakthel",sk={171,1},f=72}
 t[96046]={n="Camping 101: Mining",l=6,m=4,x=409,t=3,v=124,r=4294967373,p={95998,96101,96604,96605,96606,96607,96608},ex={97907,97923,97935,97948,97959,97970},g={0,-5647,-498},e={0,-5529,-661},o={0,-5529,-661},gn="Eric Brighthammer",en="Yarr Hammerstone",sk={186,1},f=72}
 t[96047]={n="Camping 101: First Aid",l=6,m=4,x=409,t=3,v=133,r=4294967373,p={95998,96101,96604,96605,96606,96607,96608},ex={97903,97919,97931,97942,97955,97965},g={0,-5647,-498},e={0,-5604,-521},o={0,-5604,-521},gn="Eric Brighthammer",en="Thamner Pol",sk={129,1},f=72}
 t[96050]={n="Camping 101: Fishing",l=6,m=4,x=409,t=3,v=102,r=4294967373,p={95998,96101,96604,96605,96606,96607,96608},ex={97904,97920,97932,97943,97956,97967},g={0,-5647,-498},e={0,-5198,55},o={0,-5198,55},gn="Eric Brighthammer",en="Paxton Ganter",sk={356,1},f=72}
@@ -4406,7 +4407,7 @@ t[96055]={n="Camping 101: Herbalism",l=6,m=4,x=409,t=3,v=92,r=4294967373,p={9599
 t[96056]={n="Camping 101: Skinning",l=6,m=4,x=409,t=3,v=91,r=4294967373,p={95998,96101,96604,96605,96606,96607,96608},ex={97908,97924,97936,97949,97960,97971},g={0,-5647,-498},e={0,-4741,-1029},o={0,-4741,-1029},gn="Eric Brighthammer",en="Balthus Stoneflayer",sk={393,1},f=72}
 t[96057]={n="Camping 101: Tailoring",l=6,m=4,x=409,t=4,v=90,r=4294967373,p={95998,96101,96604,96605,96606,96607,96608},ex={96102,97925,97937,97950,97961,97972,97973},g={0,-5647,-498},e={0,-4716,-1060},o={0,-4716,-1060},gn="Eric Brighthammer",en="Uthrar Threx",sk={197,1},f=72}
 t[96058]={n="Camping 101: Engineering",l=6,m=4,x=409,t=3,v=124,r=4294967373,p={95998,96101,96604,96605,96606,96607,96608},ex={97902,97918,97930,97941,97954,98285,98287},g={0,-5647,-498},e={0,-5531,-669},o={0,-5531,-669},gn="Eric Brighthammer",en="Bronk Guzzlegear",sk={202,1},f=72}
-t[96059]={n="Camping 101: Enchanting",l=6,m=4,x=409,t=2,v=136,r=4294967373,p={95998,96101,96604,96605,96606,96607,96608},ex={97901,97917,97929,97940,97953,98284,98286},g={0,-4809,-1190},e={0,-4809,-1190},o={0,-4809,-1190},gn="Thonys Pillarstone",sk={333,1},f=72}
+t[96059]={n="Camping 101: Enchanting",l=6,m=4,x=409,t=2,v=136,r=4294967373,p={95998,96101,96604,96605,96606,96607,96608},ex={97901,97917,97929,97940,97953,98284,98286},g={0,-4809,-1190},e={0,-4809,-1190},ga={{0,-4809,-1190,"Thonys Pillarstone"},{0,-5647,-498,"Eric Brighthammer"}},o={0,-4809,-1190},gn="Thonys Pillarstone",sk={333,1},f=72}
 t[96060]={n="Tempered Expectations",l=42,m=35,x=6190,t=5,v=952,p={93546},g={1,-2977,1164},e={1,-2977,1164},gn="Vindael",f=41}
 t[96063]={n="Gaseous Gold",l=38,m=36,x=3625,t=2,v=760,g={0,-8038,-5199},e={0,-8038,-5199},o={0,-8366,-4867,0,-8239,-4976,0,-8429,-4894},gn="Sleebo Fizzlespout"}
 t[96067]={n="Rock 'em and Sock 'em",l=40,m=36,x=2375,t=2,v=789,p={96063},g={0,-8038,-5199},e={0,-8038,-5199},o={0,-8041,-5199},gn="Sleebo Fizzlespout"}
@@ -4434,15 +4435,15 @@ t[96130]={n="Chakuyak",l=5,m=4,x=330,t=3,v=50,r=8589934770,c=4,p={757},g={1,-218
 t[96131]={n="An Oldstone But An Old Friend",l=58,m=54,x=10590,t=3,v=2688,p={96321},g={1,4321,-2600},e={1,4409,-3469},gn="Curious Crow",en="Ketharas",f=40}
 t[96135]={n="Heed My Call",l=40,m=30,x=5720,t=2,v=863,r=4294967373,p={79358},ex={79366},g={0,-796,-3019},e={0,-796,-3019},o={1,-5220,-1996,1,-5095,-2082,1,-4991,-1994},gn="Veyric Thunderhame",f=8}
 t[96136]={n="Call of Air",l=35,m=30,x=4620,t=2,v=970,r=8589934592,c=64,ex={1531,1532},g={1,-660,424},e={1,-5218,-2789},gn="Alaana Stormwalker",en="Prate Cloudseer",f=44}
-t[96137]={n="Ira's Dagger",l=25,m=18,x=2750,t=4,v=143,r=4294967373,g={0,251,-1471},e={0,-10574,-1127},o={0,-10271,-1013,0,-10872,-658,0,-10772,-787},gn="Bath'rah the Windwatcher",en="Sirra Von'Indi",f=8}
+t[96137]={n="Ira's Dagger",l=25,m=18,x=2750,t=4,v=143,r=4294967373,g={0,251,-1471},e={0,-10574,-1127},ga={{0,251,-1471,"Bath'rah the Windwatcher"},{0,-10574,-1127,"Sirra Von'Indi"}},o={0,-10271,-1013,0,-10872,-658,0,-10772,-787},gn="Bath'rah the Windwatcher",en="Sirra Von'Indi",f=8}
 t[96138]={n="Merrick's Bow",l=30,m=18,x=3630,t=3,v=421,r=4294967373,g={0,-10574,-1127},e={0,-10574,-1127},o={0,-10973,-58,0,-11096,-89,0,-11117,-176},gn="Sirra Von'Indi",f=8}
 t[96139]={n="The Valor Family",l=23,m=18,x=2428,t=4,v=265,r=4294967373,g={0,-10574,-1127},e={0,-10574,-1127},o={0,-10717,264},gn="Sirra Von'Indi",f=8}
 t[96145]={n="Past Wing and Claw",l=58,m=55,x=10590,t=4,v=1629,g={1,5098,-2385},e={1,4825,-2816},gn="Lisbael Highfeather",en="Phoebe Highfeather",f=40}
-t[96204]={n="The Windshaper's Wrath",l=22,m=18,x=2274,t=2,v=760,r=8589934770,p={91862},g={0,1014,695},e={0,519,1627},o={0,792,697,0,1014,695,0,715,762},gn="Lumina Windsinger",f=8}
+t[96204]={n="The Windshaper's Wrath",l=22,m=18,x=2274,t=2,v=760,r=8589934770,p={91862},g={0,1014,695},e={0,519,1627},ga={{0,1014,695,"Lumina Windsinger"},{0,715,762,"Lumina Windsinger"}},o={0,792,697,0,1014,695,0,715,762},gn="Lumina Windsinger",f=8}
 t[96209]={n="The Ancient, Orokai",l=58,m=54,x=10590,t=3,v=2834,p={92612},g={1,8020,-2679},e={1,7820,-2337},gn="Dendrite Starblaze",en="Orokai",f=40}
 t[96222]={n="Khan Hratha",l=42,m=35,x=6190,t=2,v=1363,g={1,-1913,2278},e={1,-1913,2278},o={1,-1107,2903},gn="Umarak",f=8}
 t[96241]={n="Talkin' bout Toxins, Mon",l=29,m=23,x=3445,t=2,v=577,r=8589934770,g={1,-582,479},e={1,-582,479},o={1,-187,433,1,-90,407,1,-304,442},gn="Mazu'kon",f=8}
-t[96243]={n="Call of Earth",l=4,m=4,x=255,t=3,v=39,r=68,c=64,g={0,-5584,-532},e={0,-6051,384},gn="Eldrun Stormbreaker",en="Teo Hammerstorm",f=172}
+t[96243]={n="Call of Earth",l=4,m=4,x=255,t=3,v=39,r=68,c=64,g={0,-5584,-532},e={0,-6051,384},ga={{0,-4638,-1086,"Eldrun Stormbreaker"},{0,-5584,-532,"Eldrun Stormbreaker"}},gn="Eldrun Stormbreaker",en="Teo Hammerstorm",f=172}
 t[96246]={n="Blackmaw Pouches",l=60,m=55,x=11220,t=5,v=2726,p={97327},g={1,4026,-5407},e={1,4026,-5407},o={1,4506,-5075,1,4399,-5111,1,4182,-5275},gn="Ekkal",f=9}
 t[96252]={n="Tarnished Treasures",l=58,m=55,x=10590,t=3,v=1894,g={1,4825,-2816},e={1,4825,-2816},o={1,4977,-2484,1,4957,-2595,1,4922,-2703},gn="Phoebe Highfeather",f=8}
 t[96255]={n="Amalgamated Marrow",l=58,m=54,x=10590,t=3,v=2716,p={96435},g={1,4446,-2340},e={1,4603,-2611},o={1,4443,-2336},gn="Bone Pile",en="Felflick",f=10}
@@ -4583,11 +4584,11 @@ t[97003]={n="Chol'aruk the Ravener",l=21,m=15,x=2125,t=2,v=425,r=8589934770,g={1
 t[97005]={n="Chol'aruk the Ravener",l=21,m=15,x=2125,t=3,v=341,r=4294967373,g={1,-1049,-3650},e={1,-1049,-3650},o={1,-218,-3204},gn="Bainham",f=8}
 t[97006]={n="Notarized Claim",l=60,m=54,x=11220,t=4,v=1726,r=8589934770,g={0,1630,348},e={0,1602,204},gn="Abigail Sawyer",en="Royal Overseer Bauhaus",f=40}
 t[97007]={n="Wood Remains",l=57,m=54,x=10282,t=4,v=1582,r=8589934770,g={0,1602,204},e={0,1630,348},gn="Royal Overseer Bauhaus",en="Abigail Sawyer",f=40}
-t[97009]={n="Maerion's Misery",l=59,m=56,x=10903,t=3,v=4156,g={1,5700,-3125},e={1,5700,-3125},o={1,5448,-2955,1,5702,-3076,1,5332,-2937},gn="Maerion Thaelemaches",f=8}
-t[97010]={n="Blind Vengeance",l=59,m=56,x=10903,t=4,v=1677,p={97009},g={1,5700,-3125},e={1,5700,-3125},gn="Maerion Thaelemaches",f=40}
+t[97009]={n="Maerion's Misery",l=59,m=56,x=10903,t=3,v=4156,g={1,5700,-3125},e={1,5700,-3125},ga={{1,5700,-3125,"Maerion Thaelemaches"},{1,5531,-2777,"Maerion Thaelemaches"}},ea={{1,5700,-3125,"Maerion Thaelemaches"},{1,5531,-2777,"Maerion Thaelemaches"}},o={1,5448,-2955,1,5702,-3076,1,5332,-2937},gn="Maerion Thaelemaches",f=8}
+t[97010]={n="Blind Vengeance",l=59,m=56,x=10903,t=4,v=1677,p={97009},g={1,5700,-3125},e={1,5700,-3125},ga={{1,5700,-3125,"Maerion Thaelemaches"},{1,5531,-2777,"Maerion Thaelemaches"}},ea={{1,5700,-3125,"Maerion Thaelemaches"},{1,5531,-2777,"Maerion Thaelemaches"}},gn="Maerion Thaelemaches",f=40}
 t[97017]={n="Your First Riding Ram",l=40,m=40,x=5720,t=3,v=706,r=4,ex={95511,96982,96989,96994,96996,96997,97045,97046,97171,97446,98166,99326},g={0,-5537,-1324},e={0,-5537,-1324},o={0,-5528,-1356},gn="Veron Amberstill",f=136}
 t[97018]={n="Learning to Ride",l=40,m=40,x=5720,t=1,v=1881,r=4,ex={97074,97170,97188,97194,97200,97203,97204,97205},g={0,-5522,-1347},e={0,-5537,-1324},o={0,-5522,-1340},gn="Ultham Ironhorn",en="Veron Amberstill",f=136}
-t[97022]={n="Report to Danitha",l=40,m=40,x=5720,t=2,v=1232,r=16,c=2,g={0,2476,2048},e={0,2491,2035},gn="Alodan the Hopeful",en="Danitha Morr",f=172}
+t[97022]={n="Report to Danitha",l=40,m=40,x=5720,t=2,v=1232,r=16,c=2,g={0,2476,2048},e={0,2491,2035},ga={{0,2476,2048,"Alodan the Hopeful"},{1,-952,252,"Alodan the Hopeful"},{0,1782,417,"Garen Largo"}},gn="Alodan the Hopeful",en="Danitha Morr",f=172}
 t[97045]={n="Your First Horse",l=40,m=40,x=5720,t=3,v=711,r=1,ex={95511,96982,96989,96994,96996,96997,97017,97046,97171,97446,98166,99326},g={0,-9455,-1385},e={0,-9455,-1385},o={0,-9439,-1392},gn="Katie Hunter",f=136}
 t[97046]={n="Your First Mechanostrider",l=40,m=40,x=5720,t=3,v=544,r=64,ex={95511,96982,96989,96994,96996,96997,97017,97045,97171,97446,98166,99326},g={0,-5452,-617},e={0,-5452,-617},o={0,-5458,-617},gn="Milli Featherwhistle",f=136}
 t[97047]={n="The Cook in the Cage",l=38,m=30,x=5266,t=2,v=1031,g={0,-11505,-606},e={0,-11505,-606},o={0,-11459,-923,0,-11447,-803,0,-11355,-920},gn="Wendel Mathers",f=8}
@@ -4596,12 +4597,12 @@ t[97049]={n="Essence of Seeping Slimes",l=60,m=55,x=11220,t=3,v=2172,r=858993477
 t[97074]={n="Learning to Ride",l=40,m=40,x=5720,t=1,v=2662,r=8,ex={97018,97170,97188,97194,97200,97203,97204,97205},g={1,10126,2529},e={1,10130,2533},o={1,10126,2529},gn="Jartsam",en="Lelanai",f=136}
 t[97119]={n="Now We're Cooking",l=57,m=54,x=10282,t=3,v=5141,r=8589934770,g={1,5082,-1371},e={1,5082,-1371},gn="Ortak Lomgok",f=8}
 t[97130]={n="Ancient Gurubashi Secrets",l=40,m=34,x=5720,t=5,v=1619,r=4294967373,g={0,117,352},e={0,117,352},gn="Archmage Timear",f=9}
-t[97168]={n="Material Assistance",l=60,m=58,x=11220,t=5,v=367,r=4294967373,c=64,g={0,-5584,-532},e={0,-5584,-532},o={1,-6333,-1996,1,-6310,-1900,1,-6384,-1872},gn="Eldrun Stormbreaker",f=13}
-t[97169]={n="The Darkreaver Menace",l=60,m=58,x=11220,t=2,v=6898,c=64,g={0,-5584,-532},e={0,-5584,-532},gn="Eldrun Stormbreaker",f=12}
+t[97168]={n="Material Assistance",l=60,m=58,x=11220,t=5,v=367,r=4294967373,c=64,g={0,-5584,-532},e={0,-5584,-532},ga={{0,-4638,-1086,"Eldrun Stormbreaker"},{0,-5584,-532,"Eldrun Stormbreaker"}},ea={{0,-4638,-1086,"Eldrun Stormbreaker"},{0,-5584,-532,"Eldrun Stormbreaker"}},o={1,-6333,-1996,1,-6310,-1900,1,-6384,-1872},gn="Eldrun Stormbreaker",f=13}
+t[97169]={n="The Darkreaver Menace",l=60,m=58,x=11220,t=2,v=6898,c=64,g={0,-5584,-532},e={0,-5584,-532},ga={{0,-4638,-1086,"Eldrun Stormbreaker"},{0,-5584,-532,"Eldrun Stormbreaker"}},ea={{0,-4638,-1086,"Eldrun Stormbreaker"},{0,-5584,-532,"Eldrun Stormbreaker"}},gn="Eldrun Stormbreaker",f=12}
 t[97170]={n="Learning to Ride",l=40,m=40,x=5720,t=1,v=1893,r=1,ex={97018,97074,97188,97194,97200,97203,97204,97205},g={0,-9441,-1391},e={0,-9455,-1385},o={0,-9441,-1391},gn="Randal Hunter",en="Katie Hunter",f=136}
 t[97171]={n="Your First Horse",l=40,m=40,x=5720,t=3,v=542,r=1,ex={95511,96982,96989,96994,96996,96997,97017,97045,97046,97446,98166,99326},g={0,-3646,-744},e={0,-3646,-744},o={0,-3642,-724},gn="Unger Statforth",f=136}
 t[97173]={n="Blackmaw Magic",l=59,m=52,x=10903,t=5,v=3086,r=4294967373,g={0,117,352},e={0,117,352},gn="Archmage Timear",f=9}
-t[97174]={n="A Worthy Endeavor",l=60,m=60,x=11220,t=4,v=1726,r=8589934770,c=2,g={0,2476,2048},e={0,2491,2035},gn="Alodan the Hopeful",en="Danitha Morr",f=44}
+t[97174]={n="A Worthy Endeavor",l=60,m=60,x=11220,t=4,v=1726,r=8589934770,c=2,g={0,2476,2048},e={0,2491,2035},ga={{0,2476,2048,"Alodan the Hopeful"},{1,-952,252,"Alodan the Hopeful"},{0,1782,417,"Garen Largo"}},gn="Alodan the Hopeful",en="Danitha Morr",f=44}
 t[97175]={n="Due Sacrifice",l=60,m=60,x=11220,t=3,v=1726,r=8589934770,g={0,2491,2035},e={1,1461,-4182},gn="Danitha Morr",en="Zayus",f=40}
 t[97176]={n="Exorcising Terrordale",l=60,m=60,x=11220,t=4,v=710,c=2,g={0,2491,2035},e={0,2491,2035},o={0,3080,-2719,0,3185,-2724,0,3068,-2816},gn="Danitha Morr",f=12}
 t[97177]={n="Acts of Mercy",l=60,m=60,x=11220,t=3,v=1726,r=8589934770,g={1,1461,-4182},e={0,2491,2035},gn="Zayus",en="Danitha Morr",f=40}
@@ -4630,7 +4631,7 @@ t[97234]={n="Reading Room",l=18,m=13,x=1702,t=2,v=367,r=4294967373,g={0,-8719,10
 t[97236]={n="Fang of Githyiss",l=5,m=1,x=330,t=3,v=51,r=4294967373,e={1,10418,871},en="Gilshalan Windwalker",si="Fang of Githyiss",f=40}
 t[97237]={n="Shelf Picked",l=18,m=13,x=1702,t=4,v=84,r=4294967373,p={97234},g={0,-8345,419},e={0,-8719,1049},o={0,-8347,401},gn="Donyal Tovald",en="Roy Lewells",f=8}
 t[97242]={n="Yelmak's Medley",l=15,m=9,x=1320,t=3,v=179,r=8589934770,g={1,1955,-4467},e={1,1955,-4467},o={1,1985,-4645,1,1990,-4683},gn="Kor'geld",f=8}
-t[97243]={n="Call of Fire",l=10,m=10,x=770,t=2,v=192,r=8589934592,c=64,p={98517},ex={1524},g={2991,2045,988},e={2991,1760,1383},gn="Sessaria Skystride",en="Olariaan Swiftburn",f=44}
+t[97243]={n="Call of Fire",l=10,m=10,x=770,t=2,v=192,r=8589934592,c=64,p={98517},ex={1524},g={2991,2045,988},e={2991,1760,1383},ga={{2991,2045,988,"Sessaria Skystride"},{2991,3291,1817,"Aarnor Galestrike"}},gn="Sessaria Skystride",en="Olariaan Swiftburn",f=44}
 t[97244]={n="Call of Fire",l=10,m=10,x=770,t=2,v=144,r=8589934770,c=64,p={97243},g={2991,1760,1383},e={2991,1760,1383},o={2991,2594,649},gn="Olariaan Swiftburn",f=12}
 t[97245]={n="Call of Fire",l=10,m=10,x=770,t=2,v=144,r=8589934770,c=64,p={97244},g={2991,1760,1383},e={2991,1760,1383},o={2991,2405,1873},gn="Olariaan Swiftburn",f=12}
 t[97246]={n="Meal Appeal",l=15,m=5,x=1320,t=2,v=317,r=8589934770,g={1,1599,-4462},e={1,1775,-4483},gn="Thatog",en="Borstan",f=40}
@@ -4638,7 +4639,7 @@ t[97249]={n="Favorite Food",l=15,m=5,x=1320,t=2,v=284,r=8589934770,p={97246},g={
 t[97250]={n="Wrongly Blamed, Justly Corrected",l=23,m=18,x=2428,t=4,v=184,r=8589934770,g={1,-2392,-1899},e={1,-2392,-1899},o={1,-3590,-2358},gn="Grunt Logmar",f=10}
 t[97253]={n="Parts and Pieces",l=15,m=9,x=1320,t=3,v=195,g={1,-841,-3768},e={1,-841,-3768},o={1,-1397,-3665,1,-1374,-3599,1,-1691,-3609},gn="Wrenix the Wretched",f=8}
 t[97257]={n="Call of Fire",l=10,m=10,x=770,t=3,v=124,r=8589934770,c=64,p={97245},g={2991,1760,1383},e={2991,2045,988},o={2991,2034,983,2991,1771,1383},gn="Olariaan Swiftburn",en="Sessaria Skystride",f=12}
-t[97263]={n="Your Package Has Arrived",l=2,m=1,x=118,t=4,v=18,r=4294967373,g={0,-4826,-1285},e={0,-5584,-532},gn="Misplaced Packages",en="Eldrun Stormbreaker",f=40}
+t[97263]={n="Your Package Has Arrived",l=2,m=1,x=118,t=4,v=18,r=4294967373,g={0,-4826,-1285},e={0,-5584,-532},ea={{0,-4638,-1086,"Eldrun Stormbreaker"},{0,-5584,-532,"Eldrun Stormbreaker"}},gn="Misplaced Packages",en="Eldrun Stormbreaker",f=40}
 t[97264]={n="Shardtooth Pulling",l=58,m=55,x=10590,t=2,v=6297,r=8589934770,g={1,7928,-4456},e={1,7928,-4456},o={1,7854,-4502,1,7850,-4609,1,7381,-4609},gn="Sar Browneye",f=8}
 t[97265]={n="Hate the Hatefury",l=33,m=28,x=4210,t=4,v=265,r=8589934770,g={1,-1557,3096},e={1,-1557,3096},o={1,-172,901,1,-62,667,1,-289,897},gn="Aka'rai",f=8}
 t[97270]={n="Brawl at the Maul",l=60,m=55,x=11220,t=3,v=1726,e={1,-3763,1135},en="Griniblix the Spectator",f=40}
@@ -4648,8 +4649,8 @@ t[97279]={n="Wayward Weapons",l=2,m=1,x=118,t=4,v=21,r=8589934770,g={1,-600,-418
 t[97281]={n="A Simmering Storm",l=11,m=7,x=871,t=3,v=181,e={1,1000,-4414},en="Rezlak",si="Dull Storm Orb",f=40}
 t[97282]={n="Stormy Potential",l=10,m=6,x=770,t=2,v=177,p={97281},g={1,1000,-4414},e={1,1000,-4414},o={1,775,-4038,1,772,-4104,1,953,-4133},gn="Rezlak",f=8}
 t[97284]={n="Vahlarriel's Vengeance",l=33,m=30,x=4210,t=3,v=476,r=4294967373,p={1465},g={1,98,1246},e={1,98,1246},o={1,-417,1738,1,-414,1854,1,-314,1747},gn="Vahlarriel Demonslayer",f=8}
-t[97286]={n="Research Access",l=20,m=1,x=1980,t=2,v=305,p={78124,78127,78142,78143,78145,78146,78147,78148,78149,79091,79092,79093,79094,79095,79096,79097,79535,79947,79948,79949,79950,79951,79952,79953,81947,81949,81951,81952,81953,81954,81955,81956,84395,84396,84397,84398,84399,84400,84401,84402},g={0,1667,169},e={0,1667,169},gn="Owen Thadd",f=40}
-t[97287]={n="Shrewd Negotiations",l=33,m=24,x=4210,t=2,v=648,r=8589934770,p={92458,96984},g={0,-45,-905},e={0,380,386},gn="Magus Wordeen Voidglare",en="Archmage Celindra",f=40}
+t[97286]={n="Research Access",l=20,m=1,x=1980,t=2,v=305,p={78124,78127,78142,78143,78145,78146,78147,78148,78149,79091,79092,79093,79094,79095,79096,79097,79535,79947,79948,79949,79950,79951,79952,79953,81947,81949,81951,81952,81953,81954,81955,81956,84395,84396,84397,84398,84399,84400,84401,84402},g={0,1667,169},e={0,1667,169},ga={{0,1667,169,"Owen Thadd"},{0,-8998,873,"Garion Wendell"}},ea={{0,1667,169,"Owen Thadd"},{0,-8998,873,"Garion Wendell"}},gn="Owen Thadd",f=40}
+t[97287]={n="Shrewd Negotiations",l=33,m=24,x=4210,t=2,v=648,r=8589934770,p={92458,96984},g={0,-45,-905},e={0,380,386},ea={{0,380,386,"Archmage Celindra"},{0,404,569,"Image of Archmage Modera"}},gn="Magus Wordeen Voidglare",en="Archmage Celindra",f=40}
 t[97288]={n="Unending Torment",l=21,m=15,x=2125,t=2,v=539,r=8589934770,e={0,1434,405},en="Master Apothecary Faranell",si="Abominable Head",f=40}
 t[97289]={n="Unending Torment",l=21,m=15,x=2125,t=2,v=531,r=8589934770,p={97288},g={0,1434,405},e={0,1483,433},gn="Master Apothecary Faranell",en="Unfinished Abomination",f=40}
 t[97290]={n="Unending Torment",l=21,m=15,x=2125,t=2,v=510,r=8589934770,p={97289},g={0,1483,433},e={0,1434,405},gn="Unfinished Abomination",en="Master Apothecary Faranell",f=40}
@@ -4687,7 +4688,7 @@ t[97540]={n="Oasis",l=50,m=40,x=8250,t=2,v=1269,g={1,-9286,-2413},e={1,-9286,-24
 t[97558]={n="Hides for the Forsaken",l=11,m=6,x=650,t=4,v=65,r=8589934770,g={0,2026,77},e={0,2026,77},o={0,2123,137,0,2184,150,0,2328,769},gn="Shelene Rhobart"}
 t[97617]={n="Safety Checks",l=40,m=35,x=5720,t=3,v=542,r=4294967373,g={0,-6104,-3437},e={0,-6104,-3437},o={0,-6434,-3405,0,-7025,-3318,0,-7083,-3315},gn="Dorgaron",f=8}
 t[97663]={n="Supplies and Studies",l=40,m=34,x=5720,t=2,v=880,g={0,-6656,-2181},e={0,-6656,-2181},gn="Mus'hale",f=40}
-t[97821]={n="Mirage Mirror",l=42,m=37,x=6190,t=3,v=872,e={0,-6104,-3437},o={0,-7110,-2832,0,-7138,-2465,0,-7023,-2834},en="Dorgaron",f=8}
+t[97821]={n="Mirage Mirror",l=42,m=37,x=6190,t=3,v=872,e={0,-6104,-3437},ea={{0,-6104,-3437,"Dorgaron"},{0,-6656,-2181,"Mus'hale"}},o={0,-7110,-2832,0,-7138,-2465,0,-7023,-2834},en="Dorgaron",f=8}
 t[97883]={n="End of the Dark Horde",l=60,m=60,x=11220,t=3,v=1726,g={0,-8815,362},e={0,-8986,556},gn="Master Mathias Shaw",en="Major Mattingly",f=40}
 t[97884]={n="Armory of Sunnyglade",l=40,m=36,x=5720,t=4,v=256,r=8589934770,g={0,1693,282},e={0,1693,282},o={0,-8080,-4166},gn="Mirelle Tremayne",f=8}
 t[97891]={n="Prompt Potion Runner",l=16,m=9,x=1443,t=3,v=222,r=8589934770,g={0,1528,311},e={0,1404,426},gn="Alessandro Luca",en="Doctor Martin Felben",f=40}
@@ -4756,12 +4757,12 @@ t[97968]={n="Camping 101: Herbalism",l=6,m=4,x=409,t=4,v=57,p={95998,96101,96604
 t[97969]={n="Camping 101: Leatherworking",l=6,m=4,x=409,t=3,v=126,p={95998,96101,96604,96605,96606,96607,96608},ex={96031,97906,97922,97934,97946,97958},g={2991,3295,1912},e={2991,3306,1745},o={2991,3306,1745},gn="Raan Wildwind",en="Indari Sunseam",sk={165,1},f=72}
 t[97970]={n="Camping 101: Mining",l=6,m=4,x=409,t=3,v=126,p={95998,96101,96604,96605,96606,96607,96608},ex={96046,97907,97923,97935,97948,97959},g={2991,3295,1912},e={2991,3302,1739},o={2991,3302,1739},gn="Raan Wildwind",en="Messana Crestwind",sk={186,1},f=72}
 t[97971]={n="Camping 101: Skinning",l=6,m=4,x=409,t=3,v=130,p={95998,96101,96604,96605,96606,96607,96608},ex={96056,97908,97924,97936,97949,97960},g={2991,3295,1912},e={2991,3347,1823},o={2991,3347,1823},gn="Raan Wildwind",en="Mendalass Tattermend",sk={393,1},f=72}
-t[97972]={n="Camping 101: Tailoring",l=6,m=4,x=409,t=2,v=172,r=8589934770,p={95998,96101,96604,96605,96606,96607,96608},ex={96057,96102,97925,97937,97950,97961,97973},g={2991,3295,1912},e={2991,3317,1734},o={2991,3317,1734,2991,3054,-69},gn="Raan Wildwind",en="Taleen Shimmerthread",sk={197,1},f=72}
-t[97973]={n="Camping 101: Tailoring",l=6,m=4,x=409,t=2,v=172,r=4294967373,p={95998,96101,96604,96605,96606,96607,96608},ex={96057,96102,97925,97937,97950,97961,97972},g={2991,3295,1912},e={2991,3317,1734},o={2991,3317,1734,2991,3054,-69},gn="Raan Wildwind",en="Taleen Shimmerthread",sk={197,1},f=72}
+t[97972]={n="Camping 101: Tailoring",l=6,m=4,x=409,t=2,v=172,r=8589934770,p={95998,96101,96604,96605,96606,96607,96608},ex={96057,96102,97925,97937,97950,97961,97973},g={2991,3295,1912},e={2991,3317,1734},ea={{2991,3317,1734,"Taleen Shimmerthread"},{2991,3054,-69,"Taleen Shimmerthread"}},o={2991,3317,1734,2991,3054,-69},gn="Raan Wildwind",en="Taleen Shimmerthread",sk={197,1},f=72}
+t[97973]={n="Camping 101: Tailoring",l=6,m=4,x=409,t=2,v=172,r=4294967373,p={95998,96101,96604,96605,96606,96607,96608},ex={96057,96102,97925,97937,97950,97961,97972},g={2991,3295,1912},e={2991,3317,1734},ea={{2991,3317,1734,"Taleen Shimmerthread"},{2991,3054,-69,"Taleen Shimmerthread"}},o={2991,3317,1734,2991,3054,-69},gn="Raan Wildwind",en="Taleen Shimmerthread",sk={197,1},f=72}
 t[97977]={n="Nature's Call",l=3,m=1,x=184,t=3,v=34,r=8,p={458},g={1,10297,870},e={1,10297,870},o={1,10514,1034,1,10338,1018,1,10282,976},gn="Tarindrella",f=136}
 t[97979]={n="The Goddess Provides",l=1,m=1,x=57,t=4,v=9,r=8,c=16,p={456},g={1,10459,802},e={1,10459,802},gn="Shanda",f=172}
 t[97985]={n="Thundering Hearts",l=33,m=25,x=4210,t=4,v=310,r=8589934770,g={0,1429,402},e={0,1429,402},o={1,-5551,-2809,1,-5662,-3095,1,-5287,-2853},gn="Calder Gray",f=8}
-t[97986]={n="Argent Arbiter",l=57,m=53,x=10282,t=3,v=2721,p={8152},g={0,2310,-5306},e={0,2677,-4003},gn="Argent Medic",f=40}
+t[97986]={n="Argent Arbiter",l=57,m=53,x=10282,t=3,v=2721,p={8152},g={0,2310,-5306},e={0,2677,-4003},ga={{0,2310,-5306,"Argent Medic"},{0,2678,-3999,"Argent Medic"}},gn="Argent Medic",f=40}
 t[97987]={n="Stormwind's High Order",l=57,m=53,x=10282,t=4,v=583,r=4294967373,p={98109},g={0,3363,-4447},e={0,-8553,357},gn="Adon",en="Saera Wirraway",f=40}
 t[97988]={n="Orgrimmar's Windshapers",l=57,m=53,x=10282,t=4,v=1582,r=8589934770,p={98109},g={0,3363,-4447},e={1,1909,-4215},gn="Adon",en="Corswyn Aseril",f=40}
 t[98013]={n="Swelling Forces",l=20,m=12,x=1980,t=4,v=131,r=4294967373,p={950},g={1,4993,73},e={1,4993,73},o={1,7271,-907,1,7364,-1030,1,7501,-1028},gn="Arbal",f=8}
@@ -4779,7 +4780,7 @@ t[98069]={n="Stolen Freewind Supplies",l=30,m=25,x=3630,t=2,v=479,r=8589934770,g
 t[98070]={n="Stop the Screeching",l=30,m=25,x=3630,t=3,v=350,r=8589934770,g={1,-5477,-2466},e={1,-5477,-2466},o={1,-5580,-1600,1,-5480,-1621,1,-5369,-1641},gn="Jandia",f=8}
 t[98071]={n="Brewer's Trade",l=27,m=23,x=3088,t=2,v=475,r=4294967373,g={0,-853,-602},e={0,-853,-602},gn="Brewmeister Bilger",f=40}
 t[98072]={n="Crocs of the Sky",l=27,m=19,x=3088,t=2,v=455,r=4294967373,p={471},g={0,-3684,-743},e={0,-3684,-743},o={0,-3298,-3047,0,-3537,-3186,0,-3530,-3058},gn="James Halloran",f=8}
-t[98093]={n="Field to Clear",l=23,m=18,x=2428,t=3,v=412,r=8589934770,g={1,-3630,-2231},e={1,-3630,-2231},o={1,-3530,-2328,1,-3547,-1872,1,-3415,-1869},gn="Sulhasa",f=8}
+t[98093]={n="Field to Clear",l=23,m=18,x=2428,t=3,v=412,r=8589934770,g={1,-3630,-2231},e={1,-3630,-2231},ga={{1,-6354,-250,"Sulhasa"},{1,-3630,-2231,"Sulhasa"}},ea={{1,-6354,-250,"Sulhasa"},{1,-3630,-2231,"Sulhasa"}},o={1,-3530,-2328,1,-3547,-1872,1,-3415,-1869},gn="Sulhasa",f=8}
 t[98094]={n="Scout Support",l=25,m=19,x=2750,t=2,v=592,r=8589934770,p={528},g={0,-33,-928},e={0,-748,-981},gn="High Executor Darthalia",en="Deathstalker Masoj",f=40}
 t[98095]={n="Valuable Vantages",l=25,m=19,x=2750,t=3,v=289,r=8589934770,p={98094},g={0,-748,-981},e={0,-748,-981},o={0,-275,-297,0,-249,-1221,0,-1166,-1308},gn="Deathstalker Masoj",f=8}
 t[98096]={n="Sisters In Duty",l=47,m=45,x=7444,t=3,v=533,p={98067},g={1,9606,2519},e={1,2691,-3875},gn="Sentinel Dalia Sunblade",en="Commander Truesong",f=40}
@@ -4813,9 +4814,9 @@ t[98251]={n="Never Coming Back",l=23,m=18,x=2428,t=2,v=569,r=8589934770,g={1,231
 t[98252]={n="A Void Path",l=23,m=18,x=2428,t=1,v=1455,r=8589934770,p={98251},g={1,2313,-636},e={1,2501,-860},o={1,2501,-860},gn="Va'xug Firefure",en="Eye of Kilrogg",f=8}
 t[98282]={n="Alchemical Hazards",l=22,m=20,x=2274,t=4,v=244,r=4294967373,g={0,-3769,-881},e={0,-3769,-881},o={0,-3897,-2703,0,-3877,-2332,0,-3799,-2462},gn="Caitlin Grassman",f=8}
 t[98283]={n="Carnage",l=30,m=22,x=3630,t=3,v=364,r=4294967373,p={275},g={0,-3261,-2721},e={0,-3261,-2721},o={0,-2839,-2693,0,-3311,-2711,0,-2949,-2721},gn="Rethiel the Greenwarden",f=8}
-t[98284]={n="Camping 101: Enchanting",l=6,m=4,x=409,t=2,v=180,r=8589934770,p={95998,96101,96604,96605,96606,96607,96608},ex={96059,97901,97917,97929,97940,97953,98286},g={2991,3295,1912},e={2991,3354,1828},o={2991,3354,1828,2991,3317,849},gn="Raan Wildwind",en="Nasalanna Windsinger",sk={333,1},f=72}
-t[98285]={n="Camping 101: Engineering",l=6,m=4,x=409,t=2,v=136,r=8589934770,p={95998,96101,96604,96605,96606,96607,96608},ex={96058,97902,97918,97930,97941,97954,98287},g={2991,3514,1228},e={2991,3514,1228},o={2991,3514,1228},gn="Strange Hermit",sk={202,1},f=72}
-t[98286]={n="Camping 101: Enchanting",l=6,m=4,x=409,t=2,v=180,r=4294967373,p={95998,96101,96604,96605,96606,96607,96608},ex={96059,97901,97917,97929,97940,97953,98284},g={2991,3295,1912},e={2991,3354,1828},o={2991,3354,1828,2991,3317,849},gn="Raan Wildwind",en="Nasalanna Windsinger",sk={333,1},f=72}
+t[98284]={n="Camping 101: Enchanting",l=6,m=4,x=409,t=2,v=180,r=8589934770,p={95998,96101,96604,96605,96606,96607,96608},ex={96059,97901,97917,97929,97940,97953,98286},g={2991,3295,1912},e={2991,3354,1828},ea={{2991,3354,1828,"Nasalanna Windsinger"},{2991,3317,849,"Nasalanna Windsinger"}},o={2991,3354,1828,2991,3317,849},gn="Raan Wildwind",en="Nasalanna Windsinger",sk={333,1},f=72}
+t[98285]={n="Camping 101: Engineering",l=6,m=4,x=409,t=2,v=136,r=8589934770,p={95998,96101,96604,96605,96606,96607,96608},ex={96058,97902,97918,97930,97941,97954,98287},g={2991,3514,1228},e={2991,3514,1228},ga={{2991,3514,1228,"Strange Hermit"},{2991,3295,1912,"Raan Wildwind"}},o={2991,3514,1228},gn="Strange Hermit",sk={202,1},f=72}
+t[98286]={n="Camping 101: Enchanting",l=6,m=4,x=409,t=2,v=180,r=4294967373,p={95998,96101,96604,96605,96606,96607,96608},ex={96059,97901,97917,97929,97940,97953,98284},g={2991,3295,1912},e={2991,3354,1828},ea={{2991,3354,1828,"Nasalanna Windsinger"},{2991,3317,849,"Nasalanna Windsinger"}},o={2991,3354,1828,2991,3317,849},gn="Raan Wildwind",en="Nasalanna Windsinger",sk={333,1},f=72}
 t[98287]={n="Camping 101: Engineering",l=6,m=4,x=409,t=2,v=144,r=4294967373,p={95998,96101,96604,96605,96606,96607,96608},ex={96058,97902,97918,97930,97941,97954,98285},o={0,-8350,648},sk={202,1},f=72}
 t[98291]={n="Death to the Dragonmaw",l=30,m=22,x=3630,t=3,v=403,r=4294967373,pg={98245,98246},g={0,-3308,-2432},e={0,-3308,-2432},o={0,-3415,-2822,0,-3420,-3053,0,-3410,-2936},gn="Howin Kindfeather",f=10}
 t[98293]={n="Forced Disarmament",l=30,m=22,x=3630,t=3,v=428,r=4294967373,g={0,-3394,-2825},e={0,-3732,-797},o={0,-3452,-3306,0,-3381,-2956,0,-3440,-3514},gn="Dragonmaw Armaments",en="Captain Stoutfist",f=8}
@@ -4838,7 +4839,7 @@ t[98340]={n="The Great Cat Spirit",l=20,m=20,x=1980,t=2,v=431,r=8589934624,c=102
 t[98341]={n="The Great Windborne Cat Spirit",l=20,m=20,x=1980,t=2,v=514,r=12884901888,p={98340,98393},ex={98394,98405},g={1,8020,-2679},e={1,7362,-2395},gn="Dendrite Starblaze",en="Avatar of Saeyleenan",f=40}
 t[98342]={n="The Great Cat Spirit",l=20,m=20,x=1980,t=2,v=319,r=32,c=1024,p={98405},ex={98396,98404},g={1,7355,-2729},e={1,7355,-2729},o={1,7473,-3089},gn="Great Cat Spirit",f=140}
 t[98362]={n="To Thunder Bluff",l=20,m=20,x=1980,t=4,v=143,r=8589934624,p={98731,98738,98739},ex={98397},g={1,8020,-2679},e={1,-1039,-282},gn="Dendrite Starblaze",en="Turak Runetotem",f=168}
-t[98372]={n="An Unfortunate End",l=60,m=1,x=11220,t=3,v=1726,g={0,-10336,269},e={0,-10336,269},gn="Night Watch Guard",f=40}
+t[98372]={n="An Unfortunate End",l=60,m=1,x=11220,t=3,v=1726,g={0,-10336,269},e={0,-10336,269},ga={{0,-10336,269,"Night Watch Guard"},{0,-11023,245,"Night Watch Guard"},{0,-10930,23,"Night Watch Guard"}},ea={{0,-10336,269,"Night Watch Guard"},{0,-11023,245,"Night Watch Guard"},{0,-10930,23,"Night Watch Guard"}},gn="Night Watch Guard",f=40}
 t[98386]={n="Alther's Mill",l=21,m=15,x=2125,t=4,v=201,r=4294967373,c=8,p={89},g={0,-9279,-2269},e={0,-9279,-2269},o={0,-9175,-2711,0,-9191,-2795,0,-9111,-2714},gn="Foreman Oslow",f=12}
 t[98387]={n="Blackrock Blockade",l=21,m=18,x=2125,t=3,v=324,r=4294967373,g={0,-9284,-2298},e={0,-9284,-2298},o={0,-9751,-3183,0,-9686,-3185,0,-9552,-3263},gn="Marshal Marris",f=8}
 t[98389]={n="A Light in the Darkness",l=4,m=2,x=360,t=2,v=150,r=16,c=2,p={376},g={0,1837,1628},e={0,1837,1628},o={0,2045,1831,0,2021,1926},gn="Aramis Hammerhand",f=148}
@@ -4856,9 +4857,9 @@ t[98407]={n="Show of Force",l=17,m=11,x=1570,t=3,v=261,r=4294967373,p={244},g={0
 t[98417]={n="Vengeful Trail",l=28,m=23,x=3264,t=2,v=774,r=4294967373,g={1,2909,-3271},e={1,2909,-3271},o={1,2770,-2977},gn="Maseara Autumnmoon",f=8}
 t[98418]={n="Shared Fury",l=30,m=23,x=3630,t=3,v=308,r=4294967373,p={98417},g={1,2909,-3271},e={1,2909,-3271},o={1,2928,-2818,1,3037,-2809,1,2860,-2827},gn="Maseara Autumnmoon",f=8}
 t[98423]={n="The Treaty of Understanding",l=16,m=9,x=1443,t=3,v=222,r=4294967373,e={0,-4866,-1023},en="King Magni Bronzebeard",si="Treaty of Understanding",f=40}
-t[98424]={n="Fizsprocket's Notes",l=10,m=5,x=770,t=4,v=72,r=8589934770,e={1,-2313,-617},o={1,-1655,-1139,1,-1674,-1318},en="Morin Cloudstalker",si="Mulgore Expansion Plans",f=8}
+t[98424]={n="Fizsprocket's Notes",l=10,m=5,x=770,t=4,v=72,r=8589934770,e={1,-2313,-617},ea={{1,-2313,-617,"Morin Cloudstalker"},{1,-2370,-891,"Morin Cloudstalker"}},o={1,-1655,-1139,1,-1674,-1318},en="Morin Cloudstalker",si="Mulgore Expansion Plans",f=8}
 t[98426]={n="REUSEME",l=38,m=36,x=5266,t=2,v=810,r=8589934770,f=40}
-t[98427]={n="Ceasing Operations",l=12,m=5,x=976,t=4,v=125,r=8589934770,p={98424},g={1,-2313,-617},e={1,-2313,-617},o={1,-1489,-1016},gn="Morin Cloudstalker",f=8}
+t[98427]={n="Ceasing Operations",l=12,m=5,x=976,t=4,v=125,r=8589934770,p={98424},g={1,-2313,-617},e={1,-2313,-617},ga={{1,-2313,-617,"Morin Cloudstalker"},{1,-2370,-891,"Morin Cloudstalker"}},ea={{1,-2313,-617,"Morin Cloudstalker"},{1,-2370,-891,"Morin Cloudstalker"}},o={1,-1489,-1016},gn="Morin Cloudstalker",f=8}
 t[98430]={n="The Longwalkers",l=8,m=1,x=580,t=2,v=173,r=8589934770,g={1,-2437,442},e={1,-1210,-113},o={1,-2383,190},gn="Perith Stormhoof",en="Cairne Bloodhoof",f=8}
 t[98435]={n="Thunderhorn's Report",l=10,m=4,x=770,t=3,v=118,r=8589934770,p={760},g={1,-2341,-445},e={1,-1049,-304},gn="Mull Thunderhorn",en="Arch Druid Hamuul Runetotem",f=40}
 t[98459]={n="A Lack of Virtue",l=21,m=18,x=2125,t=3,v=327,r=4294967373,g={0,-1017,-572},e={0,-3769,-777},gn="Tom \"Half-fish\" Wilson",en="Bart Tidewater",f=40}
@@ -4868,7 +4869,7 @@ t[98463]={n="Talk of the Town",l=33,m=28,x=4210,t=4,v=239,r=4294967373,g={0,-849
 t[98476]={n="More Unstable Magic",l=58,m=48,x=10590,t=3,v=5295,r=8589934770,p={98477},g={1,-665,418},e={1,-665,418},gn="Nuara Tremorhoof",f=8}
 t[98477]={n="Unstable Magic",l=60,m=48,x=11220,t=2,v=7728,r=8589934770,g={1,-665,418},e={1,-665,418},gn="Nuara Tremorhoof",f=8}
 t[98512]={n="Al'Aketh Assassins",l=11,m=6,x=871,t=2,v=273,g={2991,2690,1072},e={2991,2690,1072},o={2991,2697,1138,2991,2705,1220,2991,2786,1144},gn="Fendaal Windstone",f=8}
-t[98517]={n="Call of Fire",l=10,m=10,x=770,t=2,v=195,r=8589934592,c=64,g={1,307,-4840},e={2991,2045,988},gn="Swart",en="Sessaria Skystride",f=44}
+t[98517]={n="Call of Fire",l=10,m=10,x=770,t=2,v=195,r=8589934592,c=64,g={1,307,-4840},e={2991,2045,988},ga={{1,307,-4840,"Swart"},{1,1934,-4225,"Kardris Dreamseeker"},{1,-981,287,"Beram Skychaser"}},gn="Swart",en="Sessaria Skystride",f=44}
 t[98529]={n="Junkboxes Needed",l=60,m=50,x=11220,t=3,v=1726,g={0,1,-1581},e={0,1,-1581},gn="Fahrad",f=40}
 t[98545]={n="Leonid's Letter",l=12,m=10,x=976,t=3,v=150,r=18,p={96896},g={0,2491,2039},e={0,1575,202},gn="Leonid Barthalomew the Revered",en="Glix Xizzix",f=168}
 t[98574]={n="Hallowed Memorandum",l=1,m=1,x=57,t=4,v=9,r=64,p={179},g={0,-6215,328},e={0,-6057,394},gn="Sten Stoutarm",en="Branstock Khalder",f=168}
@@ -4882,14 +4883,14 @@ t[98739]={n="Blessings of the Great Cat Spirit",l=20,m=20,x=1980,t=2,v=548,r=32,
 t[98815]={n="Highland Hides",l=28,m=24,x=3264,t=5,v=924,r=4294967373,p={484},g={0,-3684,-743},e={0,-3684,-743},gn="James Halloran",f=9}
 t[98823]={n="Earthen Echo",l=31,m=24,x=3819,t=3,v=588,r=8589934770,p={95664},g={1,-1088,-225},e={1,-660,424},gn="Bashana Runetotem",en="Muln Earthfury",f=40}
 t[98824]={n="Prehistoric Prism",l=31,m=24,x=3819,t=3,v=588,r=4294967373,p={95810},g={0,-3592,-1994},e={0,-4667,-1266},gn="Prospector Whelgar",en="High Explorer Magellas",f=40}
-t[98887]={n="Conflict at Darkspear Islands",l=39,m=30,x=5491,t=1,v=2746,r=8589934770,ex={98889,98891,98893},g={1,-1381,-87},e={1,-1381,-87},gn="Horde Warbringer",f=8}
-t[98889]={n="Conflict at Darkspear Islands",l=49,m=40,x=7977,t=1,v=3988,r=8589934770,ex={98887,98891,98893},g={1,-1381,-87},e={1,-1381,-87},gn="Horde Warbringer",f=8}
-t[98891]={n="Conflict at Darkspear Islands",l=59,m=50,x=10903,t=3,v=5452,r=8589934770,ex={98887,98889,98893},g={1,-1381,-87},e={1,-1381,-87},gn="Horde Warbringer",f=8}
-t[98893]={n="Conflict at Darkspear Islands",l=60,m=60,x=11220,t=2,v=5610,r=8589934770,ex={98887,98889,98891},g={1,-1381,-87},e={1,-1381,-87},gn="Horde Warbringer",f=8}
-t[98895]={n="Darkspear Islands Clash",l=39,m=30,x=5491,t=1,v=2746,r=4294967373,ex={98897,98899,98901},g={0,-5050,-1270},e={0,-5050,-1270},gn="Alliance Brigadier General",f=8}
-t[98897]={n="Darkspear Islands Clash",l=49,m=40,x=7977,t=1,v=3988,r=4294967373,ex={98895,98899,98901},g={0,-5050,-1270},e={0,-5050,-1270},gn="Alliance Brigadier General",f=8}
-t[98899]={n="Darkspear Islands Clash",l=59,m=50,x=10903,t=3,v=5452,r=4294967373,ex={98895,98897,98901},g={0,-5050,-1270},e={0,-5050,-1270},gn="Alliance Brigadier General",f=8}
-t[98901]={n="Darkspear Islands Clash",l=60,m=60,x=11220,t=2,v=5610,r=4294967373,ex={98895,98897,98899},g={0,-5050,-1270},e={0,-5050,-1270},gn="Alliance Brigadier General",f=8}
+t[98887]={n="Conflict at Darkspear Islands",l=39,m=30,x=5491,t=1,v=2746,r=8589934770,ex={98889,98891,98893},g={1,-1381,-87},e={1,-1381,-87},ga={{1,-1381,-87,"Horde Warbringer"},{1,1988,-4812,"Horde Warbringer"},{1,1026,-2111,"Horde Warbringer"},{0,1251,314,"Horde Warbringer"}},ea={{1,-1381,-87,"Horde Warbringer"},{1,1988,-4812,"Horde Warbringer"},{1,1026,-2111,"Horde Warbringer"},{0,1251,314,"Horde Warbringer"}},gn="Horde Warbringer",f=8}
+t[98889]={n="Conflict at Darkspear Islands",l=49,m=40,x=7977,t=1,v=3988,r=8589934770,ex={98887,98891,98893},g={1,-1381,-87},e={1,-1381,-87},ga={{1,-1381,-87,"Horde Warbringer"},{1,1988,-4812,"Horde Warbringer"},{1,1026,-2111,"Horde Warbringer"},{0,1251,314,"Horde Warbringer"}},ea={{1,-1381,-87,"Horde Warbringer"},{1,1988,-4812,"Horde Warbringer"},{1,1026,-2111,"Horde Warbringer"},{0,1251,314,"Horde Warbringer"}},gn="Horde Warbringer",f=8}
+t[98891]={n="Conflict at Darkspear Islands",l=59,m=50,x=10903,t=3,v=5452,r=8589934770,ex={98887,98889,98893},g={1,-1381,-87},e={1,-1381,-87},ga={{1,-1381,-87,"Horde Warbringer"},{1,1988,-4812,"Horde Warbringer"},{1,1026,-2111,"Horde Warbringer"},{0,1251,314,"Horde Warbringer"}},ea={{1,-1381,-87,"Horde Warbringer"},{1,1988,-4812,"Horde Warbringer"},{1,1026,-2111,"Horde Warbringer"},{0,1251,314,"Horde Warbringer"}},gn="Horde Warbringer",f=8}
+t[98893]={n="Conflict at Darkspear Islands",l=60,m=60,x=11220,t=2,v=5610,r=8589934770,ex={98887,98889,98891},g={1,-1381,-87},e={1,-1381,-87},ga={{1,-1381,-87,"Horde Warbringer"},{1,1988,-4812,"Horde Warbringer"},{1,1026,-2111,"Horde Warbringer"},{0,1251,314,"Horde Warbringer"}},ea={{1,-1381,-87,"Horde Warbringer"},{1,1988,-4812,"Horde Warbringer"},{1,1026,-2111,"Horde Warbringer"},{0,1251,314,"Horde Warbringer"}},gn="Horde Warbringer",f=8}
+t[98895]={n="Darkspear Islands Clash",l=39,m=30,x=5491,t=1,v=2746,r=4294967373,ex={98897,98899,98901},g={0,-5050,-1270},e={0,-5050,-1270},ga={{0,-5050,-1270,"Alliance Brigadier General"},{0,-8442,312,"Alliance Brigadier General"},{0,-1231,-2510,"Alliance Brigadier General"},{0,-37,-317,"Alliance Brigadier General"}},ea={{0,-5050,-1270,"Alliance Brigadier General"},{0,-8442,312,"Alliance Brigadier General"},{0,-1231,-2510,"Alliance Brigadier General"},{0,-37,-317,"Alliance Brigadier General"}},gn="Alliance Brigadier General",f=8}
+t[98897]={n="Darkspear Islands Clash",l=49,m=40,x=7977,t=1,v=3988,r=4294967373,ex={98895,98899,98901},g={0,-5050,-1270},e={0,-5050,-1270},ga={{0,-5050,-1270,"Alliance Brigadier General"},{0,-8442,312,"Alliance Brigadier General"},{0,-1231,-2510,"Alliance Brigadier General"},{0,-37,-317,"Alliance Brigadier General"}},ea={{0,-5050,-1270,"Alliance Brigadier General"},{0,-8442,312,"Alliance Brigadier General"},{0,-1231,-2510,"Alliance Brigadier General"},{0,-37,-317,"Alliance Brigadier General"}},gn="Alliance Brigadier General",f=8}
+t[98899]={n="Darkspear Islands Clash",l=59,m=50,x=10903,t=3,v=5452,r=4294967373,ex={98895,98897,98901},g={0,-5050,-1270},e={0,-5050,-1270},ga={{0,-5050,-1270,"Alliance Brigadier General"},{0,-8442,312,"Alliance Brigadier General"},{0,-1231,-2510,"Alliance Brigadier General"},{0,-37,-317,"Alliance Brigadier General"}},ea={{0,-5050,-1270,"Alliance Brigadier General"},{0,-8442,312,"Alliance Brigadier General"},{0,-1231,-2510,"Alliance Brigadier General"},{0,-37,-317,"Alliance Brigadier General"}},gn="Alliance Brigadier General",f=8}
+t[98901]={n="Darkspear Islands Clash",l=60,m=60,x=11220,t=2,v=5610,r=4294967373,ex={98895,98897,98899},g={0,-5050,-1270},e={0,-5050,-1270},ga={{0,-5050,-1270,"Alliance Brigadier General"},{0,-8442,312,"Alliance Brigadier General"},{0,-1231,-2510,"Alliance Brigadier General"},{0,-37,-317,"Alliance Brigadier General"}},ea={{0,-5050,-1270,"Alliance Brigadier General"},{0,-8442,312,"Alliance Brigadier General"},{0,-1231,-2510,"Alliance Brigadier General"},{0,-37,-317,"Alliance Brigadier General"}},gn="Alliance Brigadier General",f=8}
 t[98903]={n="The Battle for Darkspear Islands!",l=39,m=30,x=5491,t=1,v=2584,r=4294967373,ex={98904,98905},g={1,-2360,-3791},e={1,-2360,-3791},gn="Brelinda McFarry",f=8}
 t[98904]={n="The Battle for Darkspear Islands!",l=49,m=40,x=7977,t=1,v=3754,r=4294967373,ex={98903,98905},g={1,-2360,-3791},e={1,-2360,-3791},gn="Brelinda McFarry",f=8}
 t[98905]={n="The Battle for Darkspear Islands!",l=60,m=50,x=11220,t=3,v=5280,r=4294967373,ex={98903,98904},g={1,-2360,-3791},e={1,-2360,-3791},gn="Brelinda McFarry",f=8}
@@ -4969,7 +4970,7 @@ t[99234]={n="Brawl at the Maul",l=60,m=55,x=11220,t=3,v=1726,f=40}
 t[99257]={n="A Heart of Crystal",l=43,m=35,x=6432,t=5,v=1329,p={93394},g={1,-2969,1086},e={1,-2969,1086},o={1,-2369,1130,1,-2201,508,1,-2406,1062},gn="Historian Biraxas",f=9}
 t[99258]={n="Mana Mania",l=43,m=35,x=6432,t=5,v=1286,p={99257},g={1,-2969,1086},e={1,-2969,1086},gn="Historian Biraxas",f=11}
 t[99260]={n="Fillion's Mission",l=10,m=5,x=770,t=2,v=233,r=4294967373,p={92850},g={2991,1993,549},e={2991,1993,527},gn="Fillion Flamebreeze",en="Elaadrin Evengale",f=40}
-t[99267]={n="An Unfortunate End",l=60,m=1,x=11220,t=3,v=1726,r=4294967373,g={0,-10336,269},e={0,-10336,269},gn="Night Watch Guard",f=40}
+t[99267]={n="An Unfortunate End",l=60,m=1,x=11220,t=3,v=1726,r=4294967373,g={0,-10336,269},e={0,-10336,269},ga={{0,-10336,269,"Night Watch Guard"},{0,-11023,245,"Night Watch Guard"},{0,-10930,23,"Night Watch Guard"}},ea={{0,-10336,269,"Night Watch Guard"},{0,-11023,245,"Night Watch Guard"},{0,-10930,23,"Night Watch Guard"}},gn="Night Watch Guard",f=40}
 t[99326]={n="Your First Horse",l=40,m=40,x=5720,t=3,v=684,r=1,ex={95511,96982,96989,96994,96996,96997,97017,97045,97046,97171,97446,98166},g={0,-784,-603},o={0,-782,-606},gn="Merideth Carlson",f=136}
 t[99411]={n="Kyle's Gone Missing!",l=7,m=5,x=492,t=2,v=137,r=8589934770,g={1,-2096,-432},e={1,-2096,-432},o={1,-2289,-370},gn="Ahab Wheathoof",f=8}
 t[99435]={n="The Great Masquerade",l=60,m=50,x=11220,t=3,v=1726,r=4294967373,p={6402},ex={6403},g={0,-9042,434},e={0,-8440,329},gn="Squire Rowe",en="Highlord Bolvar Fordragon",f=40}
