@@ -21,6 +21,7 @@ local lastZone, lastKey, lastPinKey
 local adviceCache = {}
 
 local accepted = {}
+local lastBuffs = 0
 local autoSkip = {} -- quester NPC-en ikke tilbod. Gjelder til neste innlogging.
 local xp = { start = nil, gained = 0, last = nil, lastMax = nil }
 
@@ -311,6 +312,11 @@ ev:SetScript("OnUpdate", function(_, elapsed)
 	acc = 0
 	if not ns.DB then return end
 	local now = GetTime()
+	if ns.Buffs and now - lastBuffs >= 1 then
+		lastBuffs = now
+		local ok, lines = pcall(ns.Buffs.Lines)
+		if ok then UI.SetBuffs(lines) end
+	end
 	-- Planlegg ved endring, og ellers hvert 8. sekund fordi du flytter deg.
 	if (dirty and now - lastPlan > 0.4) or now - lastPlan > 8 then
 		local ok, err = pcall(replan)
@@ -391,13 +397,16 @@ SlashCmdList["FOREVERRUTE"] = function(msg)
 		end
 	elseif cmd == "talent" or cmd == "talenter" then
 		ns.Talents.Print(say)
+	elseif cmd == "buff" or cmd == "buffer" then
+		ns.Buffs.Command(arg, say)
+		lastBuffs = 0
 	elseif cmd == "meg" then
 		D.RefreshProfessions()
 		printPersonal()
 	elseif cmd == "reset" then
 		UI.ResetPos()
 	else
-		say("/fr (vis/skjul) | lås | skala N | antall N | lav | gruppe | alt | bibliotek | hopp | kryss | meg | talent | nivå N | pin | reset")
+		say("/fr (vis/skjul) | lås | skala N | antall N | lav | gruppe | alt | bibliotek | hopp | kryss | meg | talent | buff | nivå N | pin | reset")
 	end
 	dirty = true
 end

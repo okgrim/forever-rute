@@ -445,6 +445,9 @@ function UI.SetRoute(route, later, info)
 
 	-- Bunnteksten: gull overskrift, hvit tekst.
 	local foot = {}
+	for _, line in ipairs(state.buffs or {}) do
+		foot[#foot + 1] = line
+	end
 	local rest = #route - 1 - maxLines
 	if #route > 1 and state.info.total then
 		foot[#foot + 1] = GOLD .. "Ruten:|r " .. #route .. " steg, " .. fmtDist(state.info.total)
@@ -504,6 +507,15 @@ function UI.SetRoute(route, later, info)
 	f:SetHeight(-y + fh + PAD + 2)
 
 	UI.Tick()
+end
+
+-- Buff-varsler. Tegner panelet på nytt bare når teksten er endret.
+function UI.SetBuffs(lines)
+	if not lines then return end
+	local key = table.concat(lines, "\n")
+	if key == state.buffKey then return end
+	state.buffKey, state.buffs = key, lines
+	if f then UI.SetRoute(state.route, state.later, state.info) end
 end
 
 -- Oppdaterer pil og avstander. Kjøres ofte, så den gjør lite.

@@ -83,6 +83,22 @@ Biblioteket kjenner klasse-, yrkes- og rasequester. Panelet viser de tre nærmes
 
 Addonet har et levlingsbygg for Paladin: Retribution 12/8/31. Panelet viser neste talent, og varsler i rødt når du har et ledig talentpoeng. `/fr talent` viser hele rekkefølgen. Andre klasser har ikke bygg ennå; legg dem til i `ForeverRute/Talents.lua`.
 
+## Buff-varsler
+
+Panelet varsler i rødt når du eller gruppen mangler en buff du selv kan gi. Addonet sjekker bare buffer figuren din har lært.
+
+| Klasse | Varsler om |
+|---|---|
+| Paladin | Righteous Fury, en Blessing (hvilken som helst) på deg og gruppen, en Aura |
+| Priest | Power Word: Fortitude på deg og gruppen, Inner Fire |
+| Mage | Arcane Intellect på deg og gruppen, en Armor |
+| Druid | Mark of the Wild på deg og gruppen |
+| Warlock | Demon Skin eller Demon Armor |
+| Shaman | Lightning Shield |
+| Hunter | en Aspect |
+
+Varslene oppdateres ikke i kamp. `/fr buff` viser reglene og buffene addonet ser på deg. `/fr buff av` slår av alt, og `/fr buff fury` slår av én regel (nøkkelen står i listen).
+
 ## Kilder og lisens
 
 Biblioteket er bygd fra [ForeverDB](https://github.com/foreverfraddons/forever-db) (utgave 50726065), som fletter QuestieDB, AllTheThings, VMaNGOS, cMaNGOS, pfQuest og opptak fra spillere. Dataene er lisensiert under GPL-3.0. Addonet er derfor også lisensiert under GPL-3.0, se [LICENSE](LICENSE).
