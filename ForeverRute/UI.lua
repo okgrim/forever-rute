@@ -36,6 +36,12 @@ local function kindDef(s)
 	return assumed(s) and KIND_ASSUMED or KIND[s.kind]
 end
 
+-- Tekst når kildene oppgir flere mulige steder for steget.
+local function spotsText(s)
+	local n = s and s.spots or 1
+	if n > 1 then return "nærmeste av " .. n .. " mulige steder" end
+end
+
 -- Klassen fra biblioteket.
 local TIER = {
 	{ "S", 1.00, 0.50, 0.00, "Ta alltid" },
@@ -163,7 +169,7 @@ local function showTip(owner, s)
 		GameTooltip:AddLine("Bekreftet. Spillet viser at du kan ta questen nå.", 1, 1, 1, true)
 	end
 	if (s.spots or 1) > 1 then
-		GameTooltip:AddLine("Kildene oppgir " .. s.spots .. " mulige steder. Addonet viser det nærmeste.", 1, 1, 1, true)
+		GameTooltip:AddLine("Kildene oppgir " .. s.spots .. " mulige steder. Addonet viser det nærmeste. Finner du ikke noe her, kan det stå et annet sted.", 1, 1, 1, true)
 	end
 	GameTooltip:AddLine("Klikk krysset for å fjerne questen fra listen.", 1, 0.82, 0, true)
 	GameTooltip:Show()
@@ -327,7 +333,8 @@ local function updateMark(first, nav, px, py, clamped, maybe)
 		end
 		local w = who(first)
 		mark.t1:SetText((maybe and "Antatt quest" or VERB[first.kind]) .. (w and (" " .. w) or ""))
-		mark.t2:SetText(first.title or "")
+		local sp = spotsText(first)
+		mark.t2:SetText((first.title or "") .. (sp and ("\n" .. sp) or ""))
 		mark:ClearAllPoints()
 		mark:SetPoint("BOTTOM", nav, "CENTER", 0, 30)
 	end
@@ -368,7 +375,8 @@ local function groundUpdate(self, elapsed)
 	setCell(self.tex, math.floor(rel / (2 * math.pi) * 64 + 0.5) % 64)
 	self.tex:SetAlpha(0.75 + 0.25 * math.sin(GetTime() * 3))
 	self.tex:Show()
-	self.dist:SetText(fmtDist(d) .. (maybe and " - antatt" or ""))
+	self.dist:SetText(fmtDist(d) .. (maybe and " - antatt" or "")
+		.. ((first.spots or 1) > 1 and (" - 1 av " .. first.spots .. " steder") or ""))
 end
 
 -- Plass og størrelse på bakkepilen, og hvor avstanden står i panelet.
@@ -631,6 +639,10 @@ function UI.SetRoute(route, later, info)
 		mainText:SetText(first.title .. lvl)
 		local obj = objectiveLines(first) or ""
 		if note then obj = (obj ~= "" and (obj .. "\n") or "") .. note end
+		local sp = spotsText(first)
+		if sp then
+			obj = (obj ~= "" and (obj .. "\n") or "") .. GOLD .. "Flere steder:|r dette er " .. sp .. "."
+		end
 		objText:SetText(obj)
 		heroTier:Set(tierDef(first))
 		heroCross.stop = first
@@ -663,7 +675,7 @@ function UI.SetRoute(route, later, info)
 			row:SetPoint("TOPRIGHT", f, "TOPRIGHT", -PAD, y)
 			row.kind:Set(kindDef(s))
 			row.tier:Set(tierDef(s))
-			row.l:SetText(s.title)
+			row.l:SetText(s.title .. ((s.spots or 1) > 1 and ("  (" .. s.spots .. " steder)") or ""))
 			row:Show()
 			y = y - ROW_H
 		else

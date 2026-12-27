@@ -347,7 +347,10 @@ function D.Collect(player, opts)
 						s.ename, s.spots = name, n
 					elseif not done and lib.o then
 						local c, wx, wy = nearestArea(lib.o, player)
-						if c then placeWorld(s, c, wx, wy) end
+						if c then
+							placeWorld(s, c, wx, wy)
+							s.spots = math.floor(#lib.o / 3)
+						end
 					end
 				end
 				stops[#stops + 1] = s
