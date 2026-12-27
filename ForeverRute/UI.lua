@@ -480,6 +480,7 @@ function UI.SetRoute(route, later, info)
 	for _, line in ipairs(state.info.personal or {}) do
 		foot[#foot + 1] = line
 	end
+	if state.info.talent then foot[#foot + 1] = state.info.talent end
 	if state.info.logFull then foot[#foot + 1] = RED .. "Questloggen er full." .. END end
 	if state.info.advice then foot[#foot + 1] = state.info.advice end
 

@@ -71,12 +71,17 @@ Hele listen ligger i [bibliotek/quester.csv](bibliotek/quester.csv). Vektene st�
 | `/fr kryss 123` | Hent tilbake questen med denne id-en |
 | `/fr kryss nullstill` | Hent tilbake alle |
 | `/fr meg` | List quester for klassen, yrkene og rasen din |
+| `/fr talent` | Vis talentbygget og hva som gjenstår |
 
 Listen over fjernede quester gjelder figuren du spiller.
 
 Noen forslag kommer fra biblioteket og er ikke bekreftet av spillet. Det står i forklaringen når du holder musen over steget. Panelet viser navnet på den du henter questen hos. Hvis du snakker med ham og han ikke tilbyr questen, hopper addonet over den selv.
 
 Biblioteket kjenner klasse-, yrkes- og rasequester. Panelet viser de tre nærmeste under «For deg», og varsler når et yrke står på maks.
+
+## Talentbygg
+
+Addonet har et levlingsbygg for Paladin: Retribution 12/8/31. Panelet viser neste talent, og varsler i rødt når du har et ledig talentpoeng. `/fr talent` viser hele rekkefølgen. Andre klasser har ikke bygg ennå; legg dem til i `ForeverRute/Talents.lua`.
 
 ## Kilder og lisens
 

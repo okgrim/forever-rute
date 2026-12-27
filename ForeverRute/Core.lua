@@ -215,6 +215,7 @@ local function replan()
 		logFull = meta.logFull,
 		usedLib = meta.usedLib,
 		personal = personalLines(player, opts, route),
+		talent = ns.Talents and safe(ns.Talents.Line),
 		advice = advice(player, zoneMap, level, hi, #route == 0),
 	})
 	setPin(route[1])
@@ -247,6 +248,8 @@ local EVENTS = {
 	"QUEST_REMOVED", "ZONE_CHANGED_NEW_AREA", "ZONE_CHANGED", "PLAYER_LEVEL_UP",
 	"QUESTLINE_UPDATE", "PLAYER_XP_UPDATE", "GOSSIP_SHOW", "QUEST_GREETING",
 	"SKILL_LINES_CHANGED", "TRADE_SKILL_LIST_UPDATE",
+	"TRAIT_CONFIG_UPDATED", "TRAIT_TREE_CURRENCY_INFO_UPDATED", "PLAYER_TALENT_UPDATE",
+	"TRAIT_CONFIG_LIST_UPDATED",
 }
 
 ev:RegisterEvent("ADDON_LOADED")
@@ -386,13 +389,15 @@ SlashCmdList["FOREVERRUTE"] = function(msg)
 		elseif ns.first then
 			ns.CrossOut(ns.first)
 		end
+	elseif cmd == "talent" or cmd == "talenter" then
+		ns.Talents.Print(say)
 	elseif cmd == "meg" then
 		D.RefreshProfessions()
 		printPersonal()
 	elseif cmd == "reset" then
 		UI.ResetPos()
 	else
-		say("/fr (vis/skjul) | lås | skala N | antall N | lav | gruppe | alt | bibliotek | hopp | kryss | meg | nivå N | pin | reset")
+		say("/fr (vis/skjul) | lås | skala N | antall N | lav | gruppe | alt | bibliotek | hopp | kryss | meg | talent | nivå N | pin | reset")
 	end
 	dirty = true
 end
