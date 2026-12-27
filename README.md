@@ -118,6 +118,10 @@ Regler for trolldommer du ikke kan, hoppes over. `/fr kamp` slår den av eller p
 
 Nyere klienter kan skjule kampdata for addons. Da skriver addonet én melding i chatten, og kamphjelperen står tom.
 
+## Spøk for priester
+
+Spiller du priest, dukker det med 8 til 25 minutters mellomrom opp en frekk melding på bosnisk midt på skjermen, med raid warning-lyden. Ikke i kamp. `/fr spøk` slår den av, og `/fr spøk nå` viser en med en gang.
+
 ## Svarboken
 
 `/fr bok` åpner et vindu med kapitler:

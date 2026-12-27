@@ -385,6 +385,8 @@ SlashCmdList["FOREVERRUTE"] = function(msg)
 		ns.Book.Toggle(arg)
 	elseif cmd == "dit" or cmd == "til" or cmd == "goto" then
 		ns.Travel.Command(arg, say)
+	elseif cmd == "spøk" or cmd == "spok" then
+		ns.Prank.Command(arg, say)
 	elseif cmd == "kamp" or cmd == "combat" then
 		ns.Combat.Command(arg, say)
 	elseif cmd == "3d" then
