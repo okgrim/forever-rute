@@ -26,6 +26,15 @@ local KIND = {
 	turnin = { "?", 0.30, 0.85, 0.40, "Lever questen" },
 	objective = { ">", 0.75, 0.78, 0.84, "Løs et mål i questen" },
 }
+-- Forslag fra biblioteket som spillet ikke har bekreftet.
+local KIND_ASSUMED = { "~", 0.55, 0.57, 0.62, "Antatt quest: se om den finnes" }
+local function assumed(s)
+	return s and s.kind == "pickup" and s.fromLib and true or false
+end
+local function kindDef(s)
+	return assumed(s) and KIND_ASSUMED or KIND[s.kind]
+end
+
 -- Klassen fra biblioteket.
 local TIER = {
 	{ "S", 1.00, 0.50, 0.00, "Ta alltid" },
@@ -49,6 +58,7 @@ local function who(s)
 end
 UI.Who = who
 
+local createGround
 local f, hero, arrow, distText, actionText, mainText, objText, xpText, zoneText, footer
 local heroCross, heroTier, undo
 local lines = {}
@@ -132,7 +142,7 @@ local function showTip(owner, s)
 	if not s then return end
 	GameTooltip:SetOwner(owner, "ANCHOR_LEFT")
 	GameTooltip:SetText(s.title, 1, 1, 1)
-	local k = KIND[s.kind]
+	local k = kindDef(s)
 	local w = who(s)
 	GameTooltip:AddLine(k[5] .. (w and (" " .. w) or "") .. ".", 1, 0.82, 0)
 	if (s.level or 0) > 0 then GameTooltip:AddLine("Nivå " .. s.level, 1, 1, 1) end
@@ -143,7 +153,9 @@ local function showTip(owner, s)
 		GameTooltip:AddLine((s.xp or q.x or 0) .. " XP, ca. " .. (q.v or 0) .. " XP per minutt.", 1, 1, 1)
 	end
 	if s.fromLib then
-		GameTooltip:AddLine("Forslag fra biblioteket. Spillet har ikke bekreftet at questen er ledig.", 1, 1, 1, true)
+		GameTooltip:AddLine("Antatt. Biblioteket tror questen finnes her, men spillet har ikke bekreftet at du kan ta den.", 1, 1, 1, true)
+	elseif s.kind == "pickup" then
+		GameTooltip:AddLine("Bekreftet. Spillet viser at du kan ta questen nå.", 1, 1, 1, true)
 	end
 	GameTooltip:AddLine("Klikk krysset for å fjerne questen fra listen.", 1, 0.82, 0, true)
 	GameTooltip:Show()
@@ -213,6 +225,89 @@ local function makeRow(parent)
 	end)
 	row:Hide()
 	return row
+end
+
+-- Bakkepilen: vinkler som ligger på bakken foran figuren og peker mot neste steg.
+-- Addons kan ikke tegne i selve verdenen. Pilen er tegnet med perspektiv på skjermen,
+-- og passer når kameraet står bak figuren.
+local ground
+local groundAcc = 0
+
+local function bearing()
+	local first = state.route and state.route[1]
+	if not first or not first.wx then return end
+	local p = D.Player()
+	if not p or p.cont ~= first.cont then return end
+	local dx, dy = first.wx - p.wx, first.wy - p.wy
+	local d = math.sqrt(dx * dx + dy * dy)
+	local facing = safe(GetPlayerFacing)
+	local ax = D.Axes(p.mapID)
+	if type(facing) ~= "number" or not ax then return first, d end
+	local north = dx * ax.nx + dy * ax.ny
+	local east = dx * ax.ex + dy * ax.ey
+	return first, d, math.atan2(-east, north) - facing
+end
+
+local function groundUpdate(self, elapsed)
+	groundAcc = groundAcc + elapsed
+	if groundAcc < 0.03 then return end
+	groundAcc = 0
+	local ok, first, d, rel = pcall(bearing)
+	if not ok or not first or not rel or d < 8 or not f or not f:IsShown() then
+		self.tex:Hide()
+		self.dist:SetText("")
+		return
+	end
+	local idx = math.floor(rel / (2 * math.pi) * 64 + 0.5) % 64
+	local col, row = idx % 8, math.floor(idx / 8)
+	local maybe = assumed(first)
+	if self.maybe ~= maybe then
+		self.maybe = maybe
+		self.tex:SetTexture(MEDIA .. (maybe and "ground_q" or "ground"))
+		if maybe then
+			self.tex:SetVertexColor(0.85, 0.90, 1.00)
+		else
+			self.tex:SetVertexColor(1.00, 0.80, 0.20)
+		end
+	end
+	self.tex:SetTexCoord(col / 8, (col + 1) / 8, row / 8, (row + 1) / 8)
+	self.tex:SetAlpha(0.75 + 0.25 * math.sin(GetTime() * 3))
+	self.tex:Show()
+	self.dist:SetText(fmtDist(d) .. (maybe and " - antatt" or ""))
+end
+
+-- Plass og størrelse på bakkepilen, og hvor avstanden står i panelet.
+function UI.GroundLayout()
+	if not ground then return end
+	local on = ns.DB.ground ~= false
+	local size = 320 * (ns.DB.groundScale or 1)
+	ground:SetSize(size, size)
+	ground:ClearAllPoints()
+	ground:SetPoint("CENTER", UIParent, "CENTER", 0, ns.DB.groundY or -60)
+	ground.dist:ClearAllPoints()
+	ground.dist:SetPoint("TOP", ground, "CENTER", 0, -size * 0.30)
+	ground:SetShown(on)
+	distText:ClearAllPoints()
+	if on then
+		arrow:Hide()
+		distText:SetPoint("CENTER", arrow, "CENTER", 0, 0)
+	else
+		distText:SetPoint("TOP", arrow, "BOTTOM", 0, 5)
+	end
+end
+
+function createGround()
+	ground = CreateFrame("Frame", "ForeverRuteGround", UIParent)
+	ground:SetFrameStrata("BACKGROUND")
+	ground:EnableMouse(false)
+	ground.tex = ground:CreateTexture(nil, "ARTWORK")
+	ground.tex:SetAllPoints()
+	ground.tex:SetBlendMode("ADD")
+	ground.tex:Hide()
+	ground.dist = ground:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+	ground.dist:SetTextColor(1, 1, 1)
+	ground:SetScript("OnUpdate", groundUpdate)
+	UI.GroundLayout()
 end
 
 function UI.Create()
@@ -353,6 +448,7 @@ function UI.Create()
 	end)
 
 	f:SetShown(ns.DB.shown ~= false)
+	createGround()
 end
 
 function UI.Toggle()
@@ -398,10 +494,19 @@ function UI.SetRoute(route, later, info)
 	hero.stop = first
 	if first then
 		local w = who(first)
-		actionText:SetText(VERB[first.kind] .. (w and (" " .. w) or ""))
+		local verb, note = VERB[first.kind], nil
+		if assumed(first) then
+			verb = "Antatt quest"
+			note = "Ikke bekreftet. Biblioteket tror questen finnes her."
+		elseif first.kind == "pickup" then
+			note = "Bekreftet. Spillet viser at du kan ta questen nå."
+		end
+		actionText:SetText(verb .. (w and (" " .. w) or ""))
 		local lvl = (first.level or 0) > 0 and ("  (nivå " .. first.level .. ")") or ""
 		mainText:SetText(first.title .. lvl)
-		objText:SetText(objectiveLines(first))
+		local obj = objectiveLines(first) or ""
+		if note then obj = (obj ~= "" and (obj .. "\n") or "") .. note end
+		objText:SetText(obj)
 		heroTier:Set(tierDef(first))
 		heroCross.stop = first
 		heroCross:Show()
@@ -431,7 +536,7 @@ function UI.SetRoute(route, later, info)
 			row:ClearAllPoints()
 			row:SetPoint("TOPLEFT", f, "TOPLEFT", PAD, y)
 			row:SetPoint("TOPRIGHT", f, "TOPRIGHT", -PAD, y)
-			row.kind:Set(KIND[s.kind])
+			row.kind:Set(kindDef(s))
 			row.tier:Set(tierDef(s))
 			row.l:SetText(s.title)
 			row:Show()
@@ -557,7 +662,7 @@ function UI.Tick()
 		else
 			arrow:SetVertexColor(1, 0.3, 0.2)
 		end
-		arrow:Show()
+		arrow:SetShown(ns.DB.ground == false)
 	else
 		arrow:Hide()
 	end

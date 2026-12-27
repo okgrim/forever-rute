@@ -81,6 +81,17 @@ Noen forslag kommer fra biblioteket og er ikke bekreftet av spillet. Det står i
 
 Biblioteket kjenner klasse-, yrkes- og rasequester. Panelet viser de tre nærmeste under «For deg», og varsler når et yrke står på maks.
 
+## Bakkepil
+
+Pilen ligger på bakken foran figuren og peker mot neste steg. Avstanden står under.
+
+- Fylt gull pil: steget er bekreftet (en quest i loggen, eller en quest spillet viser som ledig).
+- Hul hvit pil og teksten «antatt»: forslag fra biblioteket som spillet ikke har bekreftet. Questen kan mangle.
+
+Addons kan ikke tegne i selve spillverdenen. Pilen er tegnet med perspektiv på skjermen og passer når kameraet står bak figuren. `/fr bakke` slår den av eller på, `/fr bakke 1.3` endrer størrelsen, og `/fr bakke y -90` flytter den opp eller ned.
+
+I listen har antatte quester et grått merke med «~», og bekreftede et gull merke med «!».
+
 ## Talentbygg
 
 Addonet har bygg for Paladin (Retribution 12/8/31) og Priest (Shadow 13/0/38 for levling alene, Holy 14/37/0 for healing i instanser, Discipline 38/13/0 for skjold og healing i liten gruppe). Det første bygget er standard, og `/fr talent <navn>` bytter. Panelet viser neste talent, og varsler i rødt når du har et ledig talentpoeng. `/fr talent` viser hele rekkefølgen. Andre klasser har ikke bygg ennå; legg dem til i `ForeverRute/Talents.lua`.

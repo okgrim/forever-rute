@@ -13,6 +13,9 @@ local DEFAULTS = {
 	group = false,   -- ta med gruppe- og elitequester
 	pin = true,      -- sett spillets egen kartnål på neste steg
 	all = false,     -- ta med quester biblioteket mener kan droppes (klasse C)
+	ground = true,   -- pil på bakken foran figuren
+	groundScale = 1,
+	groundY = -60,   -- pilens høyde på skjermen, fra midten
 	libMode = "auto", -- bibliotekets forslag: auto (når spillet ikke viser noen), on, off
 }
 
@@ -359,6 +362,22 @@ SlashCmdList["FOREVERRUTE"] = function(msg)
 		db.pin = not db.pin
 		lastPinKey = nil
 		say("kartnål på neste steg: " .. onOff(db.pin))
+	elseif cmd == "bakke" or cmd == "bakkepil" then
+		local n = tonumber(arg)
+		local y = tonumber(arg:match("^y%s+(-?[%d%.]+)") or "")
+		if y and y >= -400 and y <= 400 then
+			db.groundY = y
+			say("bakkepilens høyde: " .. y)
+		elseif n and n >= 0.5 and n <= 2 then
+			db.groundScale = n
+			say("bakkepilens størrelse: " .. n)
+		elseif arg == "" then
+			db.ground = db.ground == false
+			say("bakkepil: " .. onOff(db.ground))
+		else
+			say("bruk /fr bakke (av/på) | /fr bakke 0.5-2 (størrelse) | /fr bakke y -60 (høyde)")
+		end
+		UI.GroundLayout()
 	elseif cmd == "alt" then
 		db.all = not db.all
 		say("quester som kan droppes (klasse C): " .. onOff(db.all))
@@ -407,7 +426,7 @@ SlashCmdList["FOREVERRUTE"] = function(msg)
 	elseif cmd == "reset" then
 		UI.ResetPos()
 	else
-		say("/fr (vis/skjul) | lås | skala N | antall N | lav | gruppe | alt | bibliotek | hopp | kryss | meg | talent | buff | nivå N | pin | reset")
+		say("/fr (vis/skjul) | lås | skala N | antall N | lav | gruppe | alt | bibliotek | bakke | hopp | kryss | meg | talent | buff | nivå N | pin | reset")
 	end
 	dirty = true
 end
