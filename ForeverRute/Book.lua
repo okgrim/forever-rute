@@ -302,7 +302,6 @@ local function help()
 		"/fr meg - quester for klasse, yrker og rase",
 		"/fr talent - talentbygg. /fr talent <navn>, /fr talent vis <navn>",
 		"/fr buff - buff-varsler. /fr buff av, /fr buff <regel>",
-		"/fr kamp - kamphjelper av eller på. /fr kamp 1.3, /fr kamp flytt X Y",
 		"",
 		head("Merker"),
 		"Gull «!» = bekreftet quest. Grå «~» = antatt quest.",
@@ -314,7 +313,6 @@ local CHAPTERS = {
 	{ "Yrker", professions },
 	{ "Talenter", talents },
 	{ "Buffer", buffs },
-	{ "Kamp", function() return ns.Combat.BookLines() end },
 	{ "Quester", quests },
 	{ "Hjelp", help },
 }

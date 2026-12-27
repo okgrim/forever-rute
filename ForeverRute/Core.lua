@@ -13,7 +13,6 @@ local DEFAULTS = {
 	group = false,   -- ta med gruppe- og elitequester
 	pin = true,      -- sett spillets egen kartnål på neste steg
 	all = false,     -- ta med quester biblioteket mener kan droppes (klasse C)
-	combat = true,   -- kamphjelperen
 	world = true,    -- merke i spillverdenen og sving-varsel
 	ground = true,   -- pil på bakken foran figuren
 	groundScale = 1,
@@ -387,8 +386,6 @@ SlashCmdList["FOREVERRUTE"] = function(msg)
 		ns.Travel.Command(arg, say)
 	elseif cmd == "spøk" or cmd == "spok" then
 		ns.Prank.Command(arg, say)
-	elseif cmd == "kamp" or cmd == "combat" then
-		ns.Combat.Command(arg, say)
 	elseif cmd == "3d" then
 		db.world = db.world == false
 		say("merke i spillverdenen: " .. onOff(db.world))
@@ -470,7 +467,7 @@ SlashCmdList["FOREVERRUTE"] = function(msg)
 	elseif cmd == "reset" then
 		UI.ResetPos()
 	else
-		say("/fr (vis/skjul) | dit <sted> | bok | kamp | 3d | lås | skala N | antall N | lav | gruppe | alt | bibliotek | bakke | hopp | kryss | meg | talent | buff | nivå N | pin | reset")
+		say("/fr (vis/skjul) | dit <sted> | bok | 3d | lås | skala N | antall N | lav | gruppe | alt | bibliotek | bakke | hopp | kryss | meg | talent | buff | nivå N | pin | reset")
 	end
 	dirty = true
 end

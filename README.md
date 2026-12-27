@@ -98,26 +98,6 @@ Slik finner addonet veien:
 
 Reisedataene kommer fra ForeverDB (Shortest Path Forever, klientens sonegrenser og opptak fra spillere) og bygges med `tools/bygg_reise.py`. `tools/test_reise.py` kjører rutingen i en Lua-tolk.
 
-## Kamphjelper
-
-Under figuren står hva du bør trykke nå, med ikon, og tidtakere for det som løper ut (røde når det haster). Den vises i kamp og når du har et fiendtlig mål.
-
-| Klasse | Regler i prioritert rekkefølge |
-|---|---|
-| Paladin | hold en Seal oppe, Hammer of Wrath, Judgement, Exorcism |
-| Priest | Shadow Word: Pain, Vampiric Embrace, Mind Blast, Devouring Plague, fyll med Mind Flay eller Smite |
-| Warlock | Corruption, Curse of Agony, Immolate, fyll med Shadow Bolt |
-| Hunter | Hunter's Mark, Serpent Sting, Aimed Shot, Multi-Shot, Arcane Shot |
-| Warrior | Battle Shout, Execute, Overpower, Rend, Mortal Strike, Bloodthirst |
-| Shaman | Lightning Shield, Flame Shock, Stormstrike, Earth Shock, fyll med Lightning Bolt |
-| Rogue | Slice and Dice, Riposte, fyll med Sinister Strike |
-| Druid | Moonfire, Insect Swarm, fyll med Wrath |
-| Mage | Fire Blast, fyll med Frostbolt eller Fireball |
-
-Regler for trolldommer du ikke kan, hoppes over. `/fr kamp` slår den av eller på, `/fr kamp 1.3` endrer størrelsen, og `/fr kamp flytt 0 -250` flytter den. Reglene ligger i `ForeverRute/Combat.lua`.
-
-Nyere klienter kan skjule kampdata for addons. Da skriver addonet én melding i chatten, og kamphjelperen står tom.
-
 ## Spøk for priester
 
 Spiller du priest, dukker det med 8 til 25 minutters mellomrom opp en frekk melding på bosnisk midt på skjermen, med raid warning-lyden. Ikke i kamp. `/fr spøk` slår den av, og `/fr spøk nå` viser en med en gang.
