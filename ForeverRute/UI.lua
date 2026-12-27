@@ -6,30 +6,34 @@ ns.UI = UI
 local D = ns.Data
 local safe = D.safe
 
-local WIDTH = 290
+local WIDTH = 300
+local PAD = 8
+local ROW_H = 20
 local MAX_LINES = 10
 local YD_TO_M = 0.9144
+local MEDIA = "Interface\\AddOns\\ForeverRute\\"
 
-local ICON = {
-	pickup = "|cffffd100!|r",
-	turnin = "|cffffd100?|r",
-	objective = "|cff66bbff*|r",
-}
-local VERB = {
-	pickup = "Hent",
-	turnin = "Lever",
-	objective = "Gjør",
-}
+-- Fargeregler. Tekst har bare tre farger:
+--   hvit = det du skal gjøre, gull = overskrift og hvem, rød = advarsel.
+-- All annen farge sitter i merkene foran questen.
+local GOLD = "|cffffd100"
+local RED = "|cffff5040"
+local END = "|r"
 
--- Klassen fra biblioteket: S ta alltid, A ta, B ta hvis den ligger i veien, C kan droppes, I instans.
+local VERB = { pickup = "Hent", turnin = "Lever", objective = "Gjør" }
+local KIND = {
+	pickup = { "!", 1.00, 0.82, 0.00, "Hent questen" },
+	turnin = { "?", 0.30, 0.85, 0.40, "Lever questen" },
+	objective = { ">", 0.75, 0.78, 0.84, "Løs et mål i questen" },
+}
+-- Klassen fra biblioteket.
 local TIER = {
-	"|cffff8000S|r", "|cff40c040A|r", "|cffffffffB|r", "|cff808080C|r", "|cffa335eeI|r",
+	{ "S", 1.00, 0.50, 0.00, "Ta alltid" },
+	{ "A", 0.30, 0.80, 0.35, "Ta" },
+	{ "B", 0.80, 0.82, 0.86, "Ta hvis den ligger i veien" },
+	{ "C", 0.45, 0.47, 0.52, "Kan droppes" },
+	{ "I", 0.70, 0.35, 0.95, "Instansquest" },
 }
-local function tierTag(s)
-	local t = s.lib and s.lib.t
-	if not t or not TIER[t] then return "" end
-	return TIER[t] .. " "
-end
 
 -- Hvem du henter questen hos eller leverer den til, fra biblioteket.
 local function who(s)
@@ -45,18 +49,8 @@ local function who(s)
 end
 UI.Who = who
 
-local function stepText(s, withWho)
-	local txt = ICON[s.kind] .. " " .. tierTag(s) .. VERB[s.kind] .. ": " .. s.title
-	if withWho then
-		local w = who(s)
-		if w then txt = txt .. " |cffc0c0c0" .. w .. "|r" end
-	end
-	if s.fromLib then txt = txt .. " |cff808080(bibl.)|r" end
-	return txt
-end
-
-local mainCross
-local f, arrow, distText, mainText, objText, xpText, zoneText, footer
+local f, hero, arrow, distText, actionText, mainText, objText, xpText, zoneText, footer
+local heroCross, heroTier, undo
 local lines = {}
 local state = { route = {}, later = {} }
 
@@ -66,39 +60,115 @@ local function fmtDist(yards)
 	return string.format("%d m", m)
 end
 
-local function levelTag(s)
-	local lvl = s.level or 0
-	if lvl <= 0 then return "" end
-	local c = "|cffffff00"
-	local diff = lvl - (UnitLevel("player") or lvl)
-	if s.trivial then c = "|cff808080"
-	elseif diff >= 3 then c = "|cffff4020"
-	elseif diff <= -3 then c = "|cff40c040" end
-	return " " .. c .. "[" .. lvl .. "]|r"
-end
-
 local function savePos()
 	local point, _, rel, x, y = f:GetPoint(1)
 	ns.DB.pos = { point, rel, x, y }
 end
 
--- Liten kryss-knapp. Et klikk krysser ut forslaget, så addonet slutter å foreslå questen.
+-- Avrundet flate av ni biter, så hjørnene holder formen i alle størrelser.
+local function nine(parent, file, layer, corner, sub)
+	local m = 0.375
+	local parts = {}
+	local function mk(l, r, t, b)
+		local x = parent:CreateTexture(nil, layer, nil, sub or 0)
+		x:SetTexture(MEDIA .. file)
+		x:SetTexCoord(l, r, t, b)
+		parts[#parts + 1] = x
+		return x
+	end
+	local tl, tr = mk(0, m, 0, m), mk(1 - m, 1, 0, m)
+	local bl, br = mk(0, m, 1 - m, 1), mk(1 - m, 1, 1 - m, 1)
+	tl:SetSize(corner, corner) tl:SetPoint("TOPLEFT")
+	tr:SetSize(corner, corner) tr:SetPoint("TOPRIGHT")
+	bl:SetSize(corner, corner) bl:SetPoint("BOTTOMLEFT")
+	br:SetSize(corner, corner) br:SetPoint("BOTTOMRIGHT")
+	local top = mk(m, 1 - m, 0, m)
+	top:SetPoint("TOPLEFT", tl, "TOPRIGHT") top:SetPoint("BOTTOMRIGHT", tr, "BOTTOMLEFT")
+	local bottom = mk(m, 1 - m, 1 - m, 1)
+	bottom:SetPoint("TOPLEFT", bl, "TOPRIGHT") bottom:SetPoint("BOTTOMRIGHT", br, "BOTTOMLEFT")
+	local left = mk(0, m, m, 1 - m)
+	left:SetPoint("TOPLEFT", tl, "BOTTOMLEFT") left:SetPoint("BOTTOMRIGHT", bl, "TOPRIGHT")
+	local right = mk(1 - m, 1, m, 1 - m)
+	right:SetPoint("TOPLEFT", tr, "BOTTOMLEFT") right:SetPoint("BOTTOMRIGHT", br, "TOPRIGHT")
+	local mid = mk(m, 1 - m, m, 1 - m)
+	mid:SetPoint("TOPLEFT", tl, "BOTTOMRIGHT") mid:SetPoint("BOTTOMRIGHT", br, "TOPLEFT")
+	local o = {}
+	function o:SetColor(r, g, b, a)
+		for _, x in ipairs(parts) do x:SetVertexColor(r, g, b, a) end
+	end
+	function o:SetShown(v)
+		for _, x in ipairs(parts) do x:SetShown(v) end
+	end
+	return o
+end
+
+-- Lite avrundet merke med ett tegn.
+local function makeBadge(parent, size)
+	local b = CreateFrame("Frame", nil, parent)
+	b:SetSize(size, size)
+	b.bg = b:CreateTexture(nil, "ARTWORK")
+	b.bg:SetAllPoints()
+	b.bg:SetTexture(MEDIA .. "squircle")
+	b.txt = b:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+	b.txt:SetPoint("CENTER", 0, 0)
+	b.txt:SetTextColor(0.05, 0.05, 0.07)
+	b.txt:SetShadowOffset(0, 0)
+	function b:Set(def)
+		if not def then self:Hide() return end
+		self.txt:SetText(def[1])
+		self.bg:SetVertexColor(def[2], def[3], def[4], 1)
+		self:Show()
+	end
+	return b
+end
+
+local function tierDef(s)
+	local t = s.lib and s.lib.t
+	return t and TIER[t] or nil
+end
+
+-- Forklaring når musen holdes over et steg. Her står alt merkene betyr.
+local function showTip(owner, s)
+	if not s then return end
+	GameTooltip:SetOwner(owner, "ANCHOR_LEFT")
+	GameTooltip:SetText(s.title, 1, 1, 1)
+	local k = KIND[s.kind]
+	local w = who(s)
+	GameTooltip:AddLine(k[5] .. (w and (" " .. w) or "") .. ".", 1, 0.82, 0)
+	if (s.level or 0) > 0 then GameTooltip:AddLine("Nivå " .. s.level, 1, 1, 1) end
+	local t = tierDef(s)
+	if t then GameTooltip:AddLine("Klasse " .. t[1] .. ": " .. t[5] .. ".", 1, 1, 1) end
+	local q = s.lib
+	if q then
+		GameTooltip:AddLine((s.xp or q.x or 0) .. " XP, ca. " .. (q.v or 0) .. " XP per minutt.", 1, 1, 1)
+	end
+	if s.fromLib then
+		GameTooltip:AddLine("Forslag fra biblioteket. Spillet har ikke bekreftet at questen er ledig.", 1, 1, 1, true)
+	end
+	GameTooltip:AddLine("Klikk krysset for å fjerne questen fra listen.", 1, 0.82, 0, true)
+	GameTooltip:Show()
+end
+
+-- Kryss-knapp. Et klikk fjerner questen fra listen for denne figuren.
 local function makeCross(parent)
 	local b = CreateFrame("Button", nil, parent)
-	b:SetSize(12, 12)
-	local t = b:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-	t:SetPoint("CENTER", 0, 0)
-	t:SetText("|cffc04040x|r")
+	b:SetSize(18, 18)
+	b:SetFrameLevel(parent:GetFrameLevel() + 5)
+	local t = b:CreateTexture(nil, "OVERLAY")
+	t:SetSize(12, 12)
+	t:SetPoint("CENTER")
+	t:SetTexture(MEDIA .. "cross")
+	t:SetVertexColor(1, 1, 1, 0.45)
 	b:SetScript("OnEnter", function(self)
-		t:SetText("|cffff2020x|r")
+		t:SetVertexColor(1, 0.31, 0.25, 1)
 		GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-		GameTooltip:SetText("Kryss ut")
-		GameTooltip:AddLine("Slutt å foreslå denne questen.", 1, 1, 1, true)
-		GameTooltip:AddLine("/fr kryss viser listen, /fr kryss angre henter den siste tilbake.", 0.7, 0.7, 0.7, true)
+		GameTooltip:SetText("Fjern fra listen", 1, 1, 1)
+		GameTooltip:AddLine("Questen vises ikke igjen for denne figuren.", 1, 1, 1, true)
+		GameTooltip:AddLine("Hent den tilbake med knappen nederst i panelet.", 1, 0.82, 0, true)
 		GameTooltip:Show()
 	end)
 	b:SetScript("OnLeave", function()
-		t:SetText("|cffc04040x|r")
+		t:SetVertexColor(1, 1, 1, 0.45)
 		GameTooltip:Hide()
 	end)
 	b:SetScript("OnClick", function(self)
@@ -109,8 +179,44 @@ local function makeCross(parent)
 	return b
 end
 
+local function makeRow(parent)
+	local row = CreateFrame("Frame", nil, parent)
+	row:SetHeight(ROW_H)
+	row:EnableMouse(true)
+	row.hl = nine(row, "squircle", "BACKGROUND", 7)
+	row.hl:SetColor(1, 1, 1, 0.08)
+	row.hl:SetShown(false)
+	row.kind = makeBadge(row, 14)
+	row.kind:SetPoint("LEFT", 4, 0)
+	row.tier = makeBadge(row, 14)
+	row.tier:SetPoint("LEFT", 21, 0)
+	row.l = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+	row.l:SetPoint("LEFT", 40, 0)
+	row.l:SetJustifyH("LEFT")
+	row.l:SetWordWrap(false)
+	row.l:SetTextColor(1, 1, 1)
+	row.x = makeCross(row)
+	row.x:SetPoint("RIGHT", -1, 0)
+	row.x:Show()
+	row.r = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+	row.r:SetPoint("RIGHT", row.x, "LEFT", -2, 0)
+	row.r:SetJustifyH("RIGHT")
+	row.r:SetTextColor(1, 1, 1)
+	row.l:SetPoint("RIGHT", row.r, "LEFT", -6, 0)
+	row:SetScript("OnEnter", function(self)
+		self.hl:SetShown(true)
+		showTip(self, self.stop)
+	end)
+	row:SetScript("OnLeave", function(self)
+		self.hl:SetShown(false)
+		GameTooltip:Hide()
+	end)
+	row:Hide()
+	return row
+end
+
 function UI.Create()
-	f = CreateFrame("Frame", "ForeverRuteFrame", UIParent, "BackdropTemplate")
+	f = CreateFrame("Frame", "ForeverRuteFrame", UIParent)
 	f:SetSize(WIDTH, 120)
 	f:SetFrameStrata("MEDIUM")
 	f:SetClampedToScreen(true)
@@ -124,15 +230,8 @@ function UI.Create()
 		self:StopMovingOrSizing()
 		savePos()
 	end)
-	if f.SetBackdrop then
-		f:SetBackdrop({
-			bgFile = "Interface\\Buttons\\WHITE8x8",
-			edgeFile = "Interface\\Buttons\\WHITE8x8",
-			edgeSize = 1,
-		})
-		f:SetBackdropColor(0, 0, 0, 0.62)
-		f:SetBackdropBorderColor(0, 0, 0, 0.9)
-	end
+	nine(f, "squircle", "BACKGROUND", 14):SetColor(0.06, 0.07, 0.09, 0.90)
+	nine(f, "squircle_edge", "BORDER", 14):SetColor(1, 1, 1, 0.10)
 
 	local pos = ns.DB.pos
 	f:ClearAllPoints()
@@ -144,51 +243,106 @@ function UI.Create()
 	f:SetScale(ns.DB.scale or 1)
 
 	zoneText = f:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-	zoneText:SetPoint("TOPLEFT", 8, -6)
+	zoneText:SetPoint("TOPLEFT", PAD + 6, -10)
 	zoneText:SetJustifyH("LEFT")
+	zoneText:SetTextColor(1, 0.82, 0)
 
-	xpText = f:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
-	xpText:SetPoint("TOPRIGHT", -8, -6)
+	xpText = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+	xpText:SetPoint("TOPRIGHT", -(PAD + 6), -10)
 	xpText:SetJustifyH("RIGHT")
+	xpText:SetTextColor(1, 1, 1)
 
-	arrow = f:CreateTexture(nil, "ARTWORK")
-	arrow:SetSize(60, 60)
-	arrow:SetPoint("TOPLEFT", 4, -18)
-	arrow:SetTexture("Interface\\AddOns\\ForeverRute\\arrow3d")
+	-- Kortet for neste steg.
+	hero = CreateFrame("Frame", nil, f)
+	hero:SetPoint("TOPLEFT", PAD, -28)
+	hero:SetPoint("TOPRIGHT", -PAD, -28)
+	hero:SetHeight(76)
+	hero:EnableMouse(true)
+	hero:RegisterForDrag("LeftButton")
+	hero:SetScript("OnDragStart", function()
+		if not ns.DB.locked then f:StartMoving() end
+	end)
+	hero:SetScript("OnDragStop", function()
+		f:StopMovingOrSizing()
+		savePos()
+	end)
+	hero:SetScript("OnEnter", function(self) showTip(self, self.stop) end)
+	hero:SetScript("OnLeave", function() GameTooltip:Hide() end)
+	nine(hero, "squircle", "BACKGROUND", 11):SetColor(1, 1, 1, 0.07)
+
+	arrow = hero:CreateTexture(nil, "ARTWORK")
+	arrow:SetSize(56, 56)
+	arrow:SetPoint("TOPLEFT", 2, -2)
+	arrow:SetTexture(MEDIA .. "arrow3d")
 	arrow:SetTexCoord(0, 1 / 8, 0, 1 / 8)
 
-	distText = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-	distText:SetPoint("TOP", arrow, "BOTTOM", 0, 6)
+	distText = hero:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+	distText:SetPoint("TOP", arrow, "BOTTOM", 0, 5)
+	distText:SetTextColor(1, 1, 1)
 
-	mainText = f:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-	mainText:SetPoint("TOPLEFT", 66, -24)
-	mainText:SetWidth(WIDTH - 90)
+	local textW = WIDTH - 2 * PAD - 62 - 44
+	actionText = hero:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+	actionText:SetPoint("TOPLEFT", 62, -9)
+	actionText:SetWidth(textW)
+	actionText:SetJustifyH("LEFT")
+	actionText:SetWordWrap(true)
+	actionText:SetTextColor(1, 0.82, 0)
+
+	mainText = hero:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+	mainText:SetPoint("TOPLEFT", actionText, "BOTTOMLEFT", 0, -3)
+	mainText:SetWidth(textW + 40)
 	mainText:SetJustifyH("LEFT")
 	mainText:SetWordWrap(true)
+	mainText:SetTextColor(1, 1, 1)
 
-	mainCross = makeCross(f)
-	mainCross:SetPoint("TOPRIGHT", f, "TOPRIGHT", -6, -24)
-
-	objText = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-	objText:SetPoint("TOPLEFT", mainText, "BOTTOMLEFT", 0, -3)
-	objText:SetWidth(WIDTH - 74)
+	objText = hero:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+	objText:SetPoint("TOPLEFT", mainText, "BOTTOMLEFT", 0, -4)
+	objText:SetWidth(textW + 40)
 	objText:SetJustifyH("LEFT")
 	objText:SetWordWrap(true)
+	objText:SetTextColor(1, 1, 1)
+
+	heroCross = makeCross(hero)
+	heroCross:SetPoint("TOPRIGHT", -3, -4)
+	heroTier = makeBadge(hero, 16)
+	heroTier:SetPoint("RIGHT", heroCross, "LEFT", -2, 0)
 
 	for i = 1, MAX_LINES do
-		local l = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-		l:SetWidth(WIDTH - 76)
-		l:SetJustifyH("LEFT")
-		l:SetWordWrap(false)
-		local r = f:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
-		r:SetJustifyH("RIGHT")
-		lines[i] = { l = l, r = r, x = makeCross(f) }
+		lines[i] = makeRow(f)
 	end
 
-	footer = f:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
-	footer:SetWidth(WIDTH - 16)
+	footer = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+	footer:SetWidth(WIDTH - 2 * PAD - 12)
 	footer:SetJustifyH("LEFT")
 	footer:SetWordWrap(true)
+	footer:SetTextColor(1, 1, 1)
+	footer:SetSpacing(2)
+
+	-- Knapp som henter tilbake den siste questen du fjernet.
+	undo = CreateFrame("Button", nil, f)
+	undo:SetHeight(20)
+	undo.bg = nine(undo, "squircle", "BACKGROUND", 7)
+	undo.bg:SetColor(1, 1, 1, 0.07)
+	undo.txt = undo:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+	undo.txt:SetPoint("CENTER")
+	undo.txt:SetTextColor(1, 0.82, 0)
+	undo:SetScript("OnEnter", function(self)
+		self.bg:SetColor(1, 1, 1, 0.14)
+		GameTooltip:SetOwner(self, "ANCHOR_LEFT")
+		GameTooltip:SetText("Hent tilbake", 1, 1, 1)
+		GameTooltip:AddLine("Henter tilbake den siste questen du fjernet.", 1, 1, 1, true)
+		GameTooltip:AddLine("/fr kryss viser alle, /fr kryss nullstill henter alle tilbake.", 1, 0.82, 0, true)
+		GameTooltip:Show()
+	end)
+	undo:SetScript("OnLeave", function(self)
+		self.bg:SetColor(1, 1, 1, 0.07)
+		GameTooltip:Hide()
+	end)
+	undo:SetScript("OnClick", function()
+		GameTooltip:Hide()
+		if ns.UndoCross then ns.UndoCross() end
+	end)
+	undo:Hide()
 
 	local acc = 0
 	f:SetScript("OnUpdate", function(_, elapsed)
@@ -227,7 +381,7 @@ local function objectiveLines(s)
 	local out = {}
 	for _, o in ipairs(safe(C_QuestLog.GetQuestObjectives, s.questID) or {}) do
 		if o.text and o.text ~= "" and not o.finished then
-			out[#out + 1] = "- " .. o.text
+			out[#out + 1] = o.text
 		end
 	end
 	return table.concat(out, "\n")
@@ -241,72 +395,74 @@ function UI.SetRoute(route, later, info)
 	zoneText:SetText(state.info.zoneLabel or "Forever-rute")
 
 	local first = route[1]
+	hero.stop = first
 	if first then
-		mainText:SetText(stepText(first) .. levelTag(first))
-		local detail = objectiveLines(first)
 		local w = who(first)
-		if w then
-			w = "|cffffd100" .. w:sub(1, 1):upper() .. w:sub(2) .. "|r"
-			detail = (detail ~= "") and (w .. "\n" .. detail) or w
-		end
-		local lib = first.lib
-		if lib then
-			local worth = "|cffa0a0a0ca. " .. (lib.v or 0) .. " XP/min | " .. (first.xp or lib.x or 0) .. " XP|r"
-			detail = (detail ~= "") and (detail .. "\n" .. worth) or worth
-		end
-		objText:SetText(detail)
-		mainCross.stop = first
-		mainCross:SetShown(first.kind == "pickup")
+		actionText:SetText(VERB[first.kind] .. (w and (" " .. w) or ""))
+		local lvl = (first.level or 0) > 0 and ("  (nivå " .. first.level .. ")") or ""
+		mainText:SetText(first.title .. lvl)
+		objText:SetText(objectiveLines(first))
+		heroTier:Set(tierDef(first))
+		heroCross.stop = first
+		heroCross:Show()
 	else
-		mainCross:Hide()
+		actionText:SetText("")
 		mainText:SetText(state.info.message or "Ingen flere quester her.")
 		objText:SetText("")
+		heroTier:Hide()
+		heroCross:Hide()
 		arrow:Hide()
 		distText:SetText("")
 	end
+	local textH = 9 + (actionText:GetStringHeight() or 0) + 3 + (mainText:GetStringHeight() or 14)
+	local objH = objText:GetStringHeight() or 0
+	if objH > 0 then textH = textH + 4 + objH end
+	local heroH = math.max(76, textH + 10)
+	hero:SetHeight(heroH)
 
-	local topH = math.max(70, (mainText:GetStringHeight() or 14) + (objText:GetStringHeight() or 0) + 6)
-	local y = -24 - topH - 4
+	local y = -28 - heroH - 6
 	local maxLines = math.min(ns.DB.lines or 6, MAX_LINES)
 	for i = 1, MAX_LINES do
 		local s = route[i + 1]
 		local row = lines[i]
 		if s and i <= maxLines then
+			row.stop = s
 			row.x.stop = s
-			row.x:ClearAllPoints()
-			row.x:SetPoint("TOPLEFT", f, "TOPLEFT", 6, y)
-			row.x:SetShown(s.kind == "pickup")
-			row.l:ClearAllPoints()
-			row.l:SetPoint("TOPLEFT", f, "TOPLEFT", 22, y)
-			row.l:SetText((i + 1) .. ". " .. stepText(s, true))
-			row.r:ClearAllPoints()
-			row.r:SetPoint("TOPRIGHT", f, "TOPRIGHT", -8, y)
-			row.l:Show()
-			row.r:Show()
-			y = y - 14
+			row:ClearAllPoints()
+			row:SetPoint("TOPLEFT", f, "TOPLEFT", PAD, y)
+			row:SetPoint("TOPRIGHT", f, "TOPRIGHT", -PAD, y)
+			row.kind:Set(KIND[s.kind])
+			row.tier:Set(tierDef(s))
+			row.l:SetText(s.title)
+			row:Show()
+			y = y - ROW_H
 		else
-			row.l:Hide()
-			row.r:Hide()
-			row.x:Hide()
+			row.stop = nil
 			row.r:SetText("")
+			row:Hide()
 		end
 	end
 
+	-- Bunnteksten: gull overskrift, hvit tekst.
 	local foot = {}
 	local rest = #route - 1 - maxLines
-	if rest > 0 then foot[#foot + 1] = "+ " .. rest .. " steg til" end
-	if state.info.total and #route > 1 then
-		foot[#foot + 1] = "Hele ruten: " .. fmtDist(state.info.total)
+	if #route > 1 and state.info.total then
+		foot[#foot + 1] = GOLD .. "Ruten:|r " .. #route .. " steg, " .. fmtDist(state.info.total)
+			.. (rest > 0 and (" (" .. rest .. " vises ikke)") or "")
 	end
 	local reasons, order = {}, {}
 	for _, s in ipairs(later) do
 		local r = s.reason or "annet"
 		if r:find("^nivå") then r = "for høyt nivå" end
-		if not reasons[r] then reasons[r] = 0 order[#order + 1] = r end
-		reasons[r] = reasons[r] + 1
+		if r ~= "fjernet" then
+			if not reasons[r] then reasons[r] = 0 order[#order + 1] = r end
+			reasons[r] = reasons[r] + 1
+		end
 	end
-	for _, r in ipairs(order) do
-		foot[#foot + 1] = "Lagt til side: " .. reasons[r] .. " (" .. r .. ")"
+	if #order > 0 then
+		local parts = {}
+		for _, r in ipairs(order) do parts[#parts + 1] = reasons[r] .. " " .. r end
+		foot[#foot + 1] = GOLD .. "Ikke med i ruten:|r " .. table.concat(parts, ", ")
 	end
 	-- Quester i loggen som biblioteket mener kan droppes.
 	local drop = {}
@@ -318,23 +474,33 @@ function UI.SetRoute(route, later, info)
 		end
 	end
 	if #drop > 0 then
-		foot[#foot + 1] = "|cff808080Kan droppes fra loggen:|r " .. table.concat(drop, ", ")
+		foot[#foot + 1] = GOLD .. "Kan droppes fra loggen:|r " .. table.concat(drop, ", ")
 	end
 	-- Quester for nettopp denne figuren: klasse, yrke og rase.
 	for _, line in ipairs(state.info.personal or {}) do
 		foot[#foot + 1] = line
 	end
-	if state.info.usedLib then
-		foot[#foot + 1] = "|cff808080(bibl.) = fra biblioteket, ikke bekreftet av spillet. /fr hopp hvis questen ikke finnes.|r"
-	end
-	if state.info.logFull then foot[#foot + 1] = "|cffff4020Questloggen er full.|r" end
+	if state.info.logFull then foot[#foot + 1] = RED .. "Questloggen er full." .. END end
 	if state.info.advice then foot[#foot + 1] = state.info.advice end
 
+	local fh = 0
 	footer:ClearAllPoints()
-	footer:SetPoint("TOPLEFT", f, "TOPLEFT", 8, y - 4)
+	footer:SetPoint("TOPLEFT", f, "TOPLEFT", PAD + 6, y - 6)
 	footer:SetText(table.concat(foot, "\n"))
-	local fh = (#foot > 0) and ((footer:GetStringHeight() or 0) + 8) or 0
-	f:SetHeight(-y + fh + 6)
+	if #foot > 0 then fh = (footer:GetStringHeight() or 0) + 10 end
+
+	local removed = ns.CrossCount and ns.CrossCount() or 0
+	if removed > 0 then
+		undo.txt:SetText(removed .. " fjernet. Hent tilbake siste")
+		undo:ClearAllPoints()
+		undo:SetPoint("TOPLEFT", f, "TOPLEFT", PAD, y - fh - 6)
+		undo:SetPoint("TOPRIGHT", f, "TOPRIGHT", -PAD, y - fh - 6)
+		undo:Show()
+		fh = fh + 26
+	else
+		undo:Hide()
+	end
+	f:SetHeight(-y + fh + PAD + 2)
 
 	UI.Tick()
 end
@@ -360,7 +526,7 @@ function UI.Tick()
 	local ax = D.Axes(p.mapID)
 	if d < 8 then
 		arrow:Hide()
-		distText:SetText("|cff40ff40Framme|r")
+		distText:SetText("Framme")
 	elseif type(facing) == "number" and ax then
 		local north = dx * ax.nx + dy * ax.ny
 		local east = dx * ax.ex + dy * ax.ey
@@ -388,7 +554,7 @@ function UI.Tick()
 	for i = 1, MAX_LINES do
 		local s = route[i + 1]
 		local row = lines[i]
-		if s and row.l:IsShown() then
+		if s and row:IsShown() then
 			sum = sum + D.dist(px, py, s.wx, s.wy)
 			px, py = s.wx, s.wy
 			row.r:SetText(fmtDist(sum))

@@ -25,7 +25,7 @@ local autoSkip = {} -- quester NPC-en ikke tilbod. Gjelder til neste innlogging.
 local xp = { start = nil, gained = 0, last = nil, lastMax = nil }
 
 local function say(msg)
-	print("|cff66bbffForever-rute:|r " .. msg)
+	print("|cffffd100Forever-rute:|r " .. msg)
 end
 
 local function requestOffers(zoneMap, force)
@@ -81,14 +81,14 @@ local function personalLines(player, opts, route)
 			n = n + 1
 			local where = s.d and string.format("%.1f km", s.d * 0.9144 / 1000) or "annet kontinent"
 			local w = UI.Who(s)
-			lines[#lines + 1] = "|cff66bbffFor deg (" .. s.why .. "):|r " .. s.title
+			lines[#lines + 1] = "|cffffd100For deg (" .. s.why .. "):|r " .. s.title
 				.. (w and (" " .. w) or "") .. ", " .. where
 		end
 	end
 	local _, names, capped = D.Professions()
 	for line, max in pairs(capped or {}) do
 		lines[#lines + 1] = "|cffffd100" .. (names[line] or "Yrke") .. " er på maks (" .. max
-			.. "). Tren neste trinn hos yrkestreneren.|r"
+			.. "):|r tren neste trinn hos yrkestreneren"
 	end
 	return lines
 end
@@ -148,9 +148,15 @@ end
 function ns.CrossOut(stop)
 	if not stop or not ns.DB then return end
 	ns.DB.skip[stop.questID] = { n = stop.title, t = time() }
-	say("krysset ut: " .. stop.title .. " (/fr kryss angre henter den tilbake)")
+	say("fjernet fra listen: " .. stop.title)
 	dirty = true
 	lastPlan = 0
+end
+
+function ns.CrossCount()
+	local n = 0
+	for _ in pairs(ns.DB and ns.DB.skip or {}) do n = n + 1 end
+	return n
 end
 
 local function crossedList()
@@ -161,6 +167,16 @@ local function crossedList()
 	end
 	table.sort(list, function(a, b) return a.t > b.t end)
 	return list
+end
+
+-- Henter tilbake den siste questen som ble fjernet.
+function ns.UndoCross()
+	local list = crossedList()
+	if not list[1] then return end
+	ns.DB.skip[list[1].id] = nil
+	say("hentet tilbake: " .. list[1].n)
+	dirty = true
+	lastPlan = 0
 end
 
 local function replan()

@@ -30,7 +30,20 @@ Addonet har ingen ferdig rute. Det leser questloggen din og de ledige questene i
 | `/fr pin` | Kartnål på neste steg av eller på |
 | `/fr reset` | Flytt panelet til midten |
 
-Tegnene i panelet: `!` hent quest, `?` lever quest, `*` løs et mål.
+## Slik leser du panelet
+
+Teksten har tre farger: hvit er det du skal gjøre, gull er overskrifter og hvem du skal til, rød er advarsler. All annen farge sitter i merkene foran questen.
+
+| Merke | Betydning |
+|---|---|
+| Gult `!` | Hent questen |
+| Grønt `?` | Lever questen |
+| Lyst `>` | Løs et mål i questen |
+| `S` `A` `B` `C` `I` | Klassen fra questbiblioteket, se under |
+
+Hold musen over et steg for å se hvem, nivå, XP og hvor forslaget kommer fra.
+
+Hver rad har et kryss. Klikk krysset for å fjerne questen fra listen. Knappen nederst i panelet henter tilbake den siste du fjernet.
 
 ## Questbiblioteket
 
@@ -59,9 +72,9 @@ Hele listen ligger i [bibliotek/quester.csv](bibliotek/quester.csv). Vektene st�
 | `/fr kryss nullstill` | Hent tilbake alle |
 | `/fr meg` | List quester for klassen, yrkene og rasen din |
 
-Hvert forslag om å hente en quest har et rødt kryss. Klikk krysset, så slutter addonet å foreslå questen. Listen gjelder figuren du spiller.
+Listen over fjernede quester gjelder figuren du spiller.
 
-Steg merket `(bibl.)` kommer fra biblioteket og er ikke bekreftet av spillet. Panelet viser navnet på den du henter questen hos. Hvis du snakker med ham og han ikke tilbyr questen, hopper addonet over den selv.
+Noen forslag kommer fra biblioteket og er ikke bekreftet av spillet. Det står i forklaringen når du holder musen over steget. Panelet viser navnet på den du henter questen hos. Hvis du snakker med ham og han ikke tilbyr questen, hopper addonet over den selv.
 
 Biblioteket kjenner klasse-, yrkes- og rasequester. Panelet viser de tre nærmeste under «For deg», og varsler når et yrke står på maks.
 
