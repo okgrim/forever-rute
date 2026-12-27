@@ -51,6 +51,7 @@ local function setPin(first)
 	if not safe(C_Map.CanSetUserWaypointOnMap, first.mapID) then return end
 	local point = safe(UiMapPoint.CreateFromCoordinates, first.mapID, first.x, first.y)
 	if not point then return end
+	ns.lastPin = { first.mapID, first.x, first.y }
 	safe(C_Map.SetUserWaypoint, point)
 	if C_SuperTrack then safe(C_SuperTrack.SetSuperTrackedUserWaypoint, true) end
 	lastPinKey = k
@@ -151,8 +152,17 @@ local function checkGiver(titlesOnly)
 end
 
 -- Krysser ut en quest: den foreslås ikke igjen for denne figuren.
+function ns.Replan()
+	dirty = true
+	lastPlan = 0
+end
+
 function ns.CrossOut(stop)
 	if not stop or not ns.DB then return end
+	if stop.kind == "goto" then
+		ns.Travel.Clear()
+		return
+	end
 	ns.DB.skip[stop.questID] = { n = stop.title, t = time() }
 	say("fjernet fra listen: " .. stop.title)
 	dirty = true
@@ -209,6 +219,11 @@ local function replan()
 		autoSkip = autoSkip,
 		logFull = meta.logFull,
 	}, lastKey)
+	-- Ditt eget reisemål går foran questene.
+	local trip = ns.Travel and ns.Travel.Stops(player)
+	if trip then
+		for i = #trip, 1, -1 do table.insert(route, 1, trip[i]) end
+	end
 	ns.first = route[1]
 	ns.route = route
 
@@ -368,6 +383,8 @@ SlashCmdList["FOREVERRUTE"] = function(msg)
 		say("kartnål på neste steg: " .. onOff(db.pin))
 	elseif cmd == "bok" or cmd == "svarbok" or cmd == "book" then
 		ns.Book.Toggle(arg)
+	elseif cmd == "dit" or cmd == "til" or cmd == "goto" then
+		ns.Travel.Command(arg, say)
 	elseif cmd == "kamp" or cmd == "combat" then
 		ns.Combat.Command(arg, say)
 	elseif cmd == "3d" then
@@ -451,7 +468,7 @@ SlashCmdList["FOREVERRUTE"] = function(msg)
 	elseif cmd == "reset" then
 		UI.ResetPos()
 	else
-		say("/fr (vis/skjul) | bok | kamp | 3d | lås | skala N | antall N | lav | gruppe | alt | bibliotek | bakke | hopp | kryss | meg | talent | buff | nivå N | pin | reset")
+		say("/fr (vis/skjul) | dit <sted> | bok | kamp | 3d | lås | skala N | antall N | lav | gruppe | alt | bibliotek | bakke | hopp | kryss | meg | talent | buff | nivå N | pin | reset")
 	end
 	dirty = true
 end

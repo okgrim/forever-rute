@@ -20,11 +20,12 @@ local GOLD = "|cffffd100"
 local RED = "|cffff5040"
 local END = "|r"
 
-local VERB = { pickup = "Hent", turnin = "Lever", objective = "Gjør" }
+local VERB = { pickup = "Hent", turnin = "Lever", objective = "Gjør", ["goto"] = "Reisemål" }
 local KIND = {
 	pickup = { "!", 1.00, 0.82, 0.00, "Hent questen" },
 	turnin = { "?", 0.30, 0.85, 0.40, "Lever questen" },
 	objective = { ">", 0.75, 0.78, 0.84, "Løs et mål i questen" },
+	["goto"] = { "*", 1.00, 0.82, 0.00, "Reisemålet ditt" },
 }
 -- Forslag fra biblioteket som spillet ikke har bekreftet.
 local KIND_ASSUMED = { "~", 0.55, 0.57, 0.62, "Antatt quest: se om den finnes" }
@@ -596,6 +597,7 @@ function UI.SetXP(text)
 end
 
 local function objectiveLines(s)
+	if s.kind == "goto" then return s.note or "" end
 	if s.kind ~= "objective" then return "" end
 	local out = {}
 	for _, o in ipairs(safe(C_QuestLog.GetQuestObjectives, s.questID) or {}) do

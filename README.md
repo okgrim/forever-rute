@@ -81,6 +81,16 @@ Noen forslag kommer fra biblioteket og er ikke bekreftet av spillet. Det står i
 
 Biblioteket kjenner klasse-, yrkes- og rasequester. Panelet viser de tre nærmeste under «For deg», og varsler når et yrke står på maks.
 
+## Reisemål
+
+`/fr dit <sted>` søker opp en sone, en flight master eller en navngitt figur og setter stedet som reisemål. `/fr dit 45 60` bruker koordinater i sonen du står i. Du kan også sette spillets egen kartnål på kartet; addonet tar den som reisemål. `/fr dit av` eller krysset i panelet fjerner målet.
+
+Reisemålet går foran questene. Bakkepilen, merket i verdenen og sving-varselet viser vei dit.
+
+- Addonet har ingen veidata. Det peker i rett linje og følger ikke veier.
+- Er det langt, foreslår addonet å fly: det viser nærmeste flight master du har, og hvilken du skal fly til. Flyrutene lærer det første gang du åpner flykartet hos en flight master.
+- Båter og zeppelinere mellom kontinenter kjenner addonet ikke.
+
 ## Kamphjelper
 
 Under figuren står hva du bør trykke nå, med ikon, og tidtakere for det som løper ut (røde når det haster). Den vises i kamp og når du har et fiendtlig mål.

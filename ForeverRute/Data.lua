@@ -215,6 +215,8 @@ local function context(opts, inLog)
 	}
 end
 
+D.PlaceWorld = function(...) return placeWorld(...) end
+
 -- Velger det nærmeste av flere mulige steder. Gir kont, x, y, navn og antall steder.
 local function nearest(main, alts, player)
 	local c, x, y, name = main[1], main[2], main[3], nil
