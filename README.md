@@ -87,9 +87,16 @@ Biblioteket kjenner klasse-, yrkes- og rasequester. Panelet viser de tre nærmes
 
 Reisemålet går foran questene. Bakkepilen, merket i verdenen og sving-varselet viser vei dit.
 
-- Addonet har ingen veidata. Det peker i rett linje og følger ikke veier.
-- Er det langt, foreslår addonet å fly: det viser nærmeste flight master du har, og hvilken du skal fly til. Flyrutene lærer det første gang du åpner flykartet hos en flight master.
-- Båter og zeppelinere mellom kontinenter kjenner addonet ikke.
+Tjenester: `/fr dit trener` (nærmeste klassetrener for nivået ditt), `/fr dit mining` eller et annet yrke (yrkestrener), `/fr dit postkasse`, `/fr dit fly`, og instanser på navn (`/fr dit deadmines`).
+
+Slik finner addonet veien:
+
+- **Passasjer mellom soner.** Addonet kjenner sonegrensene og stedene der spillere faktisk har gått fra én sone til den neste. Ruten går via disse passasjene, så pilen ikke peker gjennom fjellet mellom to soner. Inne i en sone peker den i rett linje.
+- **Flyruter med tider.** Addonet regner ut om det er raskere å fly, viser nærmeste flight master du har, hvilken du skal fly til, mellomstopp og flytid. Flyrutene dine lærer det første gang du åpner flykartet hos en flight master.
+- **Båter og zeppelinere.** Er målet på det andre kontinentet, viser addonet nærmeste kai og hvor lenge turen tar.
+- **Ekte gangveier.** Har du addonet [Shortest Path Forever](https://github.com/cjber/shortest-path-forever) installert, spør Forever-rute det om ruten og følger svingene i den.
+
+Reisedataene kommer fra ForeverDB (Shortest Path Forever, klientens sonegrenser og opptak fra spillere) og bygges med `tools/bygg_reise.py`. `tools/test_reise.py` kjører rutingen i en Lua-tolk.
 
 ## Kamphjelper
 

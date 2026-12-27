@@ -169,6 +169,14 @@ local function professions()
 		elseif line == 356 then
 			out[#out + 1] = "Fisk i soner på ditt eget nivå. Hvert kast som gir fisk, kan gi poeng."
 		end
+		if ns.Travel and ns.Travel.Service then
+			local pl = D.Player()
+			local nm = (names[line] or ""):lower()
+			local okS, sv = pcall(ns.Travel.Service, nm, pl or {})
+			if pl and okS and sv then
+				out[#out + 1] = "Nærmeste trener: " .. sv.name .. ". Skriv /fr dit " .. nm
+			end
+		end
 		if CRAFT[line] then
 			out[#out + 1] = "Lag det som er oransje eller gult i yrkesvinduet. Grønt gir sjelden poeng."
 			recipes(line, out)
@@ -278,6 +286,8 @@ local function help()
 		head("Reisemål"),
 		"/fr dit <sted> - søk opp en sone, flight master eller figur og bli vist dit",
 		"/fr dit 45 60 - koordinater i sonen. /fr dit av - fjern målet",
+		"/fr dit trener - nærmeste klassetrener. /fr dit mining - yrkestrener",
+		"/fr dit postkasse, /fr dit fly, /fr dit deadmines",
 		"Sett spillets kartnål på kartet, så blir den reisemålet.",
 		"",
 		head("Ruten"),
