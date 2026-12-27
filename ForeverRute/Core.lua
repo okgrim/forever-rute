@@ -13,6 +13,7 @@ local DEFAULTS = {
 	group = false,   -- ta med gruppe- og elitequester
 	pin = true,      -- sett spillets egen kartnål på neste steg
 	all = false,     -- ta med quester biblioteket mener kan droppes (klasse C)
+	world = true,    -- merke i spillverdenen og sving-varsel
 	ground = true,   -- pil på bakken foran figuren
 	groundScale = 1,
 	groundY = -60,   -- pilens høyde på skjermen, fra midten
@@ -362,6 +363,25 @@ SlashCmdList["FOREVERRUTE"] = function(msg)
 		db.pin = not db.pin
 		lastPinKey = nil
 		say("kartnål på neste steg: " .. onOff(db.pin))
+	elseif cmd == "bok" or cmd == "svarbok" or cmd == "book" then
+		ns.Book.Toggle(arg)
+	elseif cmd == "3d" then
+		db.world = db.world == false
+		say("merke i spillverdenen: " .. onOff(db.world))
+		if db.world then
+			if not (C_Navigation and C_Navigation.GetFrame) then
+				say("spillet har ikke navigasjon i verdenen her")
+			elseif GetCVar and GetCVar("showInGameNavigation") ~= "1" then
+				-- Du ba om merket med denne kommandoen, så addonet slår på spillets innstilling.
+				pcall(SetCVar, "showInGameNavigation", "1")
+				say("slo på spillets «In-Game Navigation» (Options > Interface)")
+			end
+			if not db.pin then
+				db.pin = true
+				lastPinKey = nil
+				say("slo på kartnål på neste steg, merket trenger den")
+			end
+		end
 	elseif cmd == "bakke" or cmd == "bakkepil" then
 		local n = tonumber(arg)
 		local y = tonumber(arg:match("^y%s+(-?[%d%.]+)") or "")
@@ -426,7 +446,7 @@ SlashCmdList["FOREVERRUTE"] = function(msg)
 	elseif cmd == "reset" then
 		UI.ResetPos()
 	else
-		say("/fr (vis/skjul) | lås | skala N | antall N | lav | gruppe | alt | bibliotek | bakke | hopp | kryss | meg | talent | buff | nivå N | pin | reset")
+		say("/fr (vis/skjul) | bok | 3d | lås | skala N | antall N | lav | gruppe | alt | bibliotek | bakke | hopp | kryss | meg | talent | buff | nivå N | pin | reset")
 	end
 	dirty = true
 end

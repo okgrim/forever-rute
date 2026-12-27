@@ -57,6 +57,7 @@ local function who(s)
 	end
 end
 UI.Who = who
+UI.Nine = function(...) return UI.nineImpl(...) end
 
 local createGround
 local f, hero, arrow, distText, actionText, mainText, objText, xpText, zoneText, footer
@@ -111,6 +112,8 @@ local function nine(parent, file, layer, corner, sub)
 	end
 	return o
 end
+
+UI.nineImpl = nine
 
 -- Lite avrundet merke med ett tegn.
 local function makeBadge(parent, size)
@@ -248,29 +251,110 @@ local function bearing()
 	return first, d, math.atan2(-east, north) - facing
 end
 
+-- Spillets egen navigasjonsramme står på målet i spillverdenen. Den gir oss et ekte
+-- punkt på skjermen, og den følger kameraet. Gjelder bare når kartnålen vår er sporet.
+local function navPoint()
+	if ns.DB.world == false or not (C_Navigation and C_Navigation.GetFrame) then return end
+	if not (C_SuperTrack and safe(C_SuperTrack.IsSuperTrackingUserWaypoint)) then return end
+	local nav = safe(C_Navigation.GetFrame)
+	if not nav then return end
+	local x, y = nav:GetCenter()
+	local cx, cy = UIParent:GetCenter()
+	if type(x) ~= "number" or type(y) ~= "number" or type(cx) ~= "number" then return end
+	local clamped = safe(C_Navigation.WasClampedToScreen) and true or false
+	local valid = safe(C_Navigation.HasValidScreenPosition) and true or false
+	if not valid and not clamped then return end
+	return nav, x - cx, y - cy, clamped
+end
+
+local mark, turn
+
+local function setCell(tex, idx)
+	local col, row = idx % 8, math.floor(idx / 8)
+	tex:SetTexCoord(col / 8, (col + 1) / 8, row / 8, (row + 1) / 8)
+end
+
+local function paint(tex, maybe)
+	tex:SetTexture(MEDIA .. (maybe and "ground_q" or "ground"))
+	if maybe then
+		tex:SetVertexColor(0.85, 0.90, 1.00)
+	else
+		tex:SetVertexColor(1.00, 0.80, 0.20)
+	end
+end
+
+-- Merket over målet, eller sving-varselet når målet er utenfor skjermen.
+local function updateMark(first, nav, px, py, clamped, maybe)
+	if not nav then
+		mark:Hide()
+		turn:Hide()
+		return
+	end
+	if clamped then
+		mark:Hide()
+		local behind = py < 0 and math.abs(px) < 160
+		local left = px < 0
+		local key = (behind and "b" or (left and "l" or "r")) .. (maybe and "1" or "0")
+		if turn.key ~= key then
+			turn.key = key
+			paint(turn.tex, maybe)
+			setCell(turn.tex, behind and 32 or (left and 16 or 48))
+			turn.txt:SetText(behind and "Snu" or (left and "Sving venstre" or "Sving høyre"))
+			turn:ClearAllPoints()
+			if behind then
+				turn:SetPoint("CENTER", UIParent, "CENTER", 0, -210)
+			else
+				turn:SetPoint("CENTER", UIParent, "CENTER", left and -280 or 280, 20)
+			end
+		end
+		turn:Show()
+		return
+	end
+	turn:Hide()
+	local key = tostring(first.questID) .. first.kind .. (maybe and "1" or "0")
+	if mark.key ~= key or mark.nav ~= nav then
+		mark.key, mark.nav = key, nav
+		paint(mark.tex, maybe)
+		setCell(mark.tex, 32)
+		local w = who(first)
+		mark.t1:SetText((maybe and "Antatt quest" or VERB[first.kind]) .. (w and (" " .. w) or ""))
+		mark.t2:SetText(first.title or "")
+		mark:ClearAllPoints()
+		mark:SetPoint("BOTTOM", nav, "CENTER", 0, 30)
+	end
+	mark:Show()
+end
+
 local function groundUpdate(self, elapsed)
 	groundAcc = groundAcc + elapsed
 	if groundAcc < 0.03 then return end
 	groundAcc = 0
 	local ok, first, d, rel = pcall(bearing)
-	if not ok or not first or not rel or d < 8 or not f or not f:IsShown() then
+	if not ok or not first or not d or d < 8 or not f or not f:IsShown() then
+		self.tex:Hide()
+		self.dist:SetText("")
+		mark:Hide()
+		turn:Hide()
+		return
+	end
+	local maybe = assumed(first)
+	local okN, nav, px, py, clamped = pcall(navPoint)
+	if not okN then nav = nil end
+	if nav then
+		-- Retning etter kameraet: fra føttene til målet på skjermen, rettet opp for perspektivet.
+		rel = math.atan2(-px, (py - (ns.DB.groundY or -60)) / 0.5)
+	end
+	updateMark(first, nav, px, py, clamped, maybe)
+	if not rel or ns.DB.ground == false then
 		self.tex:Hide()
 		self.dist:SetText("")
 		return
 	end
-	local idx = math.floor(rel / (2 * math.pi) * 64 + 0.5) % 64
-	local col, row = idx % 8, math.floor(idx / 8)
-	local maybe = assumed(first)
 	if self.maybe ~= maybe then
 		self.maybe = maybe
-		self.tex:SetTexture(MEDIA .. (maybe and "ground_q" or "ground"))
-		if maybe then
-			self.tex:SetVertexColor(0.85, 0.90, 1.00)
-		else
-			self.tex:SetVertexColor(1.00, 0.80, 0.20)
-		end
+		paint(self.tex, maybe)
 	end
-	self.tex:SetTexCoord(col / 8, (col + 1) / 8, row / 8, (row + 1) / 8)
+	setCell(self.tex, math.floor(rel / (2 * math.pi) * 64 + 0.5) % 64)
 	self.tex:SetAlpha(0.75 + 0.25 * math.sin(GetTime() * 3))
 	self.tex:Show()
 	self.dist:SetText(fmtDist(d) .. (maybe and " - antatt" or ""))
@@ -286,7 +370,7 @@ function UI.GroundLayout()
 	ground:SetPoint("CENTER", UIParent, "CENTER", 0, ns.DB.groundY or -60)
 	ground.dist:ClearAllPoints()
 	ground.dist:SetPoint("TOP", ground, "CENTER", 0, -size * 0.30)
-	ground:SetShown(on)
+	ground:Show()
 	distText:ClearAllPoints()
 	if on then
 		arrow:Hide()
@@ -306,6 +390,36 @@ function createGround()
 	ground.tex:Hide()
 	ground.dist = ground:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
 	ground.dist:SetTextColor(1, 1, 1)
+
+	mark = CreateFrame("Frame", nil, UIParent)
+	mark:SetFrameStrata("BACKGROUND")
+	mark:SetSize(220, 96)
+	mark:EnableMouse(false)
+	mark.tex = mark:CreateTexture(nil, "ARTWORK")
+	mark.tex:SetSize(72, 72)
+	mark.tex:SetPoint("BOTTOM", 0, -8)
+	mark.tex:SetBlendMode("ADD")
+	mark.t2 = mark:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+	mark.t2:SetPoint("BOTTOM", mark.tex, "TOP", 0, -14)
+	mark.t2:SetTextColor(1, 1, 1)
+	mark.t1 = mark:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+	mark.t1:SetPoint("BOTTOM", mark.t2, "TOP", 0, 2)
+	mark.t1:SetTextColor(1, 0.82, 0)
+	mark:Hide()
+
+	turn = CreateFrame("Frame", nil, UIParent)
+	turn:SetFrameStrata("BACKGROUND")
+	turn:SetSize(160, 150)
+	turn:EnableMouse(false)
+	turn.tex = turn:CreateTexture(nil, "ARTWORK")
+	turn.tex:SetSize(128, 128)
+	turn.tex:SetPoint("TOP")
+	turn.tex:SetBlendMode("ADD")
+	turn.txt = turn:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+	turn.txt:SetPoint("BOTTOM")
+	turn.txt:SetTextColor(1, 0.82, 0)
+	turn:Hide()
+
 	ground:SetScript("OnUpdate", groundUpdate)
 	UI.GroundLayout()
 end

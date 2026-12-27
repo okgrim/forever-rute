@@ -248,7 +248,8 @@ function T.Line()
 end
 
 -- Skriver ett bygg i chatten, med status når det er det valgte.
-local function printBuild(build, st)
+function T.Lines(build, st)
+	local out = {}
 	local list = points(build)
 	local i = 1
 	while i <= #list do
@@ -265,10 +266,15 @@ local function printBuild(build, st)
 			mark = " - " .. (all and "|cff40c040ferdig|r" or some and "|cffffd100påbegynt|r" or "gjenstår")
 		end
 		local lv = (i == j) and tostring(list[i].level) or (list[i].level .. "-" .. list[j].level)
-		print(string.format("  nivå %s: %s, rang %d (%s)%s", lv, list[i].name, list[j].need, list[i].tree, mark))
+		out[#out + 1] = string.format("nivå %s: %s, rang %d (%s)%s", lv, list[i].name, list[j].need, list[i].tree, mark)
 		i = j + 1
 	end
+	return out
 end
+local function printBuild(build, st)
+	for _, l in ipairs(T.Lines(build, st)) do print("  " .. l) end
+end
+T.ClassBuilds = function() return (classBuilds()) end
 
 -- /fr talent            viser det valgte bygget og hvilke andre som finnes
 -- /fr talent <nøkkel>   velger et bygg

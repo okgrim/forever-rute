@@ -81,6 +81,26 @@ Noen forslag kommer fra biblioteket og er ikke bekreftet av spillet. Det står i
 
 Biblioteket kjenner klasse-, yrkes- og rasequester. Panelet viser de tre nærmeste under «For deg», og varsler når et yrke står på maks.
 
+## Svarboken
+
+`/fr bok` åpner et vindu med kapitler:
+
+- **Yrker:** nivået ditt i hvert yrke, når du må til treneren, hva du kan sanke nå og hvor, og hvilke oppskrifter som gir poeng (åpne yrkesvinduet først). Krav og soner er Classic-tall og ikke bekreftet for Forever.
+- **Talenter:** bygget ditt med status, og de andre byggene for klassen.
+- **Buffer:** hva som mangler, og reglene for klassen.
+- **Quester:** quester for klassen, yrkene og rasen din.
+- **Hjelp:** alle kommandoer og hva merkene betyr.
+
+`/fr bok yrker` åpner rett på et kapittel.
+
+## Merke i spillverdenen
+
+Spillet har sin egen navigasjon som står på målet i selve verdenen. Addonet setter kartnålen på neste steg og henger sitt eget merke på det punktet: hva du skal gjøre, navnet på questen, og en pil ned mot stedet. Hul hvit pil betyr antatt quest.
+
+Når målet er utenfor skjermen, viser addonet «Sving venstre», «Sving høyre» eller «Snu» med en stor pil. Bakkepilen bruker det samme punktet, så den følger kameraet.
+
+`/fr 3d` slår merket av eller på. Kommandoen slår også på spillets innstilling «In-Game Navigation» når den er av. Uten spillets navigasjon faller addonet tilbake på bakkepilen etter retningen figuren ser.
+
 ## Bakkepil
 
 Pilen ligger på bakken foran figuren og peker mot neste steg. Avstanden står under.
